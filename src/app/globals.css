@@ -1727,18 +1727,27 @@ section {
   font-family: var(--font-display);
 }
 
-.loyalty-card-scene {
+.loyalty-card-scene,
+.student-card-scene {
   position: relative;
   display: block;
   width: 100%;
-  max-width: 42rem;
-  aspect-ratio: 1.84;
   margin-inline: auto;
   perspective: 1200px;
   cursor: pointer;
 }
 
-.loyalty-card-inner {
+.loyalty-card-scene {
+  max-width: 42rem;
+  aspect-ratio: 1.84;
+}
+
+.student-card-scene {
+  aspect-ratio: 1.5;
+}
+
+.loyalty-card-inner,
+.student-card-inner {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -1746,16 +1755,20 @@ section {
 }
 
 .loyalty-card-scene:hover .loyalty-card-inner,
-.loyalty-card-toggle:checked + .loyalty-card-inner {
+.loyalty-card-toggle:checked + .loyalty-card-inner,
+.student-card-scene:hover .student-card-inner,
+.student-card-toggle:checked + .student-card-inner {
   transform: rotateY(180deg);
 }
 
-.loyalty-card-toggle:focus-visible + .loyalty-card-inner {
+.loyalty-card-toggle:focus-visible + .loyalty-card-inner,
+.student-card-toggle:focus-visible + .student-card-inner {
   outline: 3px solid #b58900;
   outline-offset: 5px;
 }
 
-.loyalty-card-face {
+.loyalty-card-face,
+.student-card-face {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -1765,18 +1778,21 @@ section {
   box-shadow: 0 16px 34px rgba(40, 30, 8, 0.18);
 }
 
-.loyalty-card-face img {
+.loyalty-card-face img,
+.student-card-face img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.loyalty-card-back {
+.loyalty-card-back,
+.student-card-back {
   transform: rotateY(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loyalty-card-inner {
+  .loyalty-card-inner,
+  .student-card-inner {
     transition: none;
   }
 }

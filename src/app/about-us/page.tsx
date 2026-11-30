@@ -282,7 +282,7 @@ export default function AboutUsPage() {
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
+              <div id="loyalty-rewards" className="scroll-mt-28 rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🏷️</div>
                   <h5 className="font-semibold text-stone-900">Exclusive Loyalty Rewards</h5>

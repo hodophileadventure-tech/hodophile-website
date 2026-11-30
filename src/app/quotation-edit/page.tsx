@@ -16,6 +16,7 @@ import {
 import { formatPKR } from "@/lib/currency";
 import { PageShell } from "@/components/page-shell";
 import { ItineraryViewer } from "@/components/make-my-trip/itinerary-viewer";
+import { LoyaltyCardBanner, StudentCardBanner } from "@/components/quotation-edit-side-cards";
 import { generateItinerary, type ItineraryGeneratorInput } from "@/lib/itinerary-generator";
 import { decodeBase64Json, encodeBase64Json } from "@/lib/base64-json";
 
@@ -310,13 +311,16 @@ function QuotationEditContent() {
   const totalGuests = quotationData.adults + quotationData.kids;
 
   return (
-    <div className="flex justify-center items-start min-h-screen bg-gradient-to-b from-stone-50 to-stone-100 py-8">
-      <div className="w-full max-w-4xl px-4">
+    <div className="mx-auto grid min-h-screen w-full grid-cols-1 items-start gap-6 py-8 xl:grid-cols-[10rem_minmax(0,1fr)_10rem] 2xl:grid-cols-[15rem_minmax(0,1fr)_15rem]">
+      <aside className="sticky top-28 hidden xl:block" aria-label="Loyalty rewards">
+        <LoyaltyCardBanner />
+      </aside>
+      <div className="mx-auto w-full max-w-4xl px-4 xl:mx-0">
         <div className="rounded-[15px] border border-white/20 bg-white/94 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.28)] backdrop-blur-sm">
           <div className="mb-8 text-center md:text-left">
             <p className="text-[11px] uppercase tracking-[0.38em] text-[#8a6a00]">Review & Edit</p>
             <h1 className="mt-3 font-serif text-3xl leading-tight sm:text-[2.6rem] font-bold">
-              <span className="text-black">Review your</span> <span className="text-[#FCC000]">choices</span>
+              <span className="text-black">Review / Change your</span> <span className="text-[#FCC000]">choices</span>
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-stone-600 md:mx-0">
               Adjust the number of nights in each city, select your preferred hotels, and choose your vehicle.
@@ -324,9 +328,10 @@ function QuotationEditContent() {
           </div>
 
           <div className="space-y-8">
-            {hasKashmirCustomStays ? (
-              <div className="rounded-[15px] border border-[#f4d77d] bg-white p-6">
-                <h2 className="mb-2 font-semibold text-stone-900">Kashmir stays</h2>
+            <section className="rounded-[15px] border border-[#f4d77d] bg-white p-6">
+              <h2 className="mb-4 font-semibold text-stone-900">Accommodation Status</h2>
+              {hasKashmirCustomStays ? (
+              <div className="mt-4">
                 <p className="mb-4 text-sm text-stone-600">The first night must be in Keran or Neelum. Taobat is available June through October.</p>
                 <div className="space-y-4">
                   {customCityHotelStays.map((stay, index) => {
@@ -405,9 +410,9 @@ function QuotationEditContent() {
                 </div>
               </div>
             ) : null}
-            {isSingleCitySplitStay ? (
-              <div className="rounded-[15px] border border-green-200 bg-green-50 p-6">
-                <h2 className="font-semibold text-stone-900 mb-4">🏨 Select Hotels</h2>
+              <div className={hasKashmirCustomStays ? "mt-6 border-t border-stone-200 pt-6" : "mt-4"}>
+                {isSingleCitySplitStay ? (
+              <div>
                 <p className="mb-4 text-sm text-green-800">Split your stay for {splitStayCity}. Your selected hotel rows are already loaded below.</p>
                 <div className="space-y-4">
                   {singleCityHotelStays.map((stay, index) => {
@@ -491,8 +496,7 @@ function QuotationEditContent() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-[15px] border border-green-200 bg-green-50 p-6">
-                <h2 className="font-semibold text-stone-900 mb-4">🏨 Select Hotels</h2>
+              <div>
                 {overnightCities.length === 0 ? (
                   <p className="rounded-[12px] border border-green-200 bg-white p-4 text-sm text-stone-700">
                     These destinations are day trips. Only transportation is included; no accommodation is charged.
@@ -588,6 +592,8 @@ function QuotationEditContent() {
                 })}
               </div>
             )}
+              </div>
+            </section>
 
             {/* Vehicle Selection */}
             <div className="rounded-[15px] border border-purple-200 bg-purple-50 p-6">
@@ -676,7 +682,14 @@ function QuotationEditContent() {
             </div>
           </div>
         </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:hidden" aria-label="Travel cards">
+          <LoyaltyCardBanner />
+          <StudentCardBanner />
+        </div>
       </div>
+      <aside className="sticky top-28 hidden xl:block" aria-label="Student travel">
+        <StudentCardBanner />
+      </aside>
     </div>
   );
 }
