@@ -23,8 +23,8 @@ export function HotelCardPicker({ hotels, selectedHotelId, label, onSelect }: Ho
   }
 
   return (
-    <div className="w-full max-w-[590px]">
-      <div role="group" aria-label={label} className="grid gap-3 sm:grid-cols-2">
+    <div className="w-full max-w-[393px]">
+      <div role="group" aria-label={label} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-3">
         {visibleHotels.map((hotel) => {
           const isSelected = selectedHotelId === hotel.id;
 
@@ -34,7 +34,7 @@ export function HotelCardPicker({ hotels, selectedHotelId, label, onSelect }: Ho
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(hotel.id)}
-              className={`flex min-h-20 min-w-0 w-full max-w-[285px] items-center gap-3 border p-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00] ${isSelected ? "border-[#b98d00] bg-[#fff9e8] ring-1 ring-[#fcc000]/50" : "border-stone-300 bg-white hover:border-[#b98d00]"}`}
+              className={`flex h-20 min-w-0 w-[190.5px] max-w-full items-center gap-3 border p-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00] ${isSelected ? "border-[#b98d00] bg-[#fff9e8] ring-1 ring-[#fcc000]/50" : "border-stone-300 bg-white hover:border-[#b98d00]"}`}
             >
               {hotel.image && !failedImages.includes(hotel.id) ? (
                 <Image
@@ -43,7 +43,7 @@ export function HotelCardPicker({ hotels, selectedHotelId, label, onSelect }: Ho
                   width={96}
                   height={72}
                   unoptimized
-                  className="h-[4.5rem] w-24 shrink-0 object-cover"
+                  className="h-14 w-20 shrink-0 object-cover"
                   onError={() => setFailedImages((current) => current.includes(hotel.id) ? current : [...current, hotel.id])}
                 />
               ) : null}

@@ -3452,8 +3452,8 @@ export function MakeMyTripForm() {
                     return (
                       <div key={`kashmir-night-${index + 1}`} className="rounded-[10px] border border-[#f4d77d] bg-[#fffdf8] p-3">
                         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#6e5200]">Night {index + 1}</p>
-                        <div className="grid gap-3 lg:grid-cols-3">
-                          <label className="grid gap-2 text-sm font-medium text-black">
+                        <div className="grid items-start gap-3 lg:grid-cols-3">
+                          <label className="grid min-w-0 content-start gap-2 text-sm font-medium text-black">
                             Stay location *
                             <select
                               required
@@ -3469,7 +3469,7 @@ export function MakeMyTripForm() {
                                   )
                                 );
                               }}
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                              className="h-10 w-full rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                             >
                               {availableLocations.map((location) => (
                                 <option
@@ -3482,7 +3482,7 @@ export function MakeMyTripForm() {
                               ))}
                             </select>
                           </label>
-                          <div className="grid gap-2 text-sm font-medium text-black lg:col-span-2">
+                          <div className="grid min-w-0 content-start gap-2 text-sm font-medium text-black lg:col-span-2">
                             <span>Hotel *</span>
                             <HotelCardPicker
                               hotels={hotelsForStay}
@@ -3505,7 +3505,7 @@ export function MakeMyTripForm() {
                             />
                           </div>
                         </div>
-                        <label className="mt-3 grid max-w-md gap-2 text-sm font-medium text-black">
+                        <label className="mt-3 grid w-full max-w-md content-start gap-2 text-sm font-medium text-black">
                           Room type *
                           <select
                             required
@@ -3520,7 +3520,7 @@ export function MakeMyTripForm() {
                                 )
                               )
                             }
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500"
+                            className="h-10 w-full rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500"
                           >
                             <option value="">Select room...</option>
                             {selectedHotel?.rooms
