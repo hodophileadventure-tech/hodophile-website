@@ -42,7 +42,7 @@ Apply the transport tables with the existing Prisma migration:
 npm run db:migrate:deploy
 ```
 
-Railway runs this migration command before starting the application.
+Railway checks for a known existing schema before running migrations. It baselines only the earlier migrations when their tables, required columns, and indexes are present and the new transport tables are absent; fresh databases are initialized normally, and unexpected or partially migrated schemas fail with a diagnostic instead of being marked as applied.
 
 Run the transport routing and cost regression tests with `npm run test:transport`.
 
