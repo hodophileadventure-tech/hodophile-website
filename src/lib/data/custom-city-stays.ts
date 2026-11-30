@@ -34,6 +34,7 @@ export const CUSTOM_CITY_MINIMUM_NIGHTS: Readonly<Record<string, number>> = {
   Astore: 3,
   Kashmir: 2,
   Swat: 2,
+  Balakot: 1,
   "Fairy Meadows": 2,
   Shogran: 0,
   "Nathia Gali": 0,

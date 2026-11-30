@@ -24,12 +24,13 @@ export function isExcludedRoadStopover(
   city: string,
 ): boolean {
   return shouldExcludeRoadStopovers(destinations) &&
+    city.trim() !== "Naran" &&
     ROAD_STOPOVER_CITIES.has(getBaseCity(city));
 }
 
 export function excludeConflictingRoadStopovers(destinations: readonly string[]): string[] {
   return shouldExcludeRoadStopovers(destinations)
-    ? destinations.filter((city) => !ROAD_STOPOVER_CITIES.has(getBaseCity(city)))
+    ? destinations.filter((city) => city.trim() === "Naran" || !ROAD_STOPOVER_CITIES.has(getBaseCity(city)))
     : [...destinations];
 }
 

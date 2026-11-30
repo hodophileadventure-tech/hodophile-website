@@ -55,6 +55,10 @@ import {
 import { getMandatoryJeepCost } from "@/lib/data/routeActivities";
 import { getPackageJeepRideOptions } from "@/lib/data/jeeps";
 import { sortedCitiesWithHotels } from "@/lib/data/cities";
+import {
+  isDestinationSelectionLocked,
+  withRequiredCustomDestinations,
+} from "@/lib/data/destination-selection";
 import COMBO_ITINERARIES from "@/lib/data/combo-itineraries";
 import { normalizeComboKey as toCombinationKey } from "@/lib/data/combo-keys";
 import { orderedFeaturedTourCards } from "@/lib/data/featured-tour-cards";
@@ -404,6 +408,7 @@ export function MakeMyTripForm() {
     // Select the route
     const matchedRoute = routes.find((r) => r.slug === packageData.routeSlug);
     if (matchedRoute) {
+      const cities = withRequiredCustomDestinations(packageData.cities);
       // Automatically set travel mode to "By Air"
       setTravelMode("air");
 
@@ -426,18 +431,20 @@ export function MakeMyTripForm() {
       setRouteId("");
 
       // Use package cities (e.g., ["Skardu"] or ["Hunza","Skardu"]).
-      setSelectedCities(packageData.cities);
+      setSelectedCities(cities);
       setShogranStayLocation(null);
 
       // Set total days based on package and distribute nights across cities.
       const packageDays = packageKey === "skardu-deosai" ? 5 : packageKey === "hunza-skardu" ? 8 : matchedRoute.duration;
       const totalNights = Math.max(1, packageDays - 1);
-      const cities = packageData.cities;
       const base = Math.floor(totalNights / cities.length);
       let rem = totalNights % cities.length;
       const nightsPerCity: Record<string, number> = {};
       for (const city of cities) {
-        const nightsForCity = base + (rem > 0 ? 1 : 0);
+        const nightsForCity = Math.max(
+          getMinimumCustomCityNights(city, cities),
+          base + (rem > 0 ? 1 : 0),
+        );
         rem = Math.max(0, rem - 1);
         nightsPerCity[city] = nightsForCity;
       }
@@ -531,7 +538,9 @@ export function MakeMyTripForm() {
     );
 
     if (selectedCity) {
-      setSelectedCities([selectedCity]);
+      setSelectedCities(withRequiredCustomDestinations(
+        selectedCity === "Malam Jabba" ? ["Swat"] : [selectedCity],
+      ));
       setShogranStayLocation(null);
       setPlannerSourceMessage(`${inspiration} selected as your route inspiration. Confirm your dates and trip details below.`);
       return;
@@ -1405,28 +1414,34 @@ export function MakeMyTripForm() {
   const toggleCitySelection = (city: string) => {
     setSelectedCities((currentCities) => {
       if (currentCities.includes(city)) {
-        const updatedCities = currentCities.filter((selectedCity) => selectedCity !== city);
-        if (city === "Shogran") setShogranStayLocation(null);
-        if (city === "Kashmir") setKashmirHotelStays([]);
+        const updatedCities = withRequiredCustomDestinations(
+          currentCities.filter((selectedCity) => selectedCity !== city),
+        );
+        const removedCities = currentCities.filter((selectedCity) => !updatedCities.includes(selectedCity));
+        if (removedCities.includes("Shogran")) setShogranStayLocation(null);
+        if (removedCities.includes("Kashmir")) setKashmirHotelStays([]);
         setMultiCityHotels((currentHotels) => {
           const nextHotels = { ...currentHotels };
-          delete nextHotels[city];
+          removedCities.forEach((removedCity) => delete nextHotels[removedCity]);
           return nextHotels;
         });
-        if (city === "Islamabad") {
+        if (removedCities.includes("Islamabad")) {
           setHideAutoIslamabad(false);
         }
         setCustomCityNights((currentNights) => {
           const nextNights = { ...currentNights };
-          delete nextNights[city];
+          removedCities.forEach((removedCity) => delete nextNights[removedCity]);
           return nextNights;
         });
         return updatedCities;
       }
 
+      if (isDestinationSelectionLocked(currentCities, city)) return currentCities;
       if (isExcludedRoadStopover(currentCities, city)) return currentCities;
 
-      const proposed = excludeConflictingRoadStopovers([...currentCities, city]);
+      const proposed = excludeConflictingRoadStopovers(
+        withRequiredCustomDestinations([...currentCities, city]),
+      );
       if (travelMode === "air" && !isAirDestination(city)) return currentCities;
       if (travelMode !== "air" && !isValidCustomRoute(getActualStartingPoint(), proposed)) {
         // Reject off-route combination silently
@@ -1457,13 +1472,14 @@ export function MakeMyTripForm() {
         setHideAutoIslamabad(false);
       }
 
-      setCustomCityNights((currentNights) => ({
-        ...currentNights,
-        [city]: Math.max(
-          currentNights[city] ?? getMinimumCustomCityNights(city, proposed),
-          getMinimumCustomCityNights(city, proposed),
-        ),
-      }));
+      setCustomCityNights((currentNights) => {
+        const nextNights = { ...currentNights };
+        for (const selectedCity of proposed) {
+          const minimumNights = getMinimumCustomCityNights(selectedCity, proposed);
+          nextNights[selectedCity] = Math.max(nextNights[selectedCity] ?? minimumNights, minimumNights);
+        }
+        return nextNights;
+      });
 
       return proposed;
     });
@@ -3193,21 +3209,25 @@ export function MakeMyTripForm() {
                   : "Minimum night requirements are applied automatically. Destinations with 0 nights are day trips with no hotel cost."}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                {sortedCitiesWithHotels.map((city) => {
+                {sortedCitiesWithHotels.filter((city) => city !== "Malam Jabba").map((city) => {
+                  const blockedByDestinationGroup =
+                    !selectedCities.includes(city) && isDestinationSelectionLocked(selectedCities, city);
                   const blockedByStopoverRule = isExcludedRoadStopover(selectedCities, city);
-                  const willAllow = !blockedByStopoverRule && (selectedCities.includes(city) ||
+                  const willAllow = !blockedByDestinationGroup && !blockedByStopoverRule && (selectedCities.includes(city) ||
                     (travelMode === "air"
                       ? isAirDestination(city)
                       : isValidCustomRoute(
                         getActualStartingPoint(),
-                        excludeConflictingRoadStopovers([...selectedCities, city]),
+                        excludeConflictingRoadStopovers(
+                          withRequiredCustomDestinations([...selectedCities, city]),
+                        ),
                       )));
                   const cardDetails = destinationCardDetails[city];
                   return (
                     <label
                       key={city}
                       className={`group theme-preserve-dark relative isolate flex min-h-28 items-end overflow-hidden border bg-stone-700 transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#8b6b00] ${willAllow ? 'cursor-pointer border-stone-300 hover:border-[#fcc000]' : 'cursor-not-allowed border-stone-300 opacity-55'} ${effectiveSelectedCities.includes(city) ? 'ring-2 ring-[#fcc000]' : ''}`}
-                      title={blockedByStopoverRule ? "Unavailable with Shogran, Swat, Kashmir, or Murree" : willAllow ? undefined : "Off-route combination"}
+                      title={blockedByDestinationGroup ? "Choose destinations from either the northern group or the western group; Naran and Shogran can be added to either." : blockedByStopoverRule ? "Unavailable as a stopover with this destination selection" : willAllow ? undefined : "Off-route combination"}
                     >
                       {cardDetails.image ? (
                         <Image

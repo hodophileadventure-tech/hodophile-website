@@ -214,8 +214,10 @@ test("routes Shogran to a nearby routable road-access point", () => {
 
 test("parses ordered road distances and durations from the routing provider", async () => {
   const prepared = prepareRoadRoute(["Islamabad", "Naran", "Hunza"], false);
+  let requestUrl: URL | RequestInfo | undefined;
   let instructions: unknown;
-  const fetcher: typeof fetch = async (_input, init) => {
+  const fetcher: typeof fetch = async (input, init) => {
+    requestUrl = input;
     const body = typeof init?.body === "string" ? JSON.parse(init.body) : null;
     if (typeof body !== "object" || body === null || Array.isArray(body)) {
       throw new Error("Expected a JSON routing request body.");
@@ -229,6 +231,10 @@ test("parses ordered road distances and durations from the routing provider", as
     "test-server-key",
   );
 
+  assert.equal(
+    requestUrl,
+    "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson",
+  );
   assert.equal(instructions, true);
   assert.deepEqual(route.legs.map(({ from, to }) => [from, to]), [
     ["Islamabad", "Naran"],

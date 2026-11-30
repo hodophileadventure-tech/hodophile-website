@@ -19,6 +19,7 @@ export const NODES: Node[] = [
   { name: "Lahore", type: "TRANSIT" },
   { name: "Multan", type: "TRANSIT" },
   { name: "Karachi", type: "TRANSIT" },
+  { name: "Balakot", type: "TRANSIT" },
   { name: "Nathia Gali", type: "TOURIST" },
   { name: "Swat", type: "TOURIST" },
   { name: "Malam Jabba", type: "TOURIST" },
@@ -39,6 +40,7 @@ export const NODES: Node[] = [
 export const EDGES: Edge[] = [
   { from: "Islamabad", to: "Rawalpindi", distanceKm: 20 },
   { from: "Islamabad", to: "Nathia Gali", distanceKm: 90 },
+  { from: "Islamabad", to: "Balakot", distanceKm: 180 },
   { from: "Islamabad", to: "Swat", distanceKm: 280 },
   { from: "Swat", to: "Malam Jabba", distanceKm: 45 },
   { from: "Islamabad", to: "Shogran", distanceKm: 190 },
@@ -57,6 +59,8 @@ export const EDGES: Edge[] = [
   { from: "Murree", to: "Shogran", distanceKm: 170 },
   { from: "Murree", to: "Swat", distanceKm: 220 },
   { from: "Murree", to: "Kashmir", distanceKm: 160 },
+  { from: "Kashmir", to: "Balakot", distanceKm: 120 },
+  { from: "Balakot", to: "Swat", distanceKm: 280 },
 
   { from: "Swat", to: "Nathia Gali", distanceKm: 300 },
   { from: "Swat", to: "Shogran", distanceKm: 260 },

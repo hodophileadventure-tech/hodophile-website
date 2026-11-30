@@ -19,6 +19,7 @@ test("uses the requested custom-city minimum nights", () => {
     Astore: 3,
     Kashmir: 2,
     Swat: 2,
+    Balakot: 1,
     "Fairy Meadows": 2,
     Shogran: 0,
     "Nathia Gali": 0,
@@ -28,6 +29,7 @@ test("uses the requested custom-city minimum nights", () => {
   assert.equal(getMinimumCustomCityNights("Naran"), 1);
   assert.equal(getMinimumCustomCityNights("Swat"), 2);
   assert.equal(getMinimumCustomCityNights("Swat", ["Swat", "Malam Jabba"]), 1);
+  assert.equal(getMinimumCustomCityNights("Balakot"), 1);
 });
 
 test("identifies zero-night day trips without removing them from selected cities", () => {

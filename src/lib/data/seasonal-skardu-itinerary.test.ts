@@ -6,6 +6,7 @@ import {
   excludeConflictingRoadStopovers,
   getCustomRoadStopoverCities,
   getSeasonalSkarduStays,
+  isExcludedRoadStopover,
   isNaranStopoverSeason,
 } from "./seasonal-skardu-itinerary";
 import { getTransportLocation } from "../transport/locations";
@@ -163,12 +164,14 @@ test("does not duplicate selected seasonal stops or add road stopovers to air tr
   assert.deepEqual(getCustomRoadStopoverCities(["Swat"], "road", 7), []);
 });
 
-test("excludes Naran, Chilas, and Besham from custom routes containing specified hill destinations", () => {
+test("keeps Naran selectable while excluding conflicting Chilas and Besham stopovers", () => {
   for (const city of ["Shogran", "Swat", "Kashmir", "Murree"]) {
     assert.deepEqual(
       excludeConflictingRoadStopovers([city, "Naran", "Chilas (Arrival)", "Besham (Return)"]),
-      [city],
+      [city, "Naran"],
     );
+    assert.equal(isExcludedRoadStopover([city], "Naran"), false);
+    assert.equal(isExcludedRoadStopover([city], "Chilas"), true);
     assert.deepEqual(getCustomRoadStopoverCities([city, "Hunza"], "road", 7), []);
   }
 });

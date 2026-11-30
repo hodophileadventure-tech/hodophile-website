@@ -42,6 +42,8 @@ Apply the transport tables with the existing Prisma migration:
 npm run db:migrate:deploy
 ```
 
+Railway runs this migration command before starting the application.
+
 Run the transport routing and cost regression tests with `npm run test:transport`.
 
 `POST /api/transport/route` accepts an ordered list of supported place names, such as `{"stops":["Islamabad","Naran","Hunza"]}`. The server applies the configured return journey and distance allowance, and responds with road legs, distance, duration, and route geometry. Unsupported locations or provider errors are returned explicitly; the endpoint does not substitute straight-line distances.

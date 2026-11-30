@@ -481,7 +481,7 @@ export async function fetchOpenRouteServiceRoute(
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetcher("https://api.openrouteservice.org/v2/directions/driving-car/geojson", {
+    const response = await fetcher("https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson", {
       method: "POST",
       headers: {
         Authorization: apiKey,

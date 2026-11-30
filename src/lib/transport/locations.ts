@@ -12,6 +12,7 @@ const locations: Record<string, TransportLocation> = {
   "lahore": { name: "Lahore", coordinate: [74.3587, 31.5204] },
   "multan": { name: "Multan", coordinate: [71.5249, 30.1575] },
   "karachi": { name: "Karachi", coordinate: [67.0011, 24.8607] },
+  "balakot": { name: "Balakot", coordinate: [73.3504, 34.5514] },
   "nathia gali": { name: "Nathia Gali", coordinate: [73.3861, 34.0725] },
   "swat": { name: "Swat", coordinate: [72.3601, 34.7717] },
   "malam jabba": { name: "Malam Jabba", coordinate: [72.579, 34.8] },
