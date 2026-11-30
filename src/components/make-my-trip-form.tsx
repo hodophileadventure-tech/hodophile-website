@@ -896,8 +896,8 @@ export function MakeMyTripForm() {
   const customCityEffectiveCount = selectedCities.length + (autoAddsIslamabad ? 1 : 0);
   const customSingleCityNightCount = selectedCities.length === 1 && !usesSeasonalRoadStopovers
     ? Math.max(
-      getMinimumCustomCityNights(selectedCities[0]),
-      customCityNights[selectedCities[0]] ?? getMinimumCustomCityNights(selectedCities[0]),
+      getMinimumCustomCityNights(selectedCities[0], selectedCities),
+      customCityNights[selectedCities[0]] ?? getMinimumCustomCityNights(selectedCities[0], selectedCities),
     )
     : 0;
   const supportsMultipleHotelsInCustomSingleCity = Boolean(
@@ -1044,7 +1044,7 @@ export function MakeMyTripForm() {
   const effectiveCustomCityNights = useMemo(() => {
     const next = { ...customCityNights };
     for (const city of selectedCities) {
-      if (next[city] === undefined) next[city] = getMinimumCustomCityNights(city);
+      if (next[city] === undefined) next[city] = getMinimumCustomCityNights(city, selectedCities);
     }
 
     if (shouldAutoIncludeIslamabad() && !next["Islamabad"]) {
@@ -1303,7 +1303,7 @@ export function MakeMyTripForm() {
 
       // Apply each destination's minimum night requirement.
       for (const city of selectedCities) {
-        const minimumNights = getMinimumCustomCityNights(city);
+        const minimumNights = getMinimumCustomCityNights(city, selectedCities);
         if ((nextNights[city] ?? minimumNights) < minimumNights) {
           nextNights[city] = minimumNights;
           hasChanges = true;
@@ -1353,7 +1353,7 @@ export function MakeMyTripForm() {
     let rem = totalNights % cities.length;
     const nights: Record<string, number> = {};
     for (const city of cities) {
-      nights[city] = Math.max(getMinimumCustomCityNights(city), base + (rem > 0 ? 1 : 0));
+      nights[city] = Math.max(getMinimumCustomCityNights(city, selectedCities), base + (rem > 0 ? 1 : 0));
       rem = Math.max(0, rem - 1);
     }
 
@@ -1460,8 +1460,8 @@ export function MakeMyTripForm() {
       setCustomCityNights((currentNights) => ({
         ...currentNights,
         [city]: Math.max(
-          currentNights[city] ?? getMinimumCustomCityNights(city),
-          getMinimumCustomCityNights(city),
+          currentNights[city] ?? getMinimumCustomCityNights(city, proposed),
+          getMinimumCustomCityNights(city, proposed),
         ),
       }));
 
@@ -3266,7 +3266,7 @@ export function MakeMyTripForm() {
                   )}
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {effectiveSelectedCities.map((city) => {
-                      const minimumNights = getMinimumCustomCityNights(city);
+                      const minimumNights = getMinimumCustomCityNights(city, selectedCities);
                       const nights = effectiveCustomCityNights[city] ?? minimumNights;
 
                       return (

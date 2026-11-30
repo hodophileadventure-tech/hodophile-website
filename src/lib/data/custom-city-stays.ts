@@ -41,7 +41,8 @@ export const CUSTOM_CITY_MINIMUM_NIGHTS: Readonly<Record<string, number>> = {
   "Malam Jabba": 1,
 };
 
-export function getMinimumCustomCityNights(city: string): number {
+export function getMinimumCustomCityNights(city: string, selectedCities: readonly string[] = []): number {
+  if (city === "Swat" && selectedCities.includes("Malam Jabba")) return 1;
   return CUSTOM_CITY_MINIMUM_NIGHTS[city] ?? 1;
 }
 

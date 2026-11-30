@@ -26,6 +26,8 @@ test("uses the requested custom-city minimum nights", () => {
     "Malam Jabba": 1,
   });
   assert.equal(getMinimumCustomCityNights("Naran"), 1);
+  assert.equal(getMinimumCustomCityNights("Swat"), 2);
+  assert.equal(getMinimumCustomCityNights("Swat", ["Swat", "Malam Jabba"]), 1);
 });
 
 test("identifies zero-night day trips without removing them from selected cities", () => {
