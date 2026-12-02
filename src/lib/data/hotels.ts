@@ -1622,7 +1622,10 @@ export const hotels: Hotel[] = [
     id: "oasis-huts-and-resort-fairy-meadows",
     name: "Oasis Huts and Resort",
     city: "Fairy Meadows",
-    rooms: [{ name: "Deluxe Room", price: 15000 }],
+    rooms: [
+      { name: "Standard Room", price: 7000 },
+      { name: "Deluxe Room", price: 15000 },
+    ],
   },
 ];
 
