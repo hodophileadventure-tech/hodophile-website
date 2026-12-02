@@ -1071,6 +1071,7 @@ export const hotels: Hotel[] = [
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 15000 },
+      { name: "Executive", price: 25000 },
     ],
   },
   {
@@ -1088,6 +1089,7 @@ export const hotels: Hotel[] = [
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 15000 },
+      { name: "Executive", price: 25000 },
     ],
   },
   {
@@ -1616,7 +1618,10 @@ export const hotels: Hotel[] = [
     id: "broad-view-hotel-fairy-meadows",
     name: "Broad View Hotel",
     city: "Fairy Meadows",
-    rooms: [{ name: "Deluxe Room", price: 15000 }],
+    rooms: [
+      { name: "Standard Room", price: 7000 },
+      { name: "Deluxe Room", price: 15000 },
+    ],
   },
   {
     id: "oasis-huts-and-resort-fairy-meadows",

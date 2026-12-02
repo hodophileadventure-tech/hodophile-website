@@ -1,10 +1,121 @@
 HODOPHILE - HOTELS WITH ROOM TYPES AND PRICES
-Generated: June 24, 2026
+Generated: December 2, 2026
 ================================================================================
+
 
 ================================================================================
 ASTORE
 ================================================================================
+
+Astore Inn
+----------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+Brown Bear Hotel
+----------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Kamran Hotel
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Wazir Inn
+---------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 18,000
+
+
+================================================================================
+BALAKOT
+================================================================================
+
+Dcozy Resort
+------------
+Room Types:
+
+  Deluxe
+    Price: PKR 12,000
+
+Pine Park by Agha
+-----------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+Pine Track
+----------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 12,000
+
+  Executive
+    Price: PKR 25,000
+
+Royal Park
+----------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+Royal Shangrila
+---------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+White Palace
+------------
+Room Types:
+
+  Deluxe
+    Price: PKR 12,000
+
+
+================================================================================
+BESHAM
+================================================================================
+
+Besham Inn
+----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 12,000
+
+Hilton Besham
+-------------
+Room Types:
+
+  Executive Room
+    Price: PKR 20,000
+
+Ramada Hotel Besham
+-------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
 
 
 ================================================================================
@@ -12,7 +123,7 @@ CHILAS
 ================================================================================
 
 Sun Rise Hotel Chilas
------------------------
+---------------------
 Room Types:
 
   Standard Room
@@ -23,26 +134,58 @@ Room Types:
 FAIRY MEADOWS
 ================================================================================
 
+Broad View Hotel
+----------------
+Room Types:
+
+  Standard Room
+    Price: PKR 7,000
+
+  Deluxe Room
+    Price: PKR 15,000
+
 Hotel Gateway
------------------------
+-------------
 Room Types:
 
   Standard
     Price: PKR 5,000
 
 Hotel Raikot Serai
------------------------
+------------------
 Room Types:
 
   Standard
     Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 15,000
+
+  Executive
+    Price: PKR 25,000
 
 Hotel Shambala
------------------------
+--------------
 Room Types:
 
   Standard
     Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 15,000
+
+  Executive
+    Price: PKR 25,000
+
+Oasis Huts and Resort
+---------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 7,000
+
+  Deluxe Room
+    Price: PKR 15,000
 
 
 ================================================================================
@@ -51,6 +194,9 @@ HUNZA
 
 Al-Barakaat Hotel Hunza
 -----------------------
+Seasons:
+  • low: May
+
 Room Types:
 
   Single Bed (1 Person, Breakfast, WiFi)
@@ -65,8 +211,46 @@ Room Types:
   Deluxe Room (1 Master + 1 Single, Breakfast, WiFi)
     Price: PKR 8,000
 
+Apex Hotels
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Arcadian Inn
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Baskochi Resort Hunza
+---------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 12,000
+
+Best Western Hunza
+------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 20,000
+
+  Executive Room
+    Price: PKR 50,000
+
+Eagle Nest Hunza
+----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
 Farme Resort Hunza
------------------------
+------------------
 Room Types:
 
   Standard Room (Double)
@@ -129,8 +313,15 @@ Room Types:
     Occupancy-Based Prices:
       • Quad: PKR 65,000
 
+GB Inn Hunza
+------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
 Hermes Hotel Hunza
------------------------
+------------------
 Room Types:
 
   Standard
@@ -139,8 +330,22 @@ Room Types:
   Deluxe
     Price: PKR 13,500
 
+Horizon Resort
+--------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hotel Swan Hunza
+----------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
 Hunza Bliss
------------------------
+-----------
 Room Types:
 
   Standard Room (1 Master + 1 Sofa Bed)
@@ -170,8 +375,50 @@ Room Types:
   Executive Family Suite (2 Splendid Large Rooms, 2 Private Washrooms, Upto 9-10 persons)
     Price: PKR 35,500
 
+Hunza Darbar
+------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
+Hunza Elites
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 12,000
+
+Hunza Horizon
+-------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hunza Serena
+------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
+Karvan Saraye Hunza
+-------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 12,000
+
+Lodges by Baron
+---------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Mulberry Hotel Hunza
------------------------
+--------------------
 Room Types:
 
   Deluxe
@@ -184,10 +431,10 @@ Room Types:
     Price: PKR 38,500
 
 Offto Resort Hunza
------------------------
+------------------
 Seasons:
   • low: Jan - May, Oct - Dec
-  • high: Jun - September
+  • high: June - September
 
 Room Types:
 
@@ -207,8 +454,22 @@ Room Types:
   Orchard Hut 2 Bed
     Price Range: PKR 33,000 - 45,000
 
+PC Attabad Hunza
+----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
+PC Legacy Nasirabad
+-------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Qayam Hotels Hunza
------------------------
+------------------
 Room Types:
 
   Standard (Double)
@@ -226,8 +487,22 @@ Room Types:
   Executive (Triple)
     Price Range: PKR 15,000 - 16,500
 
+Rainbow Inn
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Rakaposhi Inn Hunza
+-------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
 The Consorts Resort Hunza
------------------------
+-------------------------
 Room Types:
 
   Deluxe
@@ -239,13 +514,27 @@ Room Types:
   Exclusive With Infinity View & Balcony
     Price: PKR 45,000
 
+Trail and Tales Hunza
+---------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 12,000
+
+White Apricot Hunza
+-------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
 
 ================================================================================
 ISLAMABAD
 ================================================================================
 
 Grand Hotel Islamabad
------------------------
+---------------------
 Room Types:
 
   Standard Room (+tax)
@@ -261,7 +550,7 @@ Room Types:
     Price: PKR 24,000
 
 Hotel Index Islamabad
------------------------
+---------------------
 Room Types:
 
   Standard Master
@@ -294,94 +583,169 @@ Room Types:
 KASHMIR
 ================================================================================
 
-Arangkel Wanderlust Resort
------------------------
-Seasons:
-  • low: Mar - May, Sep - Dec
-  • high: Jun - Aug
-
-Room Types:
-
-  Rustic Cottage Room
-    Price Range: PKR 5,999 - 8,999
-
-  Standard Room
-    Price Range: PKR 7,999 - 12,999
-
-  Deluxe Room (Heating +2500)
-    Price Range: PKR 8,999 - 13,999
-
-  Family Room (Heating +2500)
-    Price Range: PKR 10,999 - 15,999
-
-  Executive Room (Heating +2500)
-    Price Range: PKR 12,999 - 19,999
-
-Arangkel Wanderlust Resort (Second Hotel)
------------------------
-Seasons:
-  • low: Mar - May, Sep - Dec
-  • high: Jun - Aug
-
-Room Types:
-
-  Cozy Room
-    Price Range: PKR 7,999 - 10,999
-
-  Cozy View Room
-    Price Range: PKR 8,999 - 13,999
-
-  Deluxe Room (Heating +2500)
-    Price Range: PKR 10,999 - 14,999
-
-  Executive Room (Heating +2500)
-    Price Range: PKR 12,999 - 19,999
-
-Corner Cottage Arangkel
------------------------
+1+ Corridor
+-----------
 Room Types:
 
   Standard
     Price: PKR 7,000
 
+3 Dot Resort
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Arangkel Residency
+------------------
+Room Types:
+
+  Standard
+    Price: PKR 7,000
+
+Cedarwood Hotel
+---------------
+Room Types:
+
   Deluxe
-    Price: PKR 8,500
+    Price: PKR 15,000
 
   Executive
-    Price: PKR 9,500
+    Price: PKR 25,000
 
-Corner View Cottage Taobat
------------------------
+Cozy Cottage
+------------
 Room Types:
 
-  Standard Room
-    Price: PKR 8,500
+  Deluxe
+    Price: PKR 15,000
 
-  Deluxe Room
-    Price: PKR 10,500
+  Executive
+    Price: PKR 25,000
 
-Ibex Cottage Keran
------------------------
+Gillani Guest House
+-------------------
 Room Types:
 
-  Standard Room
-    Price: PKR 8,000
+  Standard
+    Price: PKR 5,000
 
-  Deluxe Room
-    Price: PKR 9,800
-
-Keran Resort Kashmir
------------------------
+Green Village
+-------------
 Room Types:
 
-  Standard Room
-    Price: PKR 8,500
+  Standard
+    Price: PKR 5,000
+
+Greenland Guest House
+---------------------
+Room Types:
+
+  Standard
+    Price: PKR 7,000
+
+Gul Palace
+----------
+Room Types:
+
+  Standard
+    Price: PKR 7,000
+
+Keran Luxus
+-----------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 15,000
+
+Keran Neelum Elites
+-------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 15,000
+
+Keran Residency
+---------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 15,000
+
+  Executive
+    Price: PKR 25,000
+
+Keran Resort
+------------
+Room Types:
+
+  Deluxe
+    Price: PKR 12,000
+
+Keran Retreat
+-------------
+Room Types:
+
+  Deluxe
+    Price: PKR 15,000
+
+  Executive
+    Price: PKR 25,000
+
+Khanabados
+----------
+Room Types:
+
+  Executive
+    Price: PKR 25,000
+
+Lime Wood Resort
+----------------
+Room Types:
 
   Executive Room
-    Price: PKR 11,000
+    Price: PKR 25,000
+
+Neelum Green Hills
+------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+Neelum Resort Taobat
+--------------------
+Room Types:
+
+  Deluxe
+    Price: PKR 15,000
+
+River Chalet by State Continental
+---------------------------------
+Room Types:
+
+  Executive
+    Price: PKR 27,000
+
+Selina Inn
+----------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
 
 Semari Resort Kashmir
------------------------
+---------------------
 Room Types:
 
   Camps
@@ -394,7 +758,7 @@ Room Types:
     Price: PKR 34,000
 
 Sharda Lodge
------------------------
+------------
 Room Types:
 
   River Facing Room
@@ -403,31 +767,70 @@ Room Types:
   Standard View Room
     Price: PKR 6,500
 
-Shangrila Taobat
------------------------
+  Deluxe Room
+    Price: PKR 15,000
+
+State Continental
+-----------------
 Room Types:
 
-  Standard Cottage
-    Price: PKR 9,000
+  Standard
+    Price: PKR 7,000
 
-  Deluxe Cottage
-    Price: PKR 12,000
+  Deluxe
+    Price: PKR 15,000
 
-Timber Resort Keran Kashmir
------------------------
+  Executive
+    Price: PKR 25,000
+
+Swiss Wood Cottage
+------------------
 Room Types:
 
-  Standard Room (Building, max 2 persons)
-    Price: PKR 5,000
+  Executive
+    Price: PKR 25,000
 
-  Deluxe Room (Building)
-    Price: PKR 12,000
+Tember Resort
+-------------
+Room Types:
 
-  Resort 1-B/2-B/3-B
-    Price: PKR 20,000
+  Executive Room
+    Price: PKR 25,000
 
-  Resort 1-A/2-A/3-A/4-A/5-A
-    Price Range: PKR 30,000 - 35,000
+Tourist Huts
+------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Tourist Motel
+-------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Vadi Hotels
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Wanderlust Chapter 1
+--------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Wanderlust Chapter 2
+--------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
 
 
 ================================================================================
@@ -435,7 +838,7 @@ KHAPLU
 ================================================================================
 
 North Palace Khaplu
------------------------
+-------------------
 Room Types:
 
   Budget Suite
@@ -449,8 +852,128 @@ Room Types:
 
 
 ================================================================================
+MURREE
+================================================================================
+
+2nd Home Hotel
+--------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 10,000
+
+Cecil by PC Hotels
+------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Falettis Grand Hotel
+--------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Fiora Hotel
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+  Executive Room
+    Price: PKR 25,000
+
+Grand Heights Hotel
+-------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Grand Taj Hotel
+---------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hotel Faran
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Mount Heaven
+------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+Move n Pick
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Romi Lodge
+----------
+Room Types:
+
+  Executive Room
+    Price: PKR 30,000
+
+Roomy Lodge
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Sky Square Murree
+-----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+The Vibe by Ambiance
+--------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Vivapines
+---------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+
+================================================================================
 NARAN
 ================================================================================
+
+Fairy Meadow Hotel
+------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hotel Home Naran
+----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
 
 Hotel Mount Feast Naran
 -----------------------
@@ -484,14 +1007,35 @@ Room Types:
     Price: PKR 35,000
 
 Kings Inn Naran
------------------------
+---------------
 Room Types:
 
   Standard Room
     Price: PKR 7,000
 
+Luxus Naran
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 30,000
+
+Mount Hayat
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Naran Creek Hotel
+-----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Riviera Resort Naran
------------------------
+--------------------
 Seasons:
   • low: May, Aug - Nov
   • high: Jun - Aug
@@ -522,8 +1066,29 @@ Room Types:
   Executive Suite/Apartment River View (3 Bed Rooms, Lounge with 14 Sofa Seats, 12 Seater Dining Table, Terrace, Breakfast)
     Price Range: PKR 55,000 - 70,000
 
+Rockwood Resort
+---------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Serene Resort
+-------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Swiss Cottage Naran
+-------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Swiss Wood Cottages Naran
------------------------
+-------------------------
 Seasons:
   • low: May, Sep - Oct
   • high: Jun - Aug
@@ -542,13 +1107,48 @@ Room Types:
   Suite Room (7 persons, Breakfast included)
     Price Range: PKR 17,500 - 32,000
 
+The Barcelo Hotel
+-----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+The Saria Hotel and Resort
+--------------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 
 ================================================================================
 NATHIA GALI
 ================================================================================
 
+Double Tree by Hilton Nathia Gali
+---------------------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
+Hotel Elite
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 30,000
+
+Mount Vista Resort
+------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
 Nathia Lodge
------------------------
+------------
 Room Types:
 
   Ground Floor
@@ -563,8 +1163,43 @@ Room Types:
   Full Lodge
     Price: PKR 45,000
 
+PC Continental
+--------------
+Room Types:
+
+  Executive Room
+    Price: PKR 50,000
+
+Qubed Nathia Gali
+-----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 40,000
+
+Red Apple Hotel
+---------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+Relax Inn Nathia Gali
+---------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Skyline
+-------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 10,000
+
 Snowline Residence
------------------------
+------------------
 Room Types:
 
   Deluxe Suite (3 persons)
@@ -583,13 +1218,65 @@ Room Types:
     Price: PKR 20,000
     Extra Mattress: PKR 1,500
 
+The Canvas Hotel
+----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 10,000
+
+The Cloud Express
+-----------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Zesora Nathia Gali
+------------------
+Room Types:
+
+  Executive Room
+    Price: PKR 40,000
+
 
 ================================================================================
 SHOGRAN
 ================================================================================
 
+Lalazar Family Resort
+---------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Oasis Hotel
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Shogran Oro Hotel and Resort
+----------------------------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Snow Palace Hotel
+-----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 Spruce Resort Khanian
------------------------
+---------------------
 Room Types:
 
   Standard
@@ -602,7 +1289,7 @@ Room Types:
     Price: PKR 65,500
 
 Spruce Resort Shogran
------------------------
+---------------------
 Room Types:
 
   Standard
@@ -620,11 +1307,25 @@ SKARDU
 ================================================================================
 
 Abbashah Hotel Skardu
------------------------
+---------------------
 Room Types:
 
   Standard
     Price: PKR 5,000
+
+Alnoor Starlet
+--------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Dirleh Hotel
+------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
 
 Dream Land Hotel Skardu
 -----------------------
@@ -633,8 +1334,15 @@ Room Types:
   Standard
     Price: PKR 5,000
 
+Dynasty Hotel
+-------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Gumaan Resort Skardu
------------------------
+--------------------
 Seasons:
   • peak: June - September
   • off: September - December
@@ -653,8 +1361,15 @@ Room Types:
   Family Suite
     Price: PKR 45,000
 
+Hashupi Resort
+--------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Himmel Hotel Skardu
------------------------
+-------------------
 Seasons:
   • peak: May 24 - Sep 15
   • blossom: Apr 1 - May 23
@@ -692,7 +1407,7 @@ Room Types:
       • Blossom: PKR 110,000
 
 Hispar Hotel Skardu
------------------------
+-------------------
 Room Types:
 
   Standard
@@ -710,8 +1425,22 @@ Room Types:
   Deluxe Family Plus
     Price: PKR 18,000
 
+Hotel Areena
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hotel Summit
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 IFQ Premier Skardu
------------------------
+------------------
 Room Types:
 
   Standard
@@ -721,7 +1450,7 @@ Room Types:
     Price: PKR 25,000
 
 Khar Hotel Skardu
------------------------
+-----------------
 Room Types:
 
   Twin Master
@@ -734,8 +1463,11 @@ Room Types:
       • Peak: PKR 32,500
       • Off-season: PKR 32,500
 
+  Executive Room
+    Price: PKR 25,000
+
 Khoj Hotel Skardu
------------------------
+-----------------
 Seasons:
   • peak: May - September
   • off: September - February
@@ -743,19 +1475,37 @@ Seasons:
 Room Types:
 
   River Edge King Hammock Villa
-    Price Range: PKR 42,000 - 52,000
+    Seasonal Prices:
+      • Peak: PKR 52,000
+      • Off-season: PKR 42,000
 
   River View Loft Villa
-    Price Range: PKR 38,000 - 48,000
+    Seasonal Prices:
+      • Peak: PKR 48,000
+      • Off-season: PKR 38,000
 
   River View Family Villa
-    Price Range: PKR 38,000 - 48,000
+    Seasonal Prices:
+      • Peak: PKR 48,000
+      • Off-season: PKR 38,000
 
   River Edge Loft Hammock Villa
-    Price Range: PKR 47,000 - 57,000
+    Seasonal Prices:
+      • Peak: PKR 57,000
+      • Off-season: PKR 47,000
+
+  Executive Room
+    Price: PKR 25,000
+
+Maple Hotels Skardu
+-------------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
 
 Maple Resort Skardu
------------------------
+-------------------
 Room Types:
 
   Executive Hut
@@ -768,14 +1518,35 @@ Room Types:
     Price: PKR 26,500
 
 Mountain View Hotel Skardu
------------------------
+--------------------------
 Room Types:
 
   Standard
     Price: PKR 5,000
 
+Oasis Resort
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+PC Legacy
+---------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+PC Skardu
+---------
+Room Types:
+
+  Executive Room
+    Price: PKR 40,000
+
 Qayam Hotels Skardu
------------------------
+-------------------
 Room Types:
 
   Deluxe
@@ -787,8 +1558,15 @@ Room Types:
   Fort Rooms
     Price Range: PKR 21,000 - 34,500
 
+Rivaj Resort
+------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 Rockview Hotel Skardu
------------------------
+---------------------
 Room Types:
 
   Standard
@@ -834,8 +1612,22 @@ Room Types:
   Shangrila Chalet
     Price: PKR 210,000
 
+Shigar Serena
+-------------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Signature Skardu
+----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 Skardu Dera Lamsa
------------------------
+-----------------
 Seasons:
   • peak: June - September
   • blossom: March - May
@@ -867,13 +1659,72 @@ Room Types:
       • Blossom: PKR 60,999
       • Off-season: PKR 45,999
 
+Skardu Saraye
+-------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Skardu View
+-----------
+Room Types:
+
+  Standard Room
+    Price: PKR 5,000
+
+Snowland Resort
+---------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+SUV Residency
+-------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Tibet Hotel
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 
 ================================================================================
 SWAT
 ================================================================================
 
+Azur Lagoon
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Bahrain Continental
+-------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 12,000
+
+Blue Diamond
+------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 Blue Ocean Kalam
------------------------
+----------------
 Room Types:
 
   Couple
@@ -889,7 +1740,7 @@ Room Types:
     Price: PKR 18,000
 
 Bulj Al Swat Hotel
------------------------
+------------------
 Room Types:
 
   Standard Room
@@ -902,7 +1753,7 @@ Room Types:
     Price: PKR 32,000
 
 Eagle Nest Swat
------------------------
+---------------
 Room Types:
 
   Standard
@@ -910,6 +1761,51 @@ Room Types:
 
   Deluxe
     Price: PKR 7,000
+
+Florida
+-------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Hill City Hotel (Fizaghat)
+--------------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+Holiday Inn
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Hotel One Swat (Fizaghat)
+-------------------------
+Room Types:
+
+  Executive
+    Price: PKR 25,000
+
+Kabir Hotel
+-----------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
+Kuwait Continental (Bahrain)
+----------------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 12,000
 
 Kuwait Continental Swat
 -----------------------
@@ -930,8 +1826,42 @@ Room Types:
   Presidential
     Price: PKR 17,999
 
+Lemar Hotel
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+  Executive Room
+    Price: PKR 25,000
+
+North Hills (Bahrain)
+---------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+  Deluxe
+    Price: PKR 12,000
+
+River Nest (Fizaghat)
+---------------------
+Room Types:
+
+  Standard
+    Price: PKR 5,000
+
+Royal Elite
+-----------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
 Swat Palace Hotel
------------------------
+-----------------
 Room Types:
 
   Deluxe Twin
@@ -943,275 +1873,42 @@ Room Types:
   Presidential Suite
     Price: PKR 30,000
 
+Water Vibe Hotel
+----------------
+Room Types:
+
+  Deluxe Room
+    Price: PKR 15,000
+
+Zen Luxus
+---------
+Room Types:
+
+  Executive Room
+    Price: PKR 25,000
+
 
 ================================================================================
 SUMMARY STATISTICS
 ================================================================================
 
-Total Cities: 13
-Total Hotels: 67
-Total Room Types: 352
+Total Cities: 15
+Total Hotels: 180
+Total Room Types: 334
 
 Cities:
-  • Astore: 0 hotels
+  • Astore: 4 hotels
+  • Balakot: 6 hotels
+  • Besham: 3 hotels
   • Chilas: 1 hotel
-  • Fairy Meadows: 3 hotels
-  • Hunza: 7 hotels
+  • Fairy Meadows: 5 hotels
+  • Hunza: 28 hotels
   • Islamabad: 3 hotels
-  • Kashmir: 10 hotels
+  • Kashmir: 30 hotels
   • Khaplu: 1 hotel
-  • Naran: 4 hotels
-  • Nathia Gali: 2 hotels
-  • Shogran: 2 hotels
-  • Skardu: 12 hotels
-  • Swat: 5 hotels
-  - Lake Side Deluxe Room
-  - Family Room
-  - Executive Suite
-  - Swiss Cottage
-  - Swiss Villa
-  - 2 Bedroom Suite
-  - 3 Bedroom Suite
-  - Shangrila Chalet
-
-Gumaan Resort Skardu
-  - Deluxe Hut
-  - Executive Hut
-  - Presidential Suite
-  - Family Suite
-
-Rockview Hotel Skardu
-  - Standard
-
-Mountain View Hotel Skardu
-  - Standard
-
-Dream Land Hotel Skardu
-  - Standard
-
-Abbashah Hotel Skardu
-  - Standard
-
-Mulberry Hotel Hunza
-  - Deluxe
-  - Executive
-  - Family Hut
-
-Hermes Hotel Hunza
-  - Standard
-  - Deluxe
-
-Offto Resort Hunza
-  - 1 Chalet Bedroom
-  - 2 Chalet Bedroom
-  - 3 Chalet Villa
-  - Orchard Hut 1 Bed
-  - Orchard Hut 2 Bed
-
-Farme Resort Hunza
-  - Standard Room (Double)
-  - Standard Room (Triple)
-  - Deluxe Balcony Room (Double)
-  - Deluxe Balcony Room (Triple)
-  - Deluxe Terrace Room (Double)
-  - Deluxe Terrace Room (Triple)
-  - Panoramic Room (Double)
-  - Panoramic Room (Triple)
-  - Junior Suite (Double)
-  - Junior Suite (Triple)
-  - Junior Suite (Quad)
-  - Penthouse Suite (Double)
-  - Penthouse Suite (Quad)
-  - Presidential Suite (Double)
-  - Presidential Suite (Quad)
-
-Qayam Hotels Hunza
-  - Standard (Double)
-  - Standard (Triple)
-  - Deluxe
-  - Executive (Double)
-  - Executive (Triple)
-
-The Consorts Resort Hunza
-  - Deluxe
-  - Contemporary With Balcony
-  - Exclusive With Infinity View & Balcony
-
-Al-Barakaat Hotel Hunza
-  - Single Bed (1 Person, Breakfast, WiFi)
-  - Double Room (1 Master, Breakfast, WiFi)
-  - Twin Bed (2 Singles, Breakfast, WiFi)
-  - Deluxe Room (1 Master + 1 Single, Breakfast, WiFi)
-
-Hunza Bliss
-  - Standard Room (1 Master + 1 Sofa Bed)
-  - Standard Triple (1 Master + 1 Single Bed)
-  - Standard Family (2 Master + 1 Single Bed)
-  - Deluxe Room (1 Master + 1 Sofa Bed)
-  - Deluxe Triple (1 Master + 1 Single Bed)
-  - Deluxe Family (2 Master + 1 Single Bed)
-  - Deluxe Family Suite (2 Splendid Large Size Rooms, upto 7-9 persons)
-  - Executive Family Room (2 King-Sized Master Beds + 1 Sofa Bed, Mountain View)
-  - Executive Family Suite (2 Splendid Large Rooms, 2 Private Washrooms, Upto 9-10 persons)
-
-Sun Rise Hotel Chilas
-  - Standard Room
-
-Eagle Nest Swat
-  - Standard
-  - Deluxe
-
-Blue Ocean Kalam
-  - Couple
-  - Standard
-  - Executive
-  - Suite
-
-Swat Palace Hotel
-  - Deluxe Twin
-  - Executive King
-  - Presidential Suite
-
-Kuwait Continental Swat
-  - Budget Room
-  - Standard
-  - Deluxe
-  - Family Deluxe
-  - Presidential
-
-Bulj Al Swat Hotel
-  - Standard Room
-  - Deluxe Room
-  - Superior Deluxe with Jacuzzi
-
-North Palace Khaplu
-  - Budget Suite
-  - Deluxe Suite
-  - Premium Suite
-
-Semari Resort Kashmir
-  - Camps
-  - Huts
-  - Cottages
-
-Spruce Resort Shogran
-  - Standard
-  - Deluxe
-  - Luxury Suite
-
-Spruce Resort Khanian
-  - Standard
-  - Luxury Family
-  - Presidential Suite
-
-Hotel Index Islamabad
-  - Master
-  - Triple
-  - Quad
-  - Penta
-
-Grand Hotel Islamabad
-  - Standard Room (+tax)
-  - Deluxe Room (+tax)
-  - Executive Room (+tax)
-  - Family Room (+tax)
-
-Hotel Redline Islamabad
-  - Single
-  - Double
-  - Triple
-
-Sharda Lodge
-  - River Facing Room
-  - Standard View Room
-
-Corner View Cottage Taobat
-  - Standard Room
-  - Deluxe Room
-
-Shangrila Taobat
-  - Standard Cottage
-  - Deluxe Cottage
-
-Nathia Lodge
-  - Ground Floor
-  - First Floor Family Deluxe
-  - Second Floor Family Premium
-  - Full Lodge
-
-Snowline Residence
-  - Deluxe Suite (3 persons)
-  - Luxury Suite (3 persons)
-  - Executive Suite (5 persons)
-  - Deluxe Suite Plus (5 persons)
-
-Hotel Corner Cottage Arangkel
-  - Standard
-  - Deluxe
-  - Executive
-
-Timber Resort Keran Kashmir
-  - Standard Room (Building, max 2 persons)
-  - Deluxe Room (Building)
-  - Resort 1-B/2-B/3-B
-  - Resort 1-A/2-A/3-A/4-A/5-A
-
-Ibex Cottage Keran
-  - Standard Room
-  - Deluxe Room
-
-Keran Resort Kashmir
-  - Standard Room
-  - Executive Room
-
-Arangkel Wanderlust Resort
-  - Rustic Cottage Room
-  - Standard Room
-  - Deluxe Room (Heating +2500)
-  - Family Room (Heating +2500)
-  - Executive Room (Heating +2500)
-
-Arangkel Wanderlust Resort (Second Hotel)
-  - Cozy Room
-  - Cozy View Room
-  - Deluxe Room (Heating +2500)
-  - Executive Room (Heating +2500)
-
-Swiss Wood Cottages Naran
-  - Master Bed (2 persons, Breakfast included)
-  - Triple Bed (3 persons, Breakfast included)
-  - Four Bed (4 persons, Breakfast included)
-  - Suite Room (7 persons, Breakfast included)
-
-Hotel Mount Feast Naran
-  - Deluxe w/o balcony
-  - Deluxe with balcony
-  - Executive room
-  - Executive addon
-  - Triplet room
-  - Quad room
-  - Family room
-  - Presidential Suite
-  - Executive Suite
-
-Riviera Resort Naran
-  - Standard Room (1 Master Bed, Breakfast)
-  - Master Suite (1 Bed, Living Room, Terrace, Breakfast)
-  - Family Deluxe Room River View (1 Master + 1 Single, Terrace, Breakfast)
-  - Family Deluxe Room Mountain View (1 Master + 1 Single, Terrace, Breakfast)
-  - VIP Deluxe Room River View (1 Master + 1 Single + 4 Person Sitting, Spacious, Terrace, Breakfast)
-  - Royal Suite/Apartment River View (2 Bed Rooms, Lounge with 12 Sofa Seats, 10 Seater Dining Table, Terrace, Breakfast)
-  - VIP Suite/Apartment Mountain View (3 Bed Rooms, Lounge with 12 Sofa Seats, 10 Seater Dining Table, Terrace, Breakfast)
-  - Executive Suite/Apartment River View (3 Bed Rooms, Lounge with 14 Sofa Seats, 12 Seater Dining Table, Terrace, Breakfast)
-
-Kings Inn Naran
-  - Standard Room
-
-Hotel Shambala
-  - Standard
-
-Hotel Gateway
-  - Standard
-
-Hotel Raikot Serai
-  - Standard
+  • Murree: 14 hotels
+  • Naran: 14 hotels
+  • Nathia Gali: 13 hotels
+  • Shogran: 6 hotels
+  • Skardu: 32 hotels
+  • Swat: 20 hotels

@@ -6,8 +6,10 @@ const hotelsFile = path.join(__dirname, '../src/lib/data/hotels.ts');
 const content = fs.readFileSync(hotelsFile, 'utf-8');
 
 // Extract the hotels array more carefully
-const arrayStart = content.indexOf('export const hotels: Hotel[] = [') + 33;
-const arrayEnd = content.indexOf('];', arrayStart);
+const arrayMarker = 'export const hotels: Hotel[] = [';
+const markerIndex = content.indexOf(arrayMarker);
+const arrayStart = markerIndex === -1 ? -1 : markerIndex + arrayMarker.length - 1;
+const arrayEnd = arrayStart === -1 ? -1 : content.indexOf('];', arrayStart);
 
 if (arrayStart === -1 || arrayEnd === -1) {
   console.error('Could not find hotels array');
