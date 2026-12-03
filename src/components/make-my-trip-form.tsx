@@ -188,6 +188,7 @@ const phoneRegex13Digit = /^\+92\d{10}$/;
 const phoneRegex11Digit = /^03\d{9}$/;
 const LABEL_ICON_CLASS = "h-4 w-4 shrink-0 text-black";
 const VALIDATION_ICON_CLASS = "h-4 w-4 shrink-0 text-black";
+const ROOM_TYPE_SELECT_CLASS = "h-10 w-full max-w-[18rem] rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-900 shadow-sm outline-none transition focus:border-[#b98d00] focus:ring-2 focus:ring-[#fcc000]/20 disabled:cursor-not-allowed disabled:bg-stone-50 disabled:text-stone-500 overflow-hidden text-ellipsis";
 
 function getKashmirHotelsForLocation(
   location: KashmirStayLocation,
@@ -294,6 +295,8 @@ export function MakeMyTripForm() {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const plannerFormRef = useRef<HTMLFormElement>(null);
+  const submitErrorRef = useRef<HTMLDivElement>(null);
+  const quoteErrorRef = useRef<HTMLParagraphElement>(null);
   const [plannerStep, setPlannerStep] = useState(1);
   const [activePlannerDestination, setActivePlannerDestination] = useState<string>(plannerInspirations[0].city);
   const [stepError, setStepError] = useState("");
@@ -376,6 +379,24 @@ export function MakeMyTripForm() {
   const previousQuotationRef = useRef<QuotationBreakdown | null>(null);
   const luxuryDropdownRef = useRef<HTMLDivElement | null>(null);
   const honeymoonDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const target = stepError
+      ? document.getElementById("trip-planner-validation-error")
+      : submitError
+        ? submitErrorRef.current
+        : quoteError
+          ? quoteErrorRef.current
+          : null;
+
+    if (!target) return;
+
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    target.focus({ preventScroll: true });
+  }, [stepError, submitError, quoteError, plannerStep, reduceMotion]);
 
   // Close luxury dropdown on outside click
   useEffect(() => {
@@ -3292,7 +3313,7 @@ export function MakeMyTripForm() {
                       return (
                         <div key={city} className="flex min-h-16 items-center justify-between gap-3 border border-stone-200 bg-[#fffdf8] px-3 py-2 text-stone-950">
                           <span className="min-w-0">
-                            <span className="block truncate text-[11px] font-semibold uppercase tracking-wide text-stone-800">{city}</span>
+                            <span className="block truncate text-[11px] font-semibold uppercase tracking-wide text-stone-800">{city === "Swat" ? "Kalam" : city}</span>
                             <span className="mt-0.5 block text-[10px] text-stone-500">
                               {nights === 0 ? "Day trip · transport only" : `${nights} night${nights === 1 ? "" : "s"}`}
                             </span>
@@ -3540,7 +3561,7 @@ export function MakeMyTripForm() {
                                 )
                               )
                             }
-                            className="h-10 w-full rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500"
+                            className={ROOM_TYPE_SELECT_CLASS}
                           >
                             <option value="">Select room...</option>
                             {selectedHotel?.rooms
@@ -3575,7 +3596,7 @@ export function MakeMyTripForm() {
                     value={roomId}
                     onChange={(e) => setRoomId(e.target.value)}
                     disabled={!hotelId}
-                    className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 appearance-none w-full overflow-hidden text-ellipsis"
+                    className={ROOM_TYPE_SELECT_CLASS}
                   >
                     <option value="">
                       {!hotelId ? "Select hotel first" : availableRooms.length === 0 ? "No rooms available" : "Choose a room..."}
@@ -3647,7 +3668,7 @@ export function MakeMyTripForm() {
                               })
                             }
                             disabled={!currentSelection?.hotelId}
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                            className={ROOM_TYPE_SELECT_CLASS}
                           >
                             <option value="">Select room...</option>
                             {selectedHotel?.rooms
@@ -3734,7 +3755,7 @@ export function MakeMyTripForm() {
                                 )
                               }
                               disabled={!stay.hotelId}
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                              className={ROOM_TYPE_SELECT_CLASS}
                             >
                               <option value="">Select room...</option>
                               {selectedHotel?.rooms
@@ -3847,7 +3868,7 @@ export function MakeMyTripForm() {
                               })
                             }
                             disabled={!currentSelection?.hotelId}
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                            className={ROOM_TYPE_SELECT_CLASS}
                           >
                             <option value="">Select executive room...</option>
                             {selectedHotel?.rooms
@@ -3961,7 +3982,7 @@ export function MakeMyTripForm() {
                               })
                             }
                             disabled={!currentSelection?.hotelId}
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                            className={ROOM_TYPE_SELECT_CLASS}
                           >
                             <option value="">Select room...</option>
                             {selectedHotel?.rooms
@@ -4050,7 +4071,7 @@ export function MakeMyTripForm() {
                                 )
                               }
                               disabled={!stay.hotelId}
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                              className={ROOM_TYPE_SELECT_CLASS}
                             >
                               <option value="">Select room...</option>
                               {selectedHotel?.rooms
@@ -4172,7 +4193,7 @@ export function MakeMyTripForm() {
                                 )
                               }
                               disabled={!stay.hotelId}
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                              className={ROOM_TYPE_SELECT_CLASS}
                             >
                               <option value="">Select room...</option>
                               {selectedHotel?.rooms
@@ -4281,7 +4302,7 @@ export function MakeMyTripForm() {
                               })
                             }
                             disabled={!currentSelection?.hotelId}
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:bg-[#f8efc8] disabled:text-stone-500 overflow-hidden text-ellipsis"
+                            className={ROOM_TYPE_SELECT_CLASS}
                           >
                             <option value="">Select room...</option>
                             {selectedHotel?.rooms
@@ -4528,13 +4549,13 @@ export function MakeMyTripForm() {
             )}
 
             {submitError && (
-              <div className="rounded-[15px] bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+              <div ref={submitErrorRef} role="alert" tabIndex={-1} className="rounded-[15px] bg-red-50 border border-red-200 p-4 text-sm text-red-800">
                 {submitError}
               </div>
             )}
 
             {quoteError ? (
-              <p role="alert" className="rounded-[15px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p ref={quoteErrorRef} role="alert" tabIndex={-1} className="rounded-[15px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
                 {quoteError}
               </p>
             ) : null}

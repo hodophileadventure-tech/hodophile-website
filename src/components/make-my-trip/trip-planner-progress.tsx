@@ -72,7 +72,7 @@ export function TripPlannerProgress({
           );
         })}
       </ol>
-      {error ? <p role="alert" className="mt-3 border-l-2 border-red-600 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p> : null}
+      {error ? <p id="trip-planner-validation-error" role="alert" tabIndex={-1} className="mt-3 border-l-2 border-red-600 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p> : null}
     </nav>
   );
 }
