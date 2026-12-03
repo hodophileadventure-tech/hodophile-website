@@ -83,6 +83,14 @@ test("limits Malam Jabba stays to the requested Bahrain and Fizaghat hotels", ()
   );
 
   assert.deepEqual(prices, {
+    "Eagle Nest Swat": { Standard: 5000, Deluxe: 7000 },
+    "Kuwait Continental Swat": {
+      "Budget Room": 5999,
+      Standard: 11999,
+      Deluxe: 13999,
+      "Family Deluxe": 14999,
+      Presidential: 17999,
+    },
     "Kuwait Continental (Bahrain)": { Standard: 5000, Deluxe: 12000 },
     "Bahrain Continental": { Standard: 5000, Deluxe: 12000 },
     "North Hills (Bahrain)": { Standard: 5000, Deluxe: 12000 },
@@ -91,6 +99,38 @@ test("limits Malam Jabba stays to the requested Bahrain and Fizaghat hotels", ()
     "River Nest (Fizaghat)": { Standard: 5000 },
   });
   assert.ok(getHotelsByCity("Malam Jabba").length < getHotelsByCity("Swat").length);
+});
+
+test("keeps Malam Jabba hotels out of Swat/Kalam and adds the requested Kalam hotels", () => {
+  const swatHotelNames = getHotelsByCity("Swat").map((hotel) => hotel.name);
+  const malamJabbaHotelNames = getHotelsByCity("Malam Jabba").map((hotel) => hotel.name);
+  const kalamHotels = getHotelsByCity("Swat").filter((hotel) =>
+    hotel.name === "Down Town Motel Kalam" || hotel.name === "New Honeymoon Hotel",
+  );
+
+  for (const hotelName of [
+    "Eagle Nest Swat",
+    "Kuwait Continental Swat",
+    "Kuwait Continental (Bahrain)",
+    "Bahrain Continental",
+    "North Hills (Bahrain)",
+    "Hill City Hotel (Fizaghat)",
+    "River Nest (Fizaghat)",
+  ]) {
+    assert.ok(!swatHotelNames.includes(hotelName), `${hotelName} should not appear in Swat/Kalam`);
+    assert.ok(malamJabbaHotelNames.includes(hotelName), `${hotelName} should appear under Malam Jabba`);
+  }
+
+  assert.deepEqual(
+    Object.fromEntries(kalamHotels.map((hotel) => [
+      hotel.name,
+      { location: hotel.location, rooms: Object.fromEntries(hotel.rooms.map((room) => [room.name, room.price])) },
+    ])),
+    {
+      "Down Town Motel Kalam": { location: "Kalam", rooms: { Standard: 5000 } },
+      "New Honeymoon Hotel": { location: "Kalam", rooms: { Standard: 5000 } },
+    },
+  );
 });
 
 test("includes the supplied Kashmir-area hotels and rates", () => {

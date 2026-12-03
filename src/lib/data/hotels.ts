@@ -16,7 +16,7 @@ export interface Room {
 export interface Hotel {
   id: string;
   name: string;
-  location?: "Keran" | "Neelum" | "Sharda" | "Arangkel" | "Taobat";
+  location?: "Keran" | "Neelum" | "Sharda" | "Arangkel" | "Taobat" | "Kalam" | "Malam Jabba" | "Bahrain" | "Fizaghat";
   city:
     | "Skardu"
     | "Hunza"
@@ -584,6 +584,7 @@ export const hotels: Hotel[] = [
     id: "eagle-nest-swat",
     name: "Eagle Nest Swat",
     city: "Swat",
+    location: "Malam Jabba",
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 7000 },
@@ -593,6 +594,7 @@ export const hotels: Hotel[] = [
     id: "blue-ocean-kalam",
     name: "Blue Ocean Kalam",
     city: "Swat",
+    location: "Kalam",
     rooms: [
       { name: "Couple", price: 6000 },
       { name: "Standard", price: 7500 },
@@ -614,6 +616,7 @@ export const hotels: Hotel[] = [
     id: "kuwait-continental-swat",
     name: "Kuwait Continental Swat",
     city: "Swat",
+    location: "Malam Jabba",
     rooms: [
       { name: "Budget Room", price: 5999 },
       { name: "Standard", price: 11999 },
@@ -640,6 +643,7 @@ export const hotels: Hotel[] = [
     id: "kuwait-continental-bahrain",
     name: "Kuwait Continental (Bahrain)",
     city: "Swat",
+    location: "Bahrain",
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 12000 },
@@ -649,6 +653,7 @@ export const hotels: Hotel[] = [
     id: "bahrain-continental",
     name: "Bahrain Continental",
     city: "Swat",
+    location: "Bahrain",
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 12000 },
@@ -658,6 +663,7 @@ export const hotels: Hotel[] = [
     id: "north-hills-bahrain",
     name: "North Hills (Bahrain)",
     city: "Swat",
+    location: "Bahrain",
     rooms: [
       { name: "Standard", price: 5000 },
       { name: "Deluxe", price: 12000 },
@@ -667,18 +673,21 @@ export const hotels: Hotel[] = [
     id: "hill-city-hotel-fizaghat",
     name: "Hill City Hotel (Fizaghat)",
     city: "Swat",
+    location: "Fizaghat",
     rooms: [{ name: "Standard", price: 5000 }],
   },
   {
     id: "hotel-one-swat-fizaghat",
     name: "Hotel One Swat (Fizaghat)",
     city: "Swat",
+    location: "Fizaghat",
     rooms: [{ name: "Executive", price: 25000 }],
   },
   {
     id: "river-nest-fizaghat",
     name: "River Nest (Fizaghat)",
     city: "Swat",
+    location: "Fizaghat",
     rooms: [{ name: "Standard", price: 5000 }],
   },
   {
@@ -1325,12 +1334,14 @@ export const hotels: Hotel[] = [
     id: "zen-luxus-kalam",
     name: "Zen Luxus",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Executive Room", price: 25000 }],
   },
   {
     id: "lemar-hotel-kalam",
     name: "Lemar Hotel",
     city: "Swat",
+    location: "Kalam",
     rooms: [
       { name: "Deluxe Room", price: 15000 },
       { name: "Executive Room", price: 25000 },
@@ -1340,43 +1351,64 @@ export const hotels: Hotel[] = [
     id: "florida-kalam",
     name: "Florida",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Executive Room", price: 25000 }],
   },
   {
     id: "azur-lagoon-kalam",
     name: "Azur Lagoon",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Executive Room", price: 25000 }],
   },
   {
     id: "kabir-hotel-kalam",
     name: "Kabir Hotel",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Executive Room", price: 25000 }],
   },
   {
     id: "blue-diamond-kalam",
     name: "Blue Diamond",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Deluxe Room", price: 15000 }],
   },
   {
     id: "royal-elite-kalam",
     name: "Royal Elite",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Deluxe Room", price: 15000 }],
   },
   {
     id: "holiday-inn-kalam",
     name: "Holiday Inn",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Deluxe Room", price: 15000 }],
   },
   {
     id: "water-vibe-hotel-kalam",
     name: "Water Vibe Hotel",
     city: "Swat",
+    location: "Kalam",
     rooms: [{ name: "Deluxe Room", price: 15000 }],
+  },
+  {
+    id: "down-town-motel-kalam",
+    name: "Down Town Motel Kalam",
+    city: "Swat",
+    location: "Kalam",
+    rooms: [{ name: "Standard", price: 5000 }],
+  },
+  {
+    id: "new-honeymoon-hotel-kalam",
+    name: "New Honeymoon Hotel",
+    city: "Swat",
+    location: "Kalam",
+    rooms: [{ name: "Standard", price: 5000 }],
   },
   {
     id: "tember-resort-keran",
@@ -1645,6 +1677,8 @@ const hotelCityAliases: Record<string, string> = {
 };
 
 const MALAM_JABBA_HOTEL_IDS = new Set([
+  "eagle-nest-swat",
+  "kuwait-continental-swat",
   "kuwait-continental-bahrain",
   "bahrain-continental",
   "north-hills-bahrain",
@@ -1664,6 +1698,9 @@ export function getHotelsByCity(
   const cityHotels = hotels.filter((hotel) => hotel.city === resolvedCity);
   if (city === "Malam Jabba") {
     return cityHotels.filter((hotel) => MALAM_JABBA_HOTEL_IDS.has(hotel.id));
+  }
+  if (city === "Swat") {
+    return cityHotels.filter((hotel) => !MALAM_JABBA_HOTEL_IDS.has(hotel.id));
   }
   if (resolvedCity === "Kashmir" && city !== "Kashmir") {
     const location = city === "Arang Kel" ? "Arangkel" : city;
