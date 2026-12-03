@@ -2,6 +2,8 @@ import type { QuotationBreakdown } from "./pricingEngine";
 import { formatPKR } from "./currency";
 import type { PromotionSummary } from "./promotions/promotion-types";
 
+const WHATSAPP_TIMEOUT_MS = 8_000;
+
 export interface WhatsAppMessage {
   customerName: string;
   customerPhone: string;
@@ -83,6 +85,7 @@ export async function sendWhatsAppNotification(
         From: `whatsapp:${process.env.WHATSAPP_FROM_NUMBER || ""}`,
         Body: message,
       }).toString(),
+      signal: AbortSignal.timeout(WHATSAPP_TIMEOUT_MS),
     });
 
     if (response.ok) {

@@ -425,49 +425,58 @@ export async function POST(request: NextRequest) {
       roomType = body.roomId || "";
     }
 
-    // Save quotation to Google Sheet
-    const sheetSaveResult = await saveQuotationToSheet({
-      customerName: body.customerName,
-      customerPhone: body.customerPhone,
-      startingPoint: body.startingPoint,
-      tripDate: body.tripDate,
-      routeId: isCustomItinerary ? "custom-itinerary" : body.routeId,
-      route: isCustomItinerary ? body.customRouteLabel || body.customCities?.join(" + ") || "Custom Package" : route?.name || body.routeId,
-      destination: isCustomItinerary ? body.customRouteLabel || body.customCities?.join(" + ") || "Custom Package" : route?.name?.split("&")[0]?.trim() || "",
-      destinationCity: isCustomItinerary ? "Custom" : route?.city || "",
-      routeDurationDays: isCustomItinerary
-        ? Math.max(1, Object.values(body.multiCityNights || {}).reduce((sum, nights) => sum + nights, 0))
-        : route?.duration || 0,
-      routeDirection: isCustomItinerary ? "Custom itinerary" : route?.direction || "",
-      routeItinerary,
-      vehicle: body.vehicleName,
-      hotel: hotelName,
-      hotelCategory: body.hotelCategory || "",
-      roomType: roomType,
-      numberOfRooms: body.numberOfRooms,
-      adults: body.adults,
-      kids: body.kids || 0,
-      kidsAges: body.kidsAges || [],
-      tourType: body.tourType,
-      travelMode: body.travelMode || "road",
-      isMultiCity: isMultiCity || isCustomItinerary,
-      multiCityHotels: body.multiCityHotels,
-      multiCityNights: body.multiCityNights,
-      singleCityHotelStays: body.singleCityHotelStays,
-      customCityHotelStays: body.customCityHotelStays,
-      itinerary: body.itinerary,
-      transportCost: quotation.transportCost,
-      hotelCost: quotation.hotelCost,
-      jeepAddonsCost: quotation.jeepAddonsCost,
-      subtotal: quotation.subtotal,
-      markupAmount: quotation.markupAmount,
-      totalCost: quotation.totalCost,
-      perPersonCost: quotation.perPersonCost,
-      promoCode: quotation.promotion?.code,
-      discountPercent: quotation.promotion?.discountPercent,
-      discountAmount: quotation.promotion?.discountAmount,
-      originalTotalCost: quotation.promotion?.originalPrice,
-    });
+    // Save the quotation and notify the team independently.
+    const [sheetSaveResult, whatsappResult] = await Promise.all([
+      saveQuotationToSheet({
+        customerName: body.customerName,
+        customerPhone: body.customerPhone,
+        startingPoint: body.startingPoint,
+        tripDate: body.tripDate,
+        routeId: isCustomItinerary ? "custom-itinerary" : body.routeId,
+        route: isCustomItinerary ? body.customRouteLabel || body.customCities?.join(" + ") || "Custom Package" : route?.name || body.routeId,
+        destination: isCustomItinerary ? body.customRouteLabel || body.customCities?.join(" + ") || "Custom Package" : route?.name?.split("&")[0]?.trim() || "",
+        destinationCity: isCustomItinerary ? "Custom" : route?.city || "",
+        routeDurationDays: isCustomItinerary
+          ? Math.max(1, Object.values(body.multiCityNights || {}).reduce((sum, nights) => sum + nights, 0))
+          : route?.duration || 0,
+        routeDirection: isCustomItinerary ? "Custom itinerary" : route?.direction || "",
+        routeItinerary,
+        vehicle: body.vehicleName,
+        hotel: hotelName,
+        hotelCategory: body.hotelCategory || "",
+        roomType: roomType,
+        numberOfRooms: body.numberOfRooms,
+        adults: body.adults,
+        kids: body.kids || 0,
+        kidsAges: body.kidsAges || [],
+        tourType: body.tourType,
+        travelMode: body.travelMode || "road",
+        isMultiCity: isMultiCity || isCustomItinerary,
+        multiCityHotels: body.multiCityHotels,
+        multiCityNights: body.multiCityNights,
+        singleCityHotelStays: body.singleCityHotelStays,
+        customCityHotelStays: body.customCityHotelStays,
+        itinerary: body.itinerary,
+        transportCost: quotation.transportCost,
+        hotelCost: quotation.hotelCost,
+        jeepAddonsCost: quotation.jeepAddonsCost,
+        subtotal: quotation.subtotal,
+        markupAmount: quotation.markupAmount,
+        totalCost: quotation.totalCost,
+        perPersonCost: quotation.perPersonCost,
+        promoCode: quotation.promotion?.code,
+        discountPercent: quotation.promotion?.discountPercent,
+        discountAmount: quotation.promotion?.discountAmount,
+        originalTotalCost: quotation.promotion?.originalPrice,
+      }),
+      sendWhatsAppNotification({
+        customerName: body.customerName,
+        customerPhone: body.customerPhone,
+        quotation,
+        promotion: quotation.promotion,
+        travelMode: body.travelMode,
+      }),
+    ]);
 
     if (!sheetSaveResult.success) {
       console.warn("Unable to save lead in Google Sheets.", sheetSaveResult.error);
@@ -488,15 +497,6 @@ export async function POST(request: NextRequest) {
     //     total_price: quotation.totalCost,
     //   },
     // });
-
-    // Send WhatsApp notification
-    const whatsappResult = await sendWhatsAppNotification({
-      customerName: body.customerName,
-      customerPhone: body.customerPhone,
-      quotation,
-      promotion: quotation.promotion,
-      travelMode: body.travelMode,
-    });
 
     // Fallback: log if WhatsApp not configured
     if (!whatsappResult.success) {

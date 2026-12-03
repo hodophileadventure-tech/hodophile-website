@@ -1,6 +1,8 @@
 import type { CustomCityHotelStay } from "./data/custom-city-stays";
 import type { GeneratedItinerary } from "./itinerary-generator";
 
+const GOOGLE_SHEETS_TIMEOUT_MS = 8_000;
+
 interface QuotationRecord {
   timestamp: string;
   customerName: string;
@@ -157,6 +159,7 @@ export async function saveQuotationToSheet(
           "Generated Itinerary",
         ],
       }),
+      signal: AbortSignal.timeout(GOOGLE_SHEETS_TIMEOUT_MS),
     });
 
     if (!response.ok) {
