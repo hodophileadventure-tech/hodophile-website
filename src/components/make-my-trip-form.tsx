@@ -330,8 +330,6 @@ export function MakeMyTripForm() {
   const computedJeepCount = adults + kids > 0 ? Math.ceil((adults + kids) / 6) : 0;
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [selectedPreplannedTrip, setSelectedPreplannedTrip] = useState("");
-  const [preplannedRoute, setPreplannedRoute] = useState<Route | null>(null);
   const [showLuxuryDropdown, setShowLuxuryDropdown] = useState(false);
   const [selectedLuxuryPackage, setSelectedLuxuryPackage] = useState<string | null>(null);
   const [showHoneymoonDropdown, setShowHoneymoonDropdown] = useState(false);
@@ -423,7 +421,6 @@ export function MakeMyTripForm() {
 
     // Clear other packages when luxury is selected
     setSelectedHoneymoonTour(null);
-    setSelectedPreplannedTrip("");
     
     setSelectedLuxuryPackage(packageKey);
     setShowLuxuryDropdown(false);
@@ -498,7 +495,6 @@ export function MakeMyTripForm() {
     if (matchedRoute) {
       // Clear other packages when honeymoon is selected
       setSelectedLuxuryPackage(null);
-      setSelectedPreplannedTrip("");
       
       setSelectedHoneymoonTour(tourSlug);
       setShowHoneymoonDropdown(false);
@@ -512,43 +508,6 @@ export function MakeMyTripForm() {
       // User can now select travel mode, vehicle, hotel, etc.
     }
   };
-
-  // Handle preplanned trip selection
-  useEffect(() => {
-    if (selectedPreplannedTrip) {
-      const routeSlug = PREPLANNED_TRIP_MAP[selectedPreplannedTrip];
-      const matchedRoute = routes.find((r) => r.slug === routeSlug);
-      if (matchedRoute) {
-        // Clear other packages when preplanned is selected
-        setSelectedLuxuryPackage(null);
-        setSelectedHoneymoonTour(null);
-        
-        setPreplannedRoute(matchedRoute);
-        setRouteId(matchedRoute.id);
-        setTourType("private"); // Lock to private tours
-        setHideAutoIslamabad(false); // Reset Islamabad toggle
-        
-        // For multi-city routes, cities are defined in multiCityConfig
-        // For single-city routes, use the route's city
-        // Use package flow: clear selectedCities so hotel selection uses route-based options
-        setSelectedCities([]);
-        setShogranStayLocation(null);
-        setCustomCityNights({}); // Clear custom nights - they'll be set by hotel selection
-        
-        // Clear hotel selections - they'll be auto-populated when route loads
-        setHotelId("");
-        setRoomId("");
-        setMultiCityHotels({});
-        setVehicleName("");
-      }
-    } else {
-      setPreplannedRoute(null);
-      setRouteId("");
-      setSelectedCities([]);
-      setShogranStayLocation(null);
-      setCustomCityNights({});
-    }
-  }, [selectedPreplannedTrip]);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -881,7 +840,7 @@ export function MakeMyTripForm() {
   };
 
   const selectedTripMonth = tripDate ? Number(tripDate.slice(5, 7)) : 5;
-  const isFixedPackageSelection = Boolean(selectedLuxuryPackage || selectedHoneymoonTour || selectedPreplannedTrip);
+  const isFixedPackageSelection = Boolean(selectedLuxuryPackage || selectedHoneymoonTour);
   const seasonalRoadStopoverCities = useMemo(() => {
     if (!isCustomCitySelection() || isFixedPackageSelection) return [];
     return getCustomRoadStopoverCities(selectedCities, travelMode as "road" | "air", selectedTripMonth);
@@ -1236,8 +1195,8 @@ export function MakeMyTripForm() {
     [computedJeepCount, selectedPackageJeepRides],
   );
 
-  // Detect if a package (luxury / honeymoon / preplanned) is currently chosen
-  const chosenPackage = useMemo<{ type: "luxury" | "honeymoon" | "preplanned"; key: string; label: string } | null>(() => {
+  // Detect if a package (luxury / honeymoon) is currently chosen
+  const chosenPackage = useMemo<{ type: "luxury" | "honeymoon"; key: string; label: string } | null>(() => {
     if (selectedLuxuryPackage) {
       const pkg = luxuryPackages[selectedLuxuryPackage];
       return { type: "luxury", key: selectedLuxuryPackage, label: pkg?.label ?? selectedLuxuryPackage };
@@ -1246,14 +1205,8 @@ export function MakeMyTripForm() {
       const card = orderedFeaturedTourCards.find((c) => c.slug === selectedHoneymoonTour);
       return { type: "honeymoon", key: selectedHoneymoonTour, label: card?.title ?? selectedHoneymoonTour };
     }
-    if (selectedPreplannedTrip) {
-      const card = orderedFeaturedTourCards.find((c) => c.slug === selectedPreplannedTrip);
-      return { type: "preplanned", key: selectedPreplannedTrip, label: card?.title ?? selectedPreplannedTrip };
-    }
     return null;
-  }, [selectedLuxuryPackage, selectedHoneymoonTour, selectedPreplannedTrip]);
-
-  const isPreplannedTripsLocked = Boolean(selectedLuxuryPackage || selectedHoneymoonTour);
+  }, [selectedLuxuryPackage, selectedHoneymoonTour]);
 
   const availableTravelModes = ["road", "air"] as const;
 
@@ -2708,7 +2661,7 @@ export function MakeMyTripForm() {
     `Package: ${chosenPackage?.label || selectedRoute?.name || "Custom itinerary"}`,
     ...(quotation?.promotion ? [`Promo Code: ${quotation.promotion.code}`, `Discount: ${quotation.promotion.discountPercent}%`, `Discount Amount: ${formatPKR(quotation.promotion.discountAmount)}`, `Original Total: ${formatPKR(quotation.promotion.originalPrice)}`] : []),
     `Estimated quotation: ${quotation ? formatPKR(quotation.totalCost + offRouteChargePKR) : "Pending"}`,
-    `Route notes: ${isSkarduPackage ? skarduRoutePlanDescription : preplannedRoute?.itinerary || selectedRoute?.itinerary || (usesSeasonalRoadStopovers ? seasonalRoadStopoverDescription : "No additional route notes listed.")}`,
+    `Route notes: ${isSkarduPackage ? skarduRoutePlanDescription : selectedRoute?.itinerary || (usesSeasonalRoadStopovers ? seasonalRoadStopoverDescription : "No additional route notes listed.")}`,
   ].join("\n");
 
   useEffect(() => {
@@ -2970,31 +2923,9 @@ export function MakeMyTripForm() {
               </label>
             </div>
 
-            {/* Show preplanned trip details if selected */}
-            {selectedPreplannedTrip && preplannedRoute && (
-              <div hidden={plannerStep !== 1} className="rounded-[22px] border border-[#f4d77d] bg-white p-4 shadow-[0_8px_22px_rgba(252,192,0,0.06)]">
-                <p className="text-sm text-stone-700 font-medium">
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin className={LABEL_ICON_CLASS} aria-hidden="true" />
-                    <strong>{preplannedRoute.name}</strong>
-                  </span>
-                </p>
-                <p className="text-xs text-stone-600 mt-1">Duration: {preplannedRoute.duration} days</p>
-                {preplannedRoute.itinerary && (
-                  <p className="text-xs text-stone-600 mt-2 italic">
-                    {isSkarduPackage ? skarduRoutePlanDescription : preplannedRoute.itinerary}
-                  </p>
-                )}
-                <RouteItineraryPreview
-                  days={isSkarduPackage ? undefined : preplannedRoute.dayByDayItinerary}
-                  pricing={isSkarduPackage && travelMode === "air" ? undefined : preplannedRoute.packagePricing}
-                />
-              </div>
-            )}
-
             {/* Trip Details - Always visible */}
             <div hidden={plannerStep !== 1} className="grid gap-4 rounded-[24px] border border-[#FCC000]/55 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.22),transparent_42%),radial-gradient(ellipse_at_100%_100%,rgba(130,88,0,0.2),transparent_40%),linear-gradient(145deg,#29200c_0%,#19170f_52%,#111_100%)] p-4 shadow-[0_14px_40px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(252,192,0,0.12)]">
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4">
                 <label className="grid gap-2 text-sm font-medium text-black">
                   <span className="flex items-center gap-2">
                     <CalendarDays className={LABEL_ICON_CLASS} aria-hidden="true" />
@@ -3010,53 +2941,7 @@ export function MakeMyTripForm() {
                   />
                 </label>
 
-                <label className="grid min-w-0 gap-2 text-sm font-medium text-black">
-                  <span className="flex items-center gap-2">
-                    <Map className={LABEL_ICON_CLASS} aria-hidden="true" />
-                    <span>Preplanned Trips</span>
-                  </span>
-                  <select
-                    value={selectedPreplannedTrip}
-                    disabled={isPreplannedTripsLocked}
-                    onChange={(e) => setSelectedPreplannedTrip(e.target.value)}
-                    className="glow-focus w-full min-w-0 rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 disabled:cursor-not-allowed disabled:bg-[#f8efc8] disabled:text-stone-400 disabled:opacity-70"
-                  >
-                    <option value="">Select a preplanned trip (optional)</option>
-                    {orderedFeaturedTourCards.map((tour) => (
-                      <option key={tour.slug} value={tour.slug}>
-                        {tour.title}
-                      </option>
-                    ))}
-                  </select>
-                  {isPreplannedTripsLocked && (
-                    <p className="mt-2 rounded-[14px] border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
-                      Remove the selected luxury or honeymoon package first to choose a preplanned trip.
-                    </p>
-                  )}
-                </label>
               </div>
-
-              {/* Show preplanned trip details if selected */}
-              {selectedPreplannedTrip && preplannedRoute && (
-                <div className="rounded-[22px] border border-[#f4d77d] bg-white p-4 shadow-[0_8px_22px_rgba(252,192,0,0.06)]">
-                  <p className="text-sm text-stone-700 font-medium">
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin className={LABEL_ICON_CLASS} aria-hidden="true" />
-                      <strong>{preplannedRoute.name}</strong>
-                    </span>
-                  </p>
-                  <p className="text-xs text-stone-600 mt-1">Duration: {preplannedRoute.duration} days</p>
-                  {preplannedRoute.itinerary && (
-                    <p className="text-xs text-stone-600 mt-2 italic">
-                      {isSkarduPackage ? skarduRoutePlanDescription : preplannedRoute.itinerary}
-                    </p>
-                  )}
-                  <RouteItineraryPreview
-                    days={isSkarduPackage ? undefined : preplannedRoute.dayByDayItinerary}
-                    pricing={isSkarduPackage && travelMode === "air" ? undefined : preplannedRoute.packagePricing}
-                  />
-                </div>
-              )}
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <label className="grid gap-2 text-sm font-medium text-black">
@@ -3171,7 +3056,6 @@ export function MakeMyTripForm() {
                     onClick={() => {
                       setSelectedLuxuryPackage(null);
                       setSelectedHoneymoonTour(null);
-                      setSelectedPreplannedTrip("");
                       setSelectedCities([]);
                       setShogranStayLocation(null);
                     }}
@@ -4509,7 +4393,7 @@ export function MakeMyTripForm() {
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Journey notes</p>
                     <p className="mt-2 text-sm leading-6 text-stone-700">
-                      {preplannedRoute?.itinerary || selectedRoute?.itinerary || "A route summary is shown above. Detailed day-by-day information is not listed for this custom selection."}
+                      {selectedRoute?.itinerary || "A route summary is shown above. Detailed day-by-day information is not listed for this custom selection."}
                     </p>
                   </div>
                 </div>
