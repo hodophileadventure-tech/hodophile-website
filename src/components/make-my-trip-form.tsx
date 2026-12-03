@@ -241,13 +241,11 @@ const destinationCardDetails: Record<string, { image?: string; description: stri
   Murree: { image: "/images/package-cards/images__honeymoon__murree-tour.webp", description: "Hill-station escapes" },
 };
 
-const plannerInspirations = [
-  { city: "Hunza", image: "/images/package-cards/hero-images__hunza.avif", description: "Terraced valleys beneath towering peaks." },
-  { city: "Skardu", image: "/images/package-cards/hero-images__skurdu.webp", description: "Glacial lakes, wide skies, and mountain roads." },
-  { city: "Naran", image: "/images/package-cards/hero-images__Naran.webp", description: "Alpine rivers and quiet lakeside mornings." },
-  { city: "Kashmir", image: "/images/package-cards/hero-images__kashmir.webp", description: "Forest trails and green valley hideaways." },
-  { city: "Swat", image: "/images/package-cards/hero-images__Sawat.webp", description: "A slower escape among cedar-covered hills." },
-] as const;
+const plannerInspiration = {
+  city: "Hunza",
+  image: "/images/package-cards/hero-images__hunza.avif",
+  description: "Terraced valleys beneath towering peaks.",
+};
 
 function getCustomRouteValidationRoute(startingPointValue: string, cities: string[]) {
   const start = startingPointValue.trim() || "Islamabad";
@@ -302,7 +300,6 @@ export function MakeMyTripForm() {
   const pendingValidationTargetRef = useRef<HTMLElement | null>(null);
   const [validationScrollRequest, setValidationScrollRequest] = useState(0);
   const [plannerStep, setPlannerStep] = useState(1);
-  const [activePlannerDestination, setActivePlannerDestination] = useState<string>(plannerInspirations[0].city);
   const [stepError, setStepError] = useState("");
   const [plannerSourceMessage, setPlannerSourceMessage] = useState("");
   
@@ -2679,7 +2676,6 @@ export function MakeMyTripForm() {
   const journeyLabel = isCustomCitySelection()
     ? effectiveSelectedCities.join(" + ") || "Custom itinerary"
     : selectedRoute?.name || "Your selected route";
-  const activeInspiration = plannerInspirations.find((destination) => destination.city === activePlannerDestination) ?? plannerInspirations[0];
   const journeyWhatsAppMessage = [
     "Hi Hodophile, I would like to plan this journey:",
     `Name: ${customerName || "Not provided"}`,
@@ -2805,7 +2801,7 @@ export function MakeMyTripForm() {
           <section aria-labelledby="planner-inspiration-heading" className="theme-preserve-dark relative isolate mb-6 min-h-[30rem] overflow-hidden rounded-[22px] bg-stone-950 sm:min-h-[34rem]">
             <AnimatePresence initial={false} mode="sync">
               <motion.div
-                key={activeInspiration.city}
+                key={plannerInspiration.city}
                 initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
@@ -2813,7 +2809,7 @@ export function MakeMyTripForm() {
                 className="absolute inset-0"
               >
                 <Image
-                  src={activeInspiration.image}
+                  src={plannerInspiration.image}
                   alt=""
                   fill
                   loading="eager"
@@ -2833,37 +2829,14 @@ export function MakeMyTripForm() {
                   Design a journey that feels like yours.
                 </h2>
                 <p aria-live="polite" className="mt-4 max-w-lg text-sm leading-7 !text-white/95 sm:text-base">
-                  {activeInspiration.description}
+                  {plannerInspiration.description}
                 </p>
                 <p className="mt-2 max-w-lg text-sm leading-7 !text-white/95 sm:text-base">
                   Explore routes, tailor your stay, and shape a Pakistan journey with a live estimate at every step.
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] !text-white/80">Choose a place to explore</p>
-                  <div className="flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Trip inspiration destinations">
-                    {plannerInspirations.map((destination) => {
-                      const isActive = destination.city === activeInspiration.city;
-                      return (
-                        <button
-                          key={destination.city}
-                          type="button"
-                          aria-pressed={isActive}
-                          onClick={() => setActivePlannerDestination(destination.city)}
-                          className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fcc000] ${
-                            isActive
-                              ? "border-[#fcc000] bg-[#fcc000] text-stone-950 shadow-lg shadow-black/20"
-                              : "border-white/35 bg-black/20 text-white backdrop-blur-sm hover:border-white hover:bg-white/15"
-                          }`}
-                        >
-                          {destination.city}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+              <div className="mt-8 flex justify-end">
                 <button
                   type="button"
                   onClick={() => {
