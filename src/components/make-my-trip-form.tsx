@@ -297,6 +297,10 @@ export function MakeMyTripForm() {
   const plannerFormRef = useRef<HTMLFormElement>(null);
   const submitErrorRef = useRef<HTMLDivElement>(null);
   const quoteErrorRef = useRef<HTMLParagraphElement>(null);
+  const customerNameRef = useRef<HTMLInputElement>(null);
+  const customerPhoneRef = useRef<HTMLInputElement>(null);
+  const pendingValidationTargetRef = useRef<HTMLElement | null>(null);
+  const [validationScrollRequest, setValidationScrollRequest] = useState(0);
   const [plannerStep, setPlannerStep] = useState(1);
   const [activePlannerDestination, setActivePlannerDestination] = useState<string>(plannerInspirations[0].city);
   const [stepError, setStepError] = useState("");
@@ -381,13 +385,14 @@ export function MakeMyTripForm() {
   const honeymoonDropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const target = stepError
-      ? document.getElementById("trip-planner-validation-error")
-      : submitError
-        ? submitErrorRef.current
-        : quoteError
-          ? quoteErrorRef.current
-          : null;
+    const target = pendingValidationTargetRef.current
+      ?? (stepError
+        ? document.getElementById("trip-planner-validation-error")
+        : submitError
+          ? submitErrorRef.current
+          : quoteError
+            ? quoteErrorRef.current
+            : null);
 
     if (!target) return;
 
@@ -396,7 +401,7 @@ export function MakeMyTripForm() {
       block: "center",
     });
     target.focus({ preventScroll: true });
-  }, [stepError, submitError, quoteError, plannerStep, reduceMotion]);
+  }, [stepError, submitError, quoteError, plannerStep, reduceMotion, validationScrollRequest]);
 
   // Close luxury dropdown on outside click
   useEffect(() => {
@@ -1901,6 +1906,7 @@ export function MakeMyTripForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    pendingValidationTargetRef.current = null;
     if (roomCapacityError) {
       setPlannerStep(3);
       setStepError(roomCapacityError);
@@ -1911,6 +1917,24 @@ export function MakeMyTripForm() {
     setSubmitError("");
 
     try {
+      if (!customerNameValid) {
+        pendingValidationTargetRef.current = customerNameRef.current;
+        setValidationScrollRequest((request) => request + 1);
+        setSubmitError("Please enter your name.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (!customerPhoneValid) {
+        pendingValidationTargetRef.current = customerPhoneRef.current;
+        setValidationScrollRequest((request) => request + 1);
+        setSubmitError(customerPhone.trim()
+          ? "Phone number must be either +92XXXXXXXXXX (13 digits) or 03XXXXXXXXX (11 digits)"
+          : "Please enter your WhatsApp number.");
+        setIsSubmitting(false);
+        return;
+      }
+
       if (airDestinationError) {
         setSubmitError(airDestinationError);
         setIsSubmitting(false);
@@ -1931,16 +1955,6 @@ export function MakeMyTripForm() {
 
       if (!quotation) {
         setSubmitError("Please complete all required fields");
-        setIsSubmitting(false);
-        return;
-      }
-
-      // Validate phone number
-      const phoneRegex13Digit = /^\+92\d{10}$/; // +92 followed by 10 digits (13 total)
-      const phoneRegex11Digit = /^03\d{9}$/; // 03 followed by 9 digits (11 total)
-      
-      if (!phoneRegex13Digit.test(customerPhone) && !phoneRegex11Digit.test(customerPhone)) {
-        setSubmitError("Phone number must be either +92XXXXXXXXXX (13 digits) or 03XXXXXXXXX (11 digits)");
         setIsSubmitting(false);
         return;
       }
@@ -2956,6 +2970,7 @@ export function MakeMyTripForm() {
                   {customerNameValid && <Check className={VALIDATION_ICON_CLASS} aria-hidden="true" />}
                 </span>
                 <input
+                  ref={customerNameRef}
                   type="text"
                   required
                   value={customerName}
@@ -2971,6 +2986,7 @@ export function MakeMyTripForm() {
                   {customerPhoneValid && <Check className={VALIDATION_ICON_CLASS} aria-hidden="true" />}
                 </span>
                 <input
+                  ref={customerPhoneRef}
                   type="tel"
                   required
                   value={customerPhone}
