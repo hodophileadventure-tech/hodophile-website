@@ -8,16 +8,31 @@ import { absoluteUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Best Travel Agency in Pakistan",
   description:
-    "Learn about Hodophile Adventures, its leadership, vision, mission, travel rewards program, and commitment to safe and memorable experiences.",
+    "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
+  keywords: [
+    "best travel agency in Pakistan",
+    "best tour operator in Pakistan",
+    "trusted travel agency Pakistan",
+    "licensed tour operator Pakistan",
+    "tour company in Pakistan",
+    "travel agency in Karachi",
+    "Pakistan tour packages",
+    "northern Pakistan tours",
+    "how to choose a travel agency",
+    "travel agency fraud Pakistan",
+    "affordable tour company Pakistan",
+    "DTS licensed tour operator",
+    "TAAP PATO tour operator",
+  ],
   alternates: {
     canonical: "/about-us",
   },
   openGraph: {
-    title: "About Us",
+    title: "Best Travel Agency in Pakistan",
     description:
-      "Founded in 2021 in Karachi, Hodophile Adventures is a government-licensed travel company creating memorable journeys across Pakistan and beyond.",
+      "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
     url: absoluteUrl("/about-us"),
   },
 };
@@ -26,15 +41,85 @@ export default function AboutUsPage() {
   return (
     <>
       <JsonLd data={buildPageSchema({
-        title: "About Us",
+        title: "Best Travel Agency in Pakistan",
         description:
-          "Learn about Hodophile Adventures, its leadership, vision, mission, travel rewards program, and commitment to safe and memorable experiences.",
+          "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
         url: "/about-us",
         breadcrumbs: [
           { name: "Home", url: "/" },
           { name: "About Us", url: "/about-us" },
         ],
       })} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes the best travel agency in Pakistan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The best travel agency in Pakistan holds a valid tourism licence, shares a clear written quote, has real route experience, uses verified hotels and transport, and offers support during the trip. Genuine reviews and fair refund terms are also strong signs of a trustworthy company.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check if a travel agency in Pakistan is licensed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask the company for its licence number, then verify it with the relevant provincial Directorate of Tourist Services. Some departments publish lists of licensed operators. Also check that the company name, address and licence details match across its website and documents.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "How much advance payment is normal for a tour in Pakistan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Advance amounts vary by operator, season and package. Many companies take a partial payment to confirm hotels and transport. Always ask for the payment schedule in writing, pay to a business account where possible and keep every receipt.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "What should a tour package quote include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A good quote lists the number of days, hotels or categories, meals, transport type, driver or guide, entry fees and exclusions. It should also state the payment terms and the cancellation and refund policy.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Is a tour package safer than travelling on my own in northern Pakistan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A package from a licensed, experienced operator can be safer because it includes local drivers, planned stops, verified stays and support if weather or roads change. Independent travel gives more freedom but needs more research, flexibility and local knowledge.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "What are the red flags of an unreliable tour operator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Warning signs include no verifiable licence, payment requests to personal accounts only, pressure to pay quickly, extremely low prices, no written itinerary, no office address and reviews that look copied or vague.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Can I book a tour from Karachi with Hodophile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Hodophile can help plan private and group journeys from Karachi to northern destinations such as Hunza, Skardu, Swat and Naran, as well as trips within Sindh and Balochistan. Contact the team with your dates and group size to discuss transport and the quote.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Why choose Hodophile as a travel agency in Pakistan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hodophile offers tailored private, family, honeymoon, group and adventure tours with a clear planning process, written itinerary details and listed travel support. The company displays its licence and association details on its website, and travellers are encouraged to verify them before booking.",
+            },
+          },
+        ],
+      }} />
       <PageShell wide>
       <section className="theme-preserve-dark relative mt-0 mx-auto max-w-full overflow-hidden rounded-[1.5rem] border border-stone-200 shadow-[0_24px_70px_rgba(11,11,11,0.12)]">
         <div
