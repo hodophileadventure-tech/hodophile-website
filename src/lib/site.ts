@@ -1807,7 +1807,7 @@ const existingBlogPosts: BlogPost[] = [
   },
 ];
 
-export const blogPosts: BlogPost[] = [...existingBlogPosts, ...seoBlogPosts];
+export const blogPosts: BlogPost[] = [...seoBlogPosts, ...existingBlogPosts];
 
 export const servicePillars = [
   "Private transport and flexible stops",
