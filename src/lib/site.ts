@@ -294,6 +294,7 @@ export type BlogPost = {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  keywords?: string[];
   category: string;
   excerpt: string;
   intro: string;

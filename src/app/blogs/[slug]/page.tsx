@@ -190,6 +190,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    ...(post.keywords ? { keywords: post.keywords } : {}),
     alternates: {
       canonical: `/blogs/${post.slug}`,
     },
