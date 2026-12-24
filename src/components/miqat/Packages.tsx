@@ -8,19 +8,16 @@ import { ArrowRight, Crown } from "lucide-react";
 const packages = [
   {
     tier: "Economy",
-    price: "From Rs.195,000",
     detail: "Thoughtfully paced stays with essential comforts and complete guidance.",
     image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp",
   },
   {
     tier: "Premium",
-    price: "From Rs.325,000",
     detail: "A refined balance of comfort, service and spiritual ease throughout the journey.",
     image: "/images/package-cards/images__umrah__kabah-shareef.webp",
   },
   {
     tier: "HARAMAIN",
-    price: "From Rs.495,000",
     detail: "Luxury hospitality, premium transfers and elevated support at every step.",
     image: "/images/package-cards/images__umrah__kabah.webp",
   },
@@ -70,16 +67,13 @@ export function Packages() {
                 <h3 className="mt-3 font-[var(--font-miqat-heading)] text-3xl text-white">{pkg.tier}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#B5B5B5]">{pkg.detail}</p>
 
-                <div className="mt-6">
-                  <p className="text-sm uppercase tracking-[0.3em] text-[#B5B5B5]">Starting From</p>
-                  <p className="mt-2 text-2xl font-semibold text-[#FCC000]">{pkg.price}</p>
-                </div>
+                <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-[#FCC000]">Quote on request</p>
 
                 <Link
-                  href="/umrah-packages/book"
+                  href={`/umrah-packages/book?package=${encodeURIComponent(`${pkg.tier} Umrah Package`)}`}
                   className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#FCC000]/35 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#FCC000] hover:text-black"
                 >
-                  View Package
+                  Quote on request
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

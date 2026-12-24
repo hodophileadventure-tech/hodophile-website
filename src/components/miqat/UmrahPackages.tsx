@@ -3,19 +3,14 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { formatPKR } from "@/lib/currency";
-import { umrahPackages, type UmrahPackage } from "@/lib/data/umrah-packages";
-import { whatsappUrl } from "@/lib/site";
+import type { UmrahPackageSummary } from "@/lib/data/umrah-packages";
 
 const durationOptions = [10, 15, 20] as const;
 const tierOrder = ["SAFAR", "NOOR", "SUKOON", "BARAKAH", "RAHAT", "MANZIL", "REHMAT", "HARAMAIN", "AAFIYAT", "MAQAM"] as const;
 
-function startingPrice(pkg: UmrahPackage) {
-  return Math.min(...Object.values(pkg.prices));
-}
-
-function inquiryMessage(pkg: UmrahPackage) {
-  return `Hi Hodophile, I'm interested in the ${pkg.name} ${pkg.duration}-day Umrah package. Please share availability and booking details.`;
+function quoteUrl(pkg: UmrahPackageSummary) {
+  const packageName = `${pkg.name} ${pkg.duration}-Day Umrah Package`;
+  return `/umrah-packages/book?package=${encodeURIComponent(packageName)}`;
 }
 
 function HotelBlock({ city, hotel, distance }: { city: string; hotel: string; distance: string }) {
@@ -28,7 +23,7 @@ function HotelBlock({ city, hotel, distance }: { city: string; hotel: string; di
   );
 }
 
-function PackageCard({ pkg }: { pkg: UmrahPackage }) {
+function PackageCard({ pkg }: { pkg: UmrahPackageSummary }) {
   return (
     <article className="flex h-full flex-col border border-[#dedbd2] bg-white">
       {pkg.image ? (
@@ -56,29 +51,29 @@ function PackageCard({ pkg }: { pkg: UmrahPackage }) {
       <div className="mt-auto border-t border-[#ebe8e0] bg-[#f4f1eb] px-5 py-5 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#777]">From</p>
-            <p className="mt-1 text-xl font-semibold text-[#111]">{formatPKR(startingPrice(pkg))}</p>
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#777]">Package quote</p>
+            <p className="mt-1 text-xl font-semibold text-[#111]">On request</p>
           </div>
           <p className="text-right text-xs leading-5 text-[#666]">5-person to double<br />room options</p>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href={`/umrah-packages/${pkg.id}`} className="inline-flex items-center justify-center bg-[#FCC000] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100]">
+          <Link href={quoteUrl(pkg)} className="inline-flex items-center justify-center bg-[#FCC000] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100]">
+            Quote on request
+          </Link>
+          <Link href={`/umrah-packages/${pkg.id}`} className="inline-flex items-center justify-center border border-[#1d1d1d] px-4 py-3 text-sm font-semibold text-[#1d1d1d] transition hover:bg-[#1d1d1d] hover:text-white">
             View package
           </Link>
-          <a href={whatsappUrl(inquiryMessage(pkg))} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-[#1d1d1d] px-4 py-3 text-sm font-semibold text-[#1d1d1d] transition hover:bg-[#1d1d1d] hover:text-white">
-            Ask an expert
-          </a>
         </div>
       </div>
     </article>
   );
 }
 
-export function UmrahPackages() {
+export function UmrahPackages({ packages: allPackages }: { packages: UmrahPackageSummary[] }) {
   const [selectedDuration, setSelectedDuration] = useState<10 | 15 | 20>(15);
   const packages = useMemo(
-    () => umrahPackages.filter((pkg) => pkg.duration === selectedDuration).sort((a, b) => tierOrder.indexOf(a.name as (typeof tierOrder)[number]) - tierOrder.indexOf(b.name as (typeof tierOrder)[number])),
-    [selectedDuration]
+    () => allPackages.filter((pkg) => pkg.duration === selectedDuration).sort((a, b) => tierOrder.indexOf(a.name as (typeof tierOrder)[number]) - tierOrder.indexOf(b.name as (typeof tierOrder)[number])),
+    [allPackages, selectedDuration]
   );
 
   return (
@@ -88,7 +83,7 @@ export function UmrahPackages() {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#8b7000]">MIQAT packages</p>
             <h2 id="miqat-packages-heading" className="mt-3 font-[var(--font-display)] text-4xl leading-tight sm:text-5xl">Clear choices for a considered journey.</h2>
-            <p className="mt-4 text-base leading-8 text-[#5d5a54]">Compare the accommodation and room occupancy options already available in our 15 and 20 day Umrah packages.</p>
+            <p className="mt-4 text-base leading-8 text-[#5d5a54]">Compare accommodation and room occupancy options across our 10, 15, and 20 day Umrah packages.</p>
           </div>
           <div className="flex shrink-0 gap-2" aria-label="Package duration">
             {durationOptions.map((duration) => (
@@ -99,12 +94,12 @@ export function UmrahPackages() {
           </div>
         </div>
 
-        <p className="mt-6 max-w-2xl text-sm leading-7 text-[#66615a]">Prices are shown per person by room occupancy. Availability, flight routing, and final hotel confirmation are reviewed during booking.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-7 text-[#66615a]">Package quotes are available on request. Availability, flight routing, and final hotel confirmation are reviewed for your travel dates.</p>
         <div className="umrah-package-grid mt-8 grid gap-5 lg:grid-cols-2">{packages.map((pkg) => <PackageCard key={pkg.id} pkg={pkg} />)}</div>
 
         <div className="mt-10 border border-[#d6d1c5] bg-white p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b7000]">Booking clarity</p>
-          <p className="mt-3 max-w-4xl text-sm leading-7 text-[#5d5a54]">Package pricing is subject to availability and travel dates. Airline routing, hotel confirmation, and the final booking details are confirmed with the MIQAT team.</p>
+          <p className="mt-3 max-w-4xl text-sm leading-7 text-[#5d5a54]">Airline routing, hotel availability, and final booking details are confirmed with the MIQAT team for your travel dates.</p>
         </div>
       </div>
     </section>

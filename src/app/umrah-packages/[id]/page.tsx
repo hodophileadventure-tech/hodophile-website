@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageShell } from "@/components/page-shell";
-import { formatPKR } from "@/lib/currency";
 import { getUmrahPackage, umrahPackages } from "@/lib/data/umrah-packages";
 import { whatsappUrl } from "@/lib/site";
 
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!pkg) return {};
 
   const title = `${pkg.name} ${pkg.duration}-Day Umrah Package | MIQAT by Hodophile`;
-  const description = `${pkg.name} ${pkg.duration}-day Umrah package with Makkah and Madinah hotel options and 5-person, 4-person, triple, and double room pricing.`;
+  const description = `${pkg.name} ${pkg.duration}-day Umrah package with Makkah and Madinah hotel options and room occupancy choices. Request a quote for your travel dates.`;
   return {
     title,
     description,
@@ -35,7 +34,7 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
   if (!pkg) notFound();
 
   const inquiry = `Hi Hodophile, I'm interested in the ${pkg.name} ${pkg.duration}-day Umrah package. Please share availability and booking details.`;
-  const prices = Object.entries(pkg.prices) as Array<[keyof typeof pkg.prices, number]>;
+  const quoteUrl = `/umrah-packages/book?package=${encodeURIComponent(`${pkg.name} ${pkg.duration}-Day Umrah Package`)}`;
 
   return (
     <PageShell wide>
@@ -50,7 +49,7 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
                 <p className="mt-4 max-w-xl text-base leading-7 text-[#5d5a54]">{pkg.tagline}. A clear package view for your accommodation and room occupancy choices.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href={`/umrah-packages/book?package=${encodeURIComponent(`${pkg.name} ${pkg.duration}-Day Umrah Package`)}`} className="bg-[#FCC000] px-5 py-3 text-sm font-semibold text-black hover:bg-[#e6b100]">Get package details</Link>
+                <Link href={quoteUrl} className="bg-[#FCC000] px-5 py-3 text-sm font-semibold text-black hover:bg-[#e6b100]">Quote on request</Link>
                 <a href={whatsappUrl(inquiry)} target="_blank" rel="noopener noreferrer" className="border border-[#111] px-5 py-3 text-sm font-semibold hover:bg-[#111] hover:text-white">WhatsApp MIQAT</a>
               </div>
             </div>
@@ -69,16 +68,11 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
 
         <section className="border-y border-[#d6d1c5] bg-white px-4 site-section-space sm:px-8 lg:px-14">
           <div className="mx-auto max-w-5xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b7000]">Room options and pricing</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b7000]">Room options</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {prices.map(([room, price]) => <div key={room} className="border border-[#dedbd2] bg-[#f7f5ef] p-5"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">{room === "quint" ? "5-Person" : room === "quad" ? "4-Person" : room}</p><p className="mt-3 text-2xl font-semibold">{formatPKR(price)}</p><p className="mt-2 text-xs text-[#666]">per person</p></div>)}
+              {(["quint", "quad", "triple", "double"] as const).map((room) => <div key={room} className="border border-[#dedbd2] bg-[#f7f5ef] p-5"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">{room === "quint" ? "5-Person" : room === "quad" ? "4-Person" : room}</p><p className="mt-3 text-base font-semibold">Quote on request</p></div>)}
             </div>
-            {pkg.prices.quint >= pkg.prices.quad ? (
-              <p className="mt-5 rounded-xl border border-[#d6d1c5] bg-white px-4 py-3 text-xs leading-6 text-[#666]">
-                5-person and 4-person occupancy rates for this package require confirmation against the official MIQAT rate sheet before booking.
-              </p>
-            ) : null}
-            <p className="mt-6 text-sm leading-7 text-[#666]">Prices are subject to availability and may change depending on travel dates and airline availability. Final hotel confirmation and booking details are reviewed with the MIQAT team.</p>
+            <p className="mt-6 text-sm leading-7 text-[#666]">Availability, airline routing, and final hotel confirmation are reviewed with the MIQAT team for your travel dates.</p>
           </div>
         </section>
 
@@ -86,7 +80,7 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
           <div className="mx-auto max-w-5xl border border-[#d6d1c5] bg-[#111] p-6 text-white sm:p-8">
             <h2 className="font-[var(--font-display)] text-3xl">Plan the next step with MIQAT.</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-[#c8c8c8]">Share your preferred dates and requirements. Our team will review availability, routing, and final accommodation details with you.</p>
-            <div className="mt-6 flex flex-wrap gap-3"><Link href={`/umrah-packages/book?package=${encodeURIComponent(`${pkg.name} ${pkg.duration}-Day Umrah Package`)}`} className="bg-[#FCC000] px-5 py-3 text-sm font-semibold text-black">Get package details</Link><a href={whatsappUrl(inquiry)} target="_blank" rel="noopener noreferrer" className="border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-[#FCC000] hover:text-[#FCC000]">Ask a MIQAT expert</a></div>
+            <div className="mt-6 flex flex-wrap gap-3"><Link href={quoteUrl} className="bg-[#FCC000] px-5 py-3 text-sm font-semibold text-black">Quote on request</Link><a href={whatsappUrl(inquiry)} target="_blank" rel="noopener noreferrer" className="border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:border-[#FCC000] hover:text-[#FCC000]">Ask a MIQAT expert</a></div>
           </div>
         </section>
       </div>

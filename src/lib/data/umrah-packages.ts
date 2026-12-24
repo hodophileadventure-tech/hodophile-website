@@ -21,6 +21,11 @@ export type UmrahPackage = {
   };
 };
 
+export type UmrahPackageSummary = Pick<
+  UmrahPackage,
+  "id" | "name" | "originalTier" | "duration" | "tagline" | "image" | "makkah" | "madinah"
+>;
+
 export const umrahPackages: UmrahPackage[] = [
   {
     id: "10-safar",
@@ -356,4 +361,17 @@ export const umrahPackages: UmrahPackage[] = [
 
 export function getUmrahPackage(id: string) {
   return umrahPackages.find((pkg) => pkg.id === id);
+}
+
+export function getUmrahPackageSummaries(): UmrahPackageSummary[] {
+  return umrahPackages.map((pkg) => ({
+    id: pkg.id,
+    name: pkg.name,
+    originalTier: pkg.originalTier,
+    duration: pkg.duration,
+    tagline: pkg.tagline,
+    image: pkg.image,
+    makkah: pkg.makkah,
+    madinah: pkg.madinah,
+  }));
 }
