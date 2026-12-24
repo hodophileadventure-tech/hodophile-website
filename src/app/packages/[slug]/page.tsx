@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
 import { PackagePromoCode } from "@/components/package-promo-code";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, whatsappUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 import { getPackageRouteSlug } from "@/lib/data/package-routes";
 import { tourPackages } from "@/lib/data/tour-packages";
@@ -252,7 +252,7 @@ allPackages.push(
         duration: tourPackage.duration,
         scheduleNote: tourPackage.scheduleNote ?? "Departure dates available on request",
         bestFor: tourPackage.bestFor,
-        transportSummary: tourPackage.transport?.join("; ") ?? "Transport details are not specified in the source listing.",
+        transportSummary: tourPackage.transport?.join("; ") ?? "Vehicle and transport details are confirmed for your travel dates.",
         factsNeedConfirmation: true,
         priceDisplay: {
           label: tourPackage.priceOnRequest ? "Listed reference rate" : "Starting rate",
@@ -409,6 +409,7 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
       ? "4 Days Swat Kalam Malam Jabba Tour Package | Hodophile"
       : pkg.title,
     description: pkg.summary,
+    ...(pkg.itinerary.length === 0 ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/packages/${pkg.routeSlug}`,
     },
@@ -437,7 +438,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
     {
       title: "Accommodation",
       text: pkg.factsNeedConfirmation
-        ? "The source listing does not specify hotel properties or room categories. Confirm accommodation for your requested dates."
+        ? "Hotel properties and room categories are confirmed for your requested dates."
         : "We plan room options by your group size and route preferences, with standard, deluxe, and executive hotel categories available when the route supports them.",
     },
     {
@@ -491,7 +492,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
     {
       question: "What is included in this package?",
       answer: pkg.factsNeedConfirmation
-        ? "The source listing does not itemize inclusions for this journey. Request a dated quote with transport, accommodation, meals, and optional activities listed before booking."
+        ? "Inclusions are confirmed in a dated quotation with transport, accommodation, meals, and optional activities listed before booking."
         : "Most packages include the hotel stay, transport support, and the meals or route services described in the itinerary. Optional activities, personal purchases, and local entry charges are usually not included unless stated clearly.",
     },
     {
@@ -628,7 +629,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/contact-us"
+                href={`/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}&source=package`}
                 className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
               >
                 Request This Tour
@@ -750,7 +751,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                     {pkg.excludes.map((item) => <li key={item} className="flex items-start gap-3"><span className="mt-2 h-2.5 w-2.5 rounded-full bg-stone-400" /><span>{item}</span></li>)}
                   </ul>
                 ) : (
-                  <p className="mt-4 text-sm leading-7 text-stone-600">The source listing does not specify exclusions. Confirm all excluded costs before booking.</p>
+                  <p className="mt-4 text-sm leading-7 text-stone-600">Exclusions are confirmed in the dated quotation before booking.</p>
                 )}
               </div>
             </div>
@@ -790,7 +791,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                 </details>
               ) : (
                 <p className="rounded-[1.5rem] border border-dashed border-stone-300 bg-stone-50 p-5 text-sm leading-7 text-stone-600">
-                  No day-by-day itinerary is present in the source listing. Request your dates to confirm the route schedule.
+                  The day-by-day itinerary is being confirmed. Request your dates to receive the complete route schedule.
                 </p>
               )}
               {packagePromotion ? <PackagePromoCode tourId={pkg.slug} initialCode={packagePromotion.code} /> : null}
@@ -953,6 +954,24 @@ export default async function PackagePage({ params }: PackagePageProps) {
           </div>
         </div>
       </section>
+      <div className="fixed bottom-3 left-3 right-3 z-40 md:hidden">
+        <div className="grid grid-cols-[1fr_auto] gap-2 rounded-2xl border border-white/20 bg-[#111]/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur">
+          <Link
+            href={`/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}&source=package`}
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#FCC000] px-4 text-sm font-bold text-black"
+          >
+            Request This Tour
+          </Link>
+          <a
+            href={whatsappUrl(`Hi Hodophile, I am interested in ${pkg.title}. Please share availability and current pricing.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-bold text-white"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
       </PageShell>
     </>
   );

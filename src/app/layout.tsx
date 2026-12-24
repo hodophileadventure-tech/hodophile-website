@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/lib/site";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { SitePopups } from "@/components/site-popups";
+import { JsonLd } from "@/components/JsonLd";
 
 const GA_TRACKING_ID =
   process.env.NEXT_PUBLIC_GA_TRACKING_ID || process.env.NEXT_PUBLIC_GA_ID;
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: "/",
     siteName: siteConfig.name,
+    images: [{ url: "/images/package-cards/hero-images__hunza.avif", alt: "Hodophile Adventures Pakistan tours" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,6 +58,22 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="site-theme site-page-gradient min-h-full flex flex-col font-[var(--font-body)] text-[var(--text-primary)]">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "TravelAgency",
+            name: siteConfig.name,
+            url: siteConfig.siteUrl,
+            telephone: siteConfig.phone,
+            email: siteConfig.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "PECHS, Block 2, Tariq Road",
+              addressLocality: "Karachi",
+              addressCountry: "PK",
+            },
+          }}
+        />
         <AnalyticsScripts gaTrackingId={GA_TRACKING_ID} facebookPixelId={FACEBOOK_PIXEL_ID} />
         {FACEBOOK_PIXEL_ID ? (
           <noscript>

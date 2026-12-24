@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     question: "Where can I confirm package details?",
-    answer: "Open a linked canonical journey to review its listed route, price, and notes, then confirm date specific arrangements with the planning team.",
+    answer: "Open the matching package to review its route, price, and notes, then confirm date-specific arrangements with the planning team.",
   },
   {
     question: "How much does a Swat Valley tour cost?",

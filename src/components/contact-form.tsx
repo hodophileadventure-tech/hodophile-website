@@ -48,7 +48,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website: "" }),
       });
 
       const result = await response.json();
@@ -87,6 +87,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
       className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,#201a0b,#11110e_55%,#0b0b0b)] p-6 text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10"
       noValidate
     >
+      <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
       <div className="mb-8">
         <h3 className="mb-2 font-[var(--font-display)] text-3xl font-normal text-white">Send us a message</h3>
         <p className="text-sm leading-6 text-white/60">Share a few details and our team will get back to you within 24 hours.</p>

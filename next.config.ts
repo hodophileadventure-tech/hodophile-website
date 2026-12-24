@@ -66,6 +66,14 @@ const nextConfig: NextConfig = {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
         ],
       },
     ];
@@ -75,6 +83,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        destination: "https://hodophile.pk/:path*",
+        permanent: true,
+        has: [
+          {
+            type: "host",
+            value: "www.hodophile.pk",
+          },
+        ],
+      },
+      {
         source: "/about",
         destination: "/about-us",
         permanent: true,
@@ -82,6 +101,16 @@ const nextConfig: NextConfig = {
       {
         source: "/contact",
         destination: "/contact-us",
+        permanent: true,
+      },
+      {
+        source: "/inquiry",
+        destination: "/contact-us",
+        permanent: true,
+      },
+      {
+        source: "/tours/northern-tours/by-air/skardu-hunza-8-days",
+        destination: "/tours/northern-tours/by-air-or-road/skardu-hunza-8-days",
         permanent: true,
       },
       {

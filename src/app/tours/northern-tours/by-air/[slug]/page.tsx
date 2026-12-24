@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
@@ -43,11 +43,6 @@ export async function generateMetadata({ params }: NorthernAirTourPageProps): Pr
 
 export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) {
   const { slug } = await params;
-  const tourPath = getNorthernAirTourPath(slug);
-  if (tourPath !== `/tours/northern-tours/by-air/${slug}`) {
-    permanentRedirect(tourPath);
-  }
-
   const tour = getNorthernAirTour(slug);
 
   if (!tour) notFound();

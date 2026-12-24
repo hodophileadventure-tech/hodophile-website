@@ -59,7 +59,7 @@ function PackageCard({ pkg }: { pkg: UmrahPackage }) {
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#777]">From</p>
             <p className="mt-1 text-xl font-semibold text-[#111]">{formatPKR(startingPrice(pkg))}</p>
           </div>
-          <p className="text-right text-xs leading-5 text-[#666]">Quint to double<br />room options</p>
+          <p className="text-right text-xs leading-5 text-[#666]">5-person to double<br />room options</p>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link href={`/umrah-packages/${pkg.id}`} className="inline-flex items-center justify-center bg-[#FCC000] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100]">

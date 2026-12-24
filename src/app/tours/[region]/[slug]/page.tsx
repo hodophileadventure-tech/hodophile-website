@@ -152,8 +152,8 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
     itinerary: [],
     includes: packageIncludes,
     excludes: packageExcludes,
-    hotel: accommodationDetails.join("; ") || "Accommodation details are not specified in the related journey records.",
-    vehicle: transportDetails.join("; ") || "Transport details are not specified in the related journey records.",
+    hotel: accommodationDetails.join("; ") || "Hotel details are confirmed separately for your travel dates.",
+    vehicle: transportDetails.join("; ") || "Vehicle details are confirmed separately for your travel dates.",
     pricing: matchingPackages.length
       ? matchingPackages.map((tourPackage) => `${tourPackage.title}: PKR ${tourPackage.pricePerPerson.toLocaleString()} per person${tourPackage.priceOnRequest ? " (listed reference rate; confirm current price)" : ""}`).join("; ")
       : "No matching journeys are currently listed for this destination.",
@@ -166,7 +166,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
       },
       {
         question: "Where can I confirm package details?",
-        answer: "Open a linked canonical journey to review its listed route, price, and notes, then confirm date-specific arrangements with the planning team.",
+        answer: "Open the matching package to review its route, price, and notes, then confirm date-specific arrangements with the planning team.",
       },
     ],
   };
@@ -252,7 +252,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
                   <li key={item} className="flex items-start gap-3"><span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#fcc000]" /><span>{item}</span></li>
                 ))}
               </ul>
-            ) : <p className="mt-5 text-sm leading-7 text-stone-600">Inclusions are not specified in the canonical journey records. Confirm them for your dates.</p>}
+            ) : <p className="mt-5 text-sm leading-7 text-stone-600">Package inclusions are confirmed separately for your travel dates.</p>}
           </div>
 
           <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:p-8">
@@ -264,7 +264,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
                   <li key={item} className="flex items-start gap-3"><span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#0b0b0b]" /><span>{item}</span></li>
                 ))}
               </ul>
-            ) : <p className="mt-5 text-sm leading-7 text-stone-600">Exclusions are not specified in the canonical journey records. Confirm them before booking.</p>}
+            ) : <p className="mt-5 text-sm leading-7 text-stone-600">Package exclusions are confirmed with the final dated quotation before booking.</p>}
           </div>
         </section>
 

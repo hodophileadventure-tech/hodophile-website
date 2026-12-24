@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { ContactForm } from "@/components/contact-form";
 import { PageShell } from "@/components/page-shell";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -26,7 +26,13 @@ type ContactUsPageProps = {
 export default async function ContactUsPage({ searchParams }: ContactUsPageProps) {
   const params = await searchParams;
   const messageParam = params.message;
-  const initialMessage = typeof messageParam === "string" ? messageParam : "";
+  const packageParam = params.package;
+  const durationParam = params.duration;
+  const initialMessage = typeof messageParam === "string"
+    ? messageParam
+    : typeof packageParam === "string"
+      ? `I am interested in ${packageParam}${typeof durationParam === "string" ? ` (${durationParam})` : ""}. Please share availability and current pricing.`
+      : "";
   return (
     <PageShell wide>
       <section aria-labelledby="contact-page-title" className="theme-preserve-dark relative isolate flex min-h-[25rem] items-center overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b0b0b] px-6 py-12 text-white shadow-[0_28px_70px_rgba(0,0,0,0.25)] sm:min-h-[28rem] sm:px-10 lg:px-16">
@@ -70,6 +76,15 @@ export default async function ContactUsPage({ searchParams }: ContactUsPageProps
           </p>
 
           <div className="mt-7 grid gap-3">
+            <a
+              href={whatsappUrl("Hi Hodophile, I would like help planning a Pakistan tour.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl border border-[#25d366]/40 bg-[#25d366]/10 p-4 transition hover:border-[#25d366] hover:bg-[#25d366]/15 sm:p-5"
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">WhatsApp us</span>
+              <span className="mt-1 block text-base font-semibold text-white group-hover:text-[#8cf2b2]">Chat with a travel specialist</span>
+            </a>
             <a
               href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
               className="group rounded-2xl border border-white/10 bg-black/20 p-4 transition hover:border-[#FCC000]/45 hover:bg-black/30 sm:p-5"

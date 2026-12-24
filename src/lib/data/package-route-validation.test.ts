@@ -573,7 +573,7 @@ test("overlapping featured routes project canonical journey facts", () => {
     assert.equal(featuredCard.duration, tourPackage.duration);
     assert.equal(featuredCard.homeImage, tourPackage.image);
     assert.deepEqual(featuredCard.attractions, tourPackage.routeStops);
-    assert.ok(featuredCard.priceFrom.includes(`PKR ${tourPackage.pricePerPerson.toLocaleString()} per person`));
+    assert.ok(featuredCard.priceFrom?.includes(`PKR ${tourPackage.pricePerPerson.toLocaleString()} per person`));
     assert.deepEqual(featuredCard.itinerary, tourPackage.itinerary ?? []);
     assert.ok(!indexableFeaturedTourRoutePaths.includes(`/tours/featured/${slug}`));
   }

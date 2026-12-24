@@ -62,13 +62,18 @@ export function UmrahBookingForm() {
   const [makkahHotelDistance, setMakkahHotelDistance] = useState<number>(100);
   const [medinaHotelDistance, setMedinaHotelDistance] = useState<number>(100);
   const [transportSelections, setTransportSelections] = useState<Record<string, string>>(initialTransportSelections);
-  const [message, setMessage] = useState<string>("");
+  const [message, setMessage] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    const packageName = new URLSearchParams(window.location.search).get("package");
+    return packageName ? `Selected package: ${packageName}` : "";
+  });
   const [submissionStatus, setSubmissionStatus] = useState<{
     type: "success" | "error";
     message: string;
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ [k: string]: string }>({});
+
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -108,6 +113,7 @@ export function UmrahBookingForm() {
       transportSelections,
       message,
       source: "miqat-booking",
+      website: "",
     };
 
     setIsSubmitting(true);
@@ -191,6 +197,7 @@ export function UmrahBookingForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="mt-8 grid gap-6">
+        <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
         <div className="grid gap-4 lg:grid-cols-2">
           <label className="grid gap-2 text-sm text-stone-100">
             Client Name

@@ -14,7 +14,7 @@ const packageRoutes = [
   ...premiumDestinations,
   ...readyToBookDestinations,
   ...exclusiveOffers,
-  ...tourPackages,
+  ...tourPackages.filter((item) => (item.itinerary?.length ?? 0) > 0),
   ...tourDiscoveryIdeas.filter((idea) => !idea.detailHref),
 ]
   .map((item) => getPackagePath(item.id));
@@ -33,9 +33,9 @@ const routes = [...new Set([
   "/hotels",
   "/honeymoon-packages",
   ...Object.keys(additionalHoneymoonPackages).map((slug) => `/honeymoon-packages/${slug}`),
-  "/inquiry",
   "/make-my-trip",
   "/terms-and-conditions",
+  "/privacy-policy",
   "/trip-suggestions",
   "/tours",
   "/tours/adventure",

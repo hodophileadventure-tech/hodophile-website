@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
 
 // Use the configured Google Apps Script URL for all lead submissions
 const GOOGLE_LEADS_SCRIPT_URL =
@@ -20,7 +21,14 @@ interface LeadData {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowPublicFormRequest(getRequestIdentifier(request), 8)) {
+      return NextResponse.json({ error: 'Too many submissions. Please wait a few minutes and try again.' }, { status: 429 });
+    }
     const body = (await request.json()) as LeadData;
+    const honeypot = (body as LeadData & { website?: string }).website;
+    if (typeof honeypot === "string" && honeypot.trim()) {
+      return NextResponse.json({ success: true, message: "Lead captured successfully" }, { status: 201 });
+    }
 
     // Validate input
     if (!body.name || !body.email || !body.whatsapp) {
@@ -28,6 +36,9 @@ export async function POST(request: NextRequest) {
         { error: 'Missing required fields' },
         { status: 400 }
       );
+    }
+    if (!isValidPhone(body.whatsapp) || body.name.length > 100) {
+      return NextResponse.json({ error: "Please provide a valid name and WhatsApp number." }, { status: 400 });
     }
 
     if (

@@ -174,6 +174,7 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                       <li><Link href="/blogs">Travel journal</Link></li>
                       <li><Link href="/contact-us">Contact us</Link></li>
                       <li><Link href="/terms-and-conditions">Terms &amp; conditions</Link></li>
+                      <li><Link href="/privacy-policy">Privacy policy</Link></li>
                     </ul>
                   </nav>
 
@@ -243,15 +244,17 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                   <div className="mt-6">
                     <h3 className="premium-footer-heading">Subscribe</h3>
                     <p className="mt-2 text-xs leading-5 text-black sm:text-sm">Get trip ideas, seasonal updates, and new packages from Hodophile.</p>
-                    <form action="mailto:info@hodophile.pk" method="get" className="mt-2 grid gap-2">
+                    <form action="/api/newsletter" method="post" className="mt-2 grid gap-2">
                       <label htmlFor="footer-email" className="sr-only">Email address</label>
                       <input
                         id="footer-email"
-                        name="subject"
+                        name="email"
                         type="email"
+                        required
                         placeholder="Your email address"
                         className="w-full rounded-md border border-black/20 bg-white px-3 py-1.5 text-sm text-black placeholder:text-black/50 outline-none transition focus:border-[#FCC000] focus:ring-2 focus:ring-[#FCC000]/30"
                       />
+                      <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
                       <button type="submit" className="inline-flex w-fit items-center justify-center rounded-md bg-[#FCC000] px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-[#e6b100] sm:text-sm">
                         Subscribe
                       </button>
@@ -264,8 +267,8 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
           </div>
 
           <div className="flex flex-col gap-3 border-t border-black/10 py-6 text-sm text-black sm:flex-row sm:items-center sm:justify-between">
-            <p>Â© 2026 Hodophile Adventures. All rights reserved.</p>
-            <p>DTS License No. 5436 Â· TAAP &amp; PATO affiliated</p>
+            <p>© 2026 Hodophile Adventures. All rights reserved.</p>
+            <p>DTS License No. 5436 · TAAP &amp; PATO affiliated</p>
           </div>
         </div>
       </footer>

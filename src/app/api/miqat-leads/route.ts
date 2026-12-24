@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
 
 const GOOGLE_MIQAT_LEADS_SCRIPT_URL =
   process.env.GOOGLE_MIQAT_LEADS_SCRIPT_URL ||
@@ -8,7 +9,13 @@ const GOOGLE_MIQAT_LEADS_SCRIPT_URL =
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowPublicFormRequest(getRequestIdentifier(request), 5)) {
+      return NextResponse.json({ error: "Too many submissions. Please wait a few minutes and try again." }, { status: 429 });
+    }
     const body = await request.json();
+    if (typeof body.website === "string" && body.website.trim()) {
+      return NextResponse.json({ success: true, message: "MIQAT lead submitted successfully" }, { status: 201 });
+    }
 
     const requiredFields = ["name", "phone", "startDate", "endDate", "adults"];
     const missingFields = requiredFields.filter((field) => !body[field]);
@@ -18,6 +25,9 @@ export async function POST(request: NextRequest) {
         { error: `Missing required fields: ${missingFields.join(", ")}` },
         { status: 400 }
       );
+    }
+    if (!isValidPhone(body.phone) || String(body.name).length > 100) {
+      return NextResponse.json({ error: "Please provide a valid name and phone number." }, { status: 400 });
     }
 
     if (!GOOGLE_MIQAT_LEADS_SCRIPT_URL) {

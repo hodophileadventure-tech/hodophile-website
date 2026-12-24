@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
 
 const GOOGLE_SHEET_URL =
   process.env.GOOGLE_APPS_SCRIPT_URL ||
@@ -13,7 +14,14 @@ interface ContactFormData {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowPublicFormRequest(getRequestIdentifier(request), 5)) {
+      return NextResponse.json({ error: "Too many submissions. Please wait a few minutes and try again." }, { status: 429 });
+    }
     const data = (await request.json()) as ContactFormData;
+    if (("website" in (data as ContactFormData & { website?: string })) &&
+        String((data as ContactFormData & { website?: string }).website ?? "").trim()) {
+      return NextResponse.json({ success: true, message: "Form submitted successfully" }, { status: 200 });
+    }
 
     // Validate data
     if (!data.name || !data.email || !data.phone || !data.message) {
@@ -21,6 +29,9 @@ export async function POST(request: NextRequest) {
         { error: "Missing required fields" },
         { status: 400 }
       );
+    }
+    if (!isValidPhone(data.phone) || data.name.length > 100 || data.message.length > 3000) {
+      return NextResponse.json({ error: "Please provide valid contact details." }, { status: 400 });
     }
 
     // Transform contact form data to lead format for Google Apps Script

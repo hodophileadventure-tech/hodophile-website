@@ -18,7 +18,7 @@ export function MiqatLanding() {
           {[
             ["15 & 20 days", "Package durations"],
             ["Makkah + Madinah", "Accommodation options"],
-            ["Quint to double", "Room occupancy pricing"],
+            ["5-person to double", "Room occupancy pricing"],
             ["Package inquiry", "Dedicated booking form"],
           ].map(([value, label]) => (
             <div key={label} className="border-l border-[#FCC000] pl-4">

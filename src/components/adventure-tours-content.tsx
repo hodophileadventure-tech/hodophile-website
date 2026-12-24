@@ -455,7 +455,7 @@ export function AdventureToursContent() {
                 Adventure Tours
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-                Explore the itineraries shared so far for Pakistan&apos;s mountain expeditions and base-camp treks.
+                Explore Pakistan&apos;s mountain expeditions and base-camp treks with practical route and itinerary information.
               </p>
             </div>
           </div>
