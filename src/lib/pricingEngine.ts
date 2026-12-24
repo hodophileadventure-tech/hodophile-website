@@ -192,9 +192,6 @@ export function calculateTransportCost(
   // Total transport cost (fuel + rental + toll/tax)
   const totalCost = fuelCost + maintenanceCost + rentalCost + effectiveTollTax;
 
-  console.debug(
-    `Transport: ${effectiveVehicleName} | Distance: ${distance}km | Consumption: ${effectiveVehicleConfiguration?.averageKmPerLiter ?? vehicleRate.consumption}km/L | Fuel: ${fuelNeeded.toFixed(1)}L × ${fuelPrice}PKR = ${fuelCost}PKR | Maintenance: ${maintenanceCost}PKR | Rental: ${effectiveDailyRate}PKR × ${vehicleDays}days = ${rentalCost}PKR | Toll/Tax: ${effectiveTollTax}PKR | Total: ${totalCost}PKR`
-  );
   return {
     totalCost,
     fuelCost,
@@ -430,7 +427,6 @@ export function calculateQuotation(
           : `${hotel.city} stay for ${city}`;
         hotelNames.push(`${hotel.name} (${hotelStayLabel})`);
 
-        console.debug(`City ${city}: ${selectedRoom.name} @ ${roomPrice} × ${input.numberOfRooms} rooms × ${nights} nights = ${cityCost}`);
       }
 
       hotelCost = totalHotelCost;
@@ -543,8 +539,6 @@ export function calculateQuotation(
     const numberOfGuests = input.adults + input.kids;
     const perPersonCost =
       numberOfGuests > 0 ? Math.round(totalCost / numberOfGuests) : 0;
-
-    console.log(`Quotation calculated successfully - Transport: ${transportCost}, Hotel: ${hotelCost}, Total: ${totalCost}`);
 
     return {
       transportCost,
