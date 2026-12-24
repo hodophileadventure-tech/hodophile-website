@@ -3,7 +3,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Suspense } from "react";
-import { calculateQuotation, type QuotationBreakdown } from "@/lib/pricingEngine";
+import type { QuotationBreakdown } from "@/lib/pricingEngine";
 import { getHotelById, getHotelsByCity } from "@/lib/data/hotels";
 import {
   getKashmirStayLocations,
@@ -148,27 +148,25 @@ function QuotationEditContent() {
     const useSingleCitySplitStay = Array.isArray(quotationData.singleCityHotelStays) && quotationData.singleCityHotelStays.length > 0;
     if (missingOvernightHotel) return;
 
-    if (
-      quotationData.travelMode === "air" ||
-      (typeof quotationData.promoCode === "string" && quotationData.promoCode)
-    ) {
-      let isCurrent = true;
+    let isCurrent = true;
+    const controller = new AbortController();
+    const requestTimeout = window.setTimeout(() => {
       const quoteInput = {
         routeId: quotationData.routeId,
         vehicleName,
         hotelId: quotationData.hotelId,
         roomId: quotationData.roomType,
         hotelCategory: quotationData.hotelCategory,
+        startingPoint: quotationData.startingPoint,
+        routeDestinations: quotationData.routeDestinations,
+        includeIslamabadTransit: quotationData.includeIslamabadTransit,
+        customCities: quotationData.customCities,
+        customRouteLabel: quotationData.customRouteLabel,
         singleCityHotelStays: useSingleCitySplitStay ? singleCityHotelStays : undefined,
         customCityHotelStays: hasKashmirCustomStays ? customCityHotelStays : undefined,
         multiCityHotels: useSingleCitySplitStay ? undefined : overnightMultiCityHotels,
         multiCityNights: useSingleCitySplitStay ? undefined : customCityNights,
-        customCities: quotationData.customCities,
-        customRouteLabel: quotationData.customRouteLabel,
         travelMode: quotationData.travelMode,
-        startingPoint: quotationData.startingPoint,
-        routeDestinations: quotationData.routeDestinations,
-        includeIslamabadTransit: quotationData.includeIslamabadTransit,
         numberOfRooms: quotationData.numberOfRooms,
         adults: quotationData.adults,
         kids: quotationData.kids,
@@ -176,97 +174,76 @@ function QuotationEditContent() {
         tripDate: quotationData.tripDate,
       };
 
+      setQuotation(null);
+      setQuoteError("");
       void fetch("/api/quote/calc", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...quoteInput, promoCode: quotationData.promoCode }),
+        signal: controller.signal,
       })
         .then(async (response) => ({ response, data: await response.json() }))
         .then(({ response, data }) => {
           if (!isCurrent) return;
           if (!response.ok || !data.success) {
             setQuotation(null);
-            setQuoteError(data.error || "Unable to calculate the Skardu road route.");
+            setQuoteError(data.error || "Unable to calculate the quotation.");
             return;
           }
           setQuotation(data.quotation as QuotationBreakdown);
           setQuoteError("");
         })
         .catch(() => {
-          if (isCurrent) {
+          if (isCurrent && !controller.signal.aborted) {
             setQuotation(null);
-            setQuoteError("Unable to calculate the Skardu road route. Please try again.");
+            setQuoteError("Unable to calculate the quotation. Please try again.");
           }
         });
+    }, 300);
 
-      return () => {
-        isCurrent = false;
-      };
-    }
-
-    const updatedQuotation = calculateQuotation({
-      routeId: quotationData.routeId,
-      vehicleName,
-      customCities: quotationData.customCities,
-      customRouteLabel: quotationData.customRouteLabel,
-      singleCityHotelStays: useSingleCitySplitStay ? singleCityHotelStays : undefined,
-      customCityHotelStays: hasKashmirCustomStays ? customCityHotelStays : undefined,
-      multiCityHotels: useSingleCitySplitStay ? undefined : overnightMultiCityHotels,
-      multiCityNights: useSingleCitySplitStay ? undefined : customCityNights,
-      numberOfRooms: quotationData.numberOfRooms,
-      adults: quotationData.adults,
-      kids: quotationData.kids,
-      jeepAddons: quotationData.jeepAddons,
-      tripDate: quotationData.tripDate,
-      mandatoryJeepCost: 0,
-      travelMode: quotationData.travelMode,
-    });
-
-    if (updatedQuotation) {
-      setQuotation(updatedQuotation);
-      setQuoteError("");
-    }
+    return () => {
+      isCurrent = false;
+      window.clearTimeout(requestTimeout);
+      controller.abort();
+    };
   }, [customCityNights, multiCityHotels, missingOvernightHotel, overnightMultiCityHotels, singleCityHotelStays, customCityHotelStays, hasKashmirCustomStays, vehicleName, quotationData]);
 
   const handleProceed = async () => {
     if (missingOvernightHotel) return;
     setIsSubmitting(true);
     try {
-      let authoritativeQuotation = quotation;
-      if (quotationData?.travelMode === "air" || quotationData?.promoCode) {
-        const response = await fetch("/api/quote/calc", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            routeId: quotationData.routeId,
-            vehicleName,
-            hotelId: quotationData.hotelId,
-            roomId: quotationData.roomType,
-            hotelCategory: quotationData.hotelCategory,
-            singleCityHotelStays: isSingleCitySplitStay ? singleCityHotelStays : undefined,
-            customCityHotelStays: hasKashmirCustomStays ? customCityHotelStays : undefined,
-            multiCityHotels: isSingleCitySplitStay ? undefined : overnightMultiCityHotels,
-            multiCityNights: isSingleCitySplitStay ? undefined : customCityNights,
-            customCities: quotationData.customCities,
-            customRouteLabel: quotationData.customRouteLabel,
-            startingPoint: quotationData.startingPoint,
-            routeDestinations: quotationData.routeDestinations,
-            includeIslamabadTransit: quotationData.includeIslamabadTransit,
-            numberOfRooms: quotationData.numberOfRooms,
-            adults: quotationData.adults,
-            kids: quotationData.kids,
-            jeepAddons: quotationData.jeepAddons,
-            tripDate: quotationData.tripDate,
-            travelMode: quotationData.travelMode,
-            promoCode: quotationData.promoCode,
-          }),
-        });
-        const responseData = await response.json();
-        if (!response.ok || !responseData.success) {
-          throw new Error(responseData.error || "Unable to revalidate this promo code.");
-        }
-        authoritativeQuotation = responseData.quotation as QuotationBreakdown;
+      const response = await fetch("/api/quote/calc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          routeId: quotationData.routeId,
+          vehicleName,
+          hotelId: quotationData.hotelId,
+          roomId: quotationData.roomType,
+          hotelCategory: quotationData.hotelCategory,
+          singleCityHotelStays: isSingleCitySplitStay ? singleCityHotelStays : undefined,
+          customCityHotelStays: hasKashmirCustomStays ? customCityHotelStays : undefined,
+          multiCityHotels: isSingleCitySplitStay ? undefined : overnightMultiCityHotels,
+          multiCityNights: isSingleCitySplitStay ? undefined : customCityNights,
+          customCities: quotationData.customCities,
+          customRouteLabel: quotationData.customRouteLabel,
+          startingPoint: quotationData.startingPoint,
+          routeDestinations: quotationData.routeDestinations,
+          includeIslamabadTransit: quotationData.includeIslamabadTransit,
+          numberOfRooms: quotationData.numberOfRooms,
+          adults: quotationData.adults,
+          kids: quotationData.kids,
+          jeepAddons: quotationData.jeepAddons,
+          tripDate: quotationData.tripDate,
+          travelMode: quotationData.travelMode,
+          promoCode: quotationData.promoCode,
+        }),
+      });
+      const responseData = await response.json();
+      if (!response.ok || !responseData.success) {
+        throw new Error(responseData.error || "Unable to revalidate this quotation.");
       }
+      const authoritativeQuotation = responseData.quotation as QuotationBreakdown;
 
       const updatedData = {
         ...quotationData,
@@ -645,6 +622,11 @@ function QuotationEditContent() {
                 </p>
               </div>
             )}
+            {!quotation && !quoteError && !missingOvernightHotel && vehicleName ? (
+              <p role="status" className="rounded-[15px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                Calculating your updated quotation...
+              </p>
+            ) : null}
             {quotationData.travelMode === "air" ? (
               <div className="rounded-[15px] border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
                 <p className="font-semibold">Travel Mode: By Air · Arrival &amp; Departure Hub: Skardu</p>
