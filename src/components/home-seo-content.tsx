@@ -67,44 +67,44 @@ const travelServices = [
 
 const faqs = [
   {
-    question: "Which is the best affordable tour company in Pakistan?",
+    question: "Which is the best tour operator in Karachi?",
     answer:
-      "Hodophile plans private, guided, family, and adventure journeys across Pakistan. Request a quote to compare the route, inclusions, and costs for your dates.",
+      "There is no single official ranking. The best operator is licensed, transparent about pricing, experienced on your route and reachable during the trip. Hodophile Adventures is a licensed Karachi based option for northern and regional tours that many travellers compare first.",
   },
   {
-    question: "How do I choose a trusted tour operator in Pakistan?",
+    question: "How can I check if a tour operator in Karachi is licensed?",
     answer:
-      "Compare clear written quotes, confirmed inclusions, recent guest feedback, route experience, and how the team communicates before and during a trip.",
+      "Ask for the licence number and verify it with the relevant provincial Directorate of Tourist Services. Also check that the company name, address and contact details match on its website, documents and social pages.",
   },
   {
-    question: "Can I book a private tour in Pakistan?",
+    question: "Does Hodophile offer tours from Karachi to Hunza, Skardu and Swat?",
     answer:
-      "Yes. Ask us about private transport, flexible stops, accommodation, and an itinerary suited to your group and travel dates.",
+      "Yes. Hodophile plans private and group journeys from Karachi to Hunza, Skardu, Swat, Naran Kaghan, Kashmir and other destinations. Contact the team with your dates and group size to discuss flights, transport and the quote.",
   },
   {
-    question: "Is Pakistan safe for tourists?",
+    question: "What types of tours does Hodophile offer?",
     answer:
-      "Conditions vary by destination and date. Check current official travel advisories and weather updates, and confirm local route conditions before setting out.",
+      "Hodophile offers private tours, guided tours, customised itineraries, family trips, group tours, honeymoon packages, adventure tours, international travel assistance and Umrah planning through MIQAT by Hodophile.",
   },
   {
-    question: "Do you offer family and couple tour packages?",
+    question: "How much does a northern Pakistan tour from Karachi cost?",
     answer:
-      "Yes. We can help plan family and couple trips with suitable routes, stays, transport, and a pace that fits your group.",
+      "The cost depends on the destination, number of days, season, hotels, vehicle, flights and group size. Ask for a written quote that lists inclusions and exclusions so you can compare operators fairly.",
   },
   {
-    question: "Do you help foreign tourists visit Pakistan?",
+    question: "How early should I book a northern tour from Karachi?",
     answer:
-      "We can discuss itinerary planning, local transport, accommodation, and cultural guidance. Travelers should confirm visa and entry requirements through official sources.",
+      "Book several weeks ahead for summer and Eid holidays, because hotels and transport fill quickly. Spring and autumn trips can be booked earlier for better room choice and pricing.",
   },
   {
-    question: "Do you provide tours from Karachi?",
+    question: "Are weekend trips from Karachi available with Hodophile?",
     answer:
-      "We can help plan private and group journeys from Karachi to destinations across Pakistan. Contact us to discuss transport and dates.",
+      "Yes. Hodophile runs trips to destinations such as Gorakh Hill, Ormara and Bhit Khori, with transport, food, camping and guide support depending on the plan. Check the current schedule with the team.",
   },
   {
-    question: "How can I book a tour with Hodophile?",
+    question: "How do I contact Hodophile Adventures?",
     answer:
-      "Share your destination, travel month, and group size using the trip-plan form, or contact our team for an itinerary and quote.",
+      "You can contact Hodophile on WhatsApp or phone at +92 337 7777460 or +92 337 8233777, use the free trip plan form on the website or visit the office at PECHS, Block 2, Tariq Road, Karachi.",
   },
 ];
 
@@ -289,18 +289,134 @@ export function HomeSeoSections() {
 
 export function HomeKarachiSection() {
   return (
-    <section id="karachi" className="site-section-gap w-full scroll-mt-24 bg-[radial-gradient(circle_at_92%_10%,rgba(252,192,0,0.2),transparent_32%),linear-gradient(135deg,#111111,#242016)] px-6 py-12 text-white lg:px-10 lg:py-16">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <p className="eyebrow text-[#fcc000]">Karachi departures</p>
-          <h2 className="display-serif mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">Best Tour Operator in Karachi</h2>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-white/75">
-            Planning a trip from Karachi? We can help coordinate private and group journeys to Hunza, Skardu, Swat, Murree, and other destinations across Pakistan. Ask about your route, transport, and airport transfers when requesting a quote.
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TravelAgency",
+          name: "Hodophile Adventures",
+          url: "https://hodophile.pk/",
+          logo: "https://hodophile.pk/images/package-cards/logo-transparent.webp",
+          description:
+            "Hodophile Adventures is a licensed Karachi based tour operator planning private, guided, family, honeymoon and adventure tours across Pakistan.",
+          telephone: "+92 337 7777460",
+          identifier: "DTS Licence 5436",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "PECHS, Block 2, Tariq Road",
+            addressLocality: "Karachi",
+            addressCountry: "PK",
+          },
+          areaServed: "Pakistan",
+          sameAs: [
+            "https://www.facebook.com/Hodophileadventure",
+            "https://www.instagram.com/hodophile.adventure",
+            "https://www.youtube.com/@hodophileadventure",
+            "https://www.tiktok.com/@hodophile_adventures",
+            "https://www.linkedin.com/company/hodophile-adventures-pk/",
+          ],
+        }}
+      />
+      <section id="karachi" className="site-section-gap w-full scroll-mt-24 bg-[radial-gradient(circle_at_92%_10%,rgba(252,192,0,0.2),transparent_32%),linear-gradient(135deg,#111111,#242016)] px-6 py-12 text-white lg:px-10 lg:py-16">
+        <div className="mx-auto max-w-6xl">
+          <p className="eyebrow text-[#fcc000]">Karachi tour comparison</p>
+          <h2 className="display-serif mt-4 max-w-4xl text-4xl leading-tight sm:text-5xl">
+            Top Tour Operators in Karachi: How to Choose
+          </h2>
+          <p className="mt-5 max-w-4xl text-base leading-8 text-white/75">
+            The top tour operators in Karachi hold a valid tourism licence, share clear written quotes, know the northern routes well and stay reachable during the trip. Karachi travellers should compare every company against the same evidence rather than relying on advertisements or the lowest price.
           </p>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["01", "Licence and accreditation", "Verify the tourism licence and active industry memberships."],
+              ["02", "Physical presence", "Check the office address, phone numbers and named staff."],
+              ["03", "Route experience", "Ask about seasons, mountain roads and local conditions."],
+              ["04", "Transparent pricing", "Compare inclusions, exclusions and payment terms in writing."],
+            ].map(([number, title, description]) => (
+              <article key={title} className="rounded-[1.25rem] border border-white/10 bg-white/[0.06] p-5">
+                <p className="text-xs font-bold tracking-[0.18em] text-[#fcc000]">{number}</p>
+                <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-7 text-white/65">{description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+            <article className="rounded-[1.75rem] border border-[#fcc000]/25 bg-white p-7 text-stone-950 sm:p-8">
+              <p className="eyebrow text-[#806000]">Top pick</p>
+              <h3 className="display-serif mt-3 text-3xl leading-tight sm:text-4xl">Hodophile Adventures</h3>
+              <p className="mt-4 text-sm leading-7 text-stone-600">
+                Hodophile is a Karachi based tour operator listed at PECHS, Block 2, Tariq Road. It states that it holds Tourism (DTS) licence number 5436 and is affiliated with the Travel Agents Association of Pakistan (TAAP) and the Pakistan Association of Tour Operators (PATO).
+              </p>
+              <ul className="mt-5 grid gap-3 text-sm text-stone-700 sm:grid-cols-2">
+                {[
+                  "Private and group tours",
+                  "Family and honeymoon planning",
+                  "Northern and regional routes",
+                  "Written itineraries and quotes",
+                  "Route and weather-aware support",
+                  "Before, during and after-trip contact",
+                ].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-1 text-[#806000]" aria-hidden="true">◆</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Request a written quote</Link>
+                <Link href="/tours/northern-tours" className="inline-flex min-h-11 items-center rounded-full border border-stone-900/30 px-5 text-sm font-semibold text-stone-950">Compare northern tours</Link>
+              </div>
+            </article>
+
+            <aside className="rounded-[1.75rem] border border-white/10 bg-black/25 p-7 sm:p-8">
+              <h3 className="font-[var(--font-display)] text-2xl">Popular Karachi routes</h3>
+              <ul className="mt-5 space-y-4 text-sm leading-7 text-white/70">
+                <li><strong className="text-white">Hunza:</strong> Six-day valley, village and mountain-view planning.</li>
+                <li><strong className="text-white">Skardu:</strong> Seven-day lakes, forts and glacial-scenery trips.</li>
+                <li><strong className="text-white">Naran Kaghan:</strong> Four-day river and meadow journeys.</li>
+                <li><strong className="text-white">Swat:</strong> Four-day family and group routes.</li>
+                <li><strong className="text-white">Weekend trips:</strong> Gorakh Hill, Ormara and Bhit Khori.</li>
+              </ul>
+            </aside>
+          </div>
+
+          <div className="mt-10 grid gap-8 border-t border-white/10 pt-9 lg:grid-cols-2">
+            <div>
+              <h3 className="font-[var(--font-display)] text-2xl">What a good Karachi booking process includes</h3>
+              <ol className="mt-5 space-y-3 text-sm leading-7 text-white/70">
+                <li><strong className="text-white">1. Share your plan:</strong> Destination, dates, group size and budget.</li>
+                <li><strong className="text-white">2. Receive an itinerary:</strong> Route, hotels, transport and activities.</li>
+                <li><strong className="text-white">3. Compare in writing:</strong> Inclusions, exclusions, payment and refund rules.</li>
+                <li><strong className="text-white">4. Pay safely:</strong> Use traceable payment methods and keep receipts.</li>
+                <li><strong className="text-white">5. Get a pre-trip briefing:</strong> Pickup, weather, packing and emergency contacts.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 className="font-[var(--font-display)] text-2xl">Red flags to avoid</h3>
+              <ul className="mt-5 grid gap-3 text-sm leading-7 text-white/70 sm:grid-cols-2">
+                {[
+                  "Licence cannot be verified",
+                  "Payment only to personal accounts",
+                  "No written itinerary or quote",
+                  "Pressure to pay quickly",
+                  "Price far below every other quote",
+                  "No office address or named contact",
+                  "Vague or copied reviews",
+                  "Unclear refund and cancellation terms",
+                ].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-[#fcc000]" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <Link href="/make-my-trip" className="site-button-primary !text-black">Plan a trip from Karachi <span className="ml-2" aria-hidden="true">↗</span></Link>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 

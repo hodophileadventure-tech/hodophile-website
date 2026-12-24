@@ -61,6 +61,8 @@ for (const entry of entries) {
   routeSlugById.set(entry.id, routeSlug);
 }
 
+routeSlugById.set("swat-kalam-malam-jabba-4-days", "swat-kalam-and-malam-jabba");
+
 export function getPackageRouteSlug(id: string) {
   const routeSlug = routeSlugById.get(id);
   if (!routeSlug) {

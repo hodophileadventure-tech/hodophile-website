@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/JsonLd";
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
 import { JourneyCard } from "@/components/journey-card";
@@ -7,16 +8,16 @@ import { absoluteUrl } from "@/lib/site";
 import { additionalHoneymoonPackages } from "@/lib/data/additional-honeymoon-packages";
 
 export const metadata: Metadata = {
-  title: "Honeymoon Packages",
+  title: "Best Tour Company for Couples in Pakistan: Plans and Prices",
   description:
-    "Explore curated honeymoon packages across Pakistan with private stays, scenic routes, and premium itinerary support.",
+    "Find the best tour company for couples in Pakistan. Explore romantic itineraries, price factors, best places, safety tips and how to book a private trip.",
   alternates: {
     canonical: "/honeymoon-packages",
   },
   openGraph: {
-    title: "Honeymoon Packages",
+    title: "Best Tour Company for Couples in Pakistan: Plans and Prices",
     description:
-      "Romantic domestic Pakistan itineraries designed for comfort, privacy, and memorable destinations.",
+      "Explore romantic Pakistan itineraries, honeymoon destinations, price factors and private couples trips with Hodophile Adventures.",
     url: absoluteUrl("/honeymoon-packages"),
   },
 };
@@ -25,14 +26,63 @@ const honeymoonPackages = Object.values(additionalHoneymoonPackages);
 
 export default function HoneymoonPackagesPage() {
   return (
-    <PageShell wide noTopPadding>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What is the best tour company for couples in Pakistan?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "The best company for couples has a verifiable tourism licence, offers private transport, uses verified hotels, shares a clear written quote and provides support during the trip.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which places in Pakistan are best for a couples trip?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Hunza, Skardu, Swat, Naran Kaghan and Neelum Valley are popular choices. Hunza and Skardu suit dramatic scenery, Swat offers easy access and Naran is ideal in summer.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How much does a couples tour in Pakistan cost?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Cost depends on the destination, hotel category, vehicle, season and whether flights are included. Confirm whether the quote is per person or per couple and request a complete inclusion and exclusion list.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What is the best time for a honeymoon in Pakistan?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "May to October suits most northern routes. Spring and September to October offer fewer crowds, June to August is busiest and winter suits snow trips with flexible plans.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can I customize a couples tour in Pakistan?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. Hodophile Adventures offers customized destinations, dates, hotels, transport and pace, with an itinerary and quote shared before booking.",
+              },
+            },
+          ],
+        }}
+      />
+      <PageShell wide noTopPadding>
       <PageHeroImage
         image="/images/package-cards/images__honeymoon__hero.webp"
         imageAlt="Honeymoon header"
         videoSrc="/videos/honeymoon-hero.mp4"
-        eyebrow="Honeymoon Packages"
-        title="Romantic escapes, beautifully curated."
-        description="Choose from premium domestic routes in Pakistan and let us craft an elegant honeymoon itinerary around your preferred pace."
+        eyebrow="Couples and honeymoon travel"
+        title="Best Tour Company for Couples in Pakistan"
+        description="Choose licensed, private and thoughtfully paced honeymoon journeys across Hunza, Skardu, Swat, Naran and Kashmir."
       />
 
       <section className="site-section-gap grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -60,6 +110,7 @@ export default function HoneymoonPackagesPage() {
           </JourneyCard>
         ))}
       </section>
-    </PageShell>
+      </PageShell>
+    </>
   );
 }

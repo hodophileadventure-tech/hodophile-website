@@ -363,6 +363,35 @@ allPackages.push(
     })),
 );
 
+function PackagePriceRows({ title, prices, compact = false }: {
+  title: string;
+  prices: NonNullable<PackageDetail["sharingPrices"]>;
+  compact?: boolean;
+}) {
+  return (
+    <div className={`rounded-[1rem] bg-white ${compact ? "p-3" : "p-4"} shadow-sm`}>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-700">{title}</p>
+      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+        <div><dt className="text-stone-500">Quad sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.quad.toLocaleString()}</dd></div>
+        <div><dt className="text-stone-500">Triple sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.triple.toLocaleString()}</dd></div>
+        <div><dt className="text-stone-500">Couple sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.twin.toLocaleString()}</dd></div>
+        <div><dt className="text-stone-500">Solo sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.solo.toLocaleString()}</dd></div>
+      </dl>
+    </div>
+  );
+}
+
+function SharingPriceTable({ pkg, compact = false }: { pkg: PackageDetail; compact?: boolean }) {
+  if (!pkg.sharingPrices && !pkg.sharingPricesWithoutIslamabadStay) return null;
+
+  return (
+    <div className="mt-4 grid gap-3">
+      {pkg.sharingPrices ? <PackagePriceRows title="With Islamabad stay" prices={pkg.sharingPrices} compact={compact} /> : null}
+      {pkg.sharingPricesWithoutIslamabadStay ? <PackagePriceRows title="Without Islamabad stay" prices={pkg.sharingPricesWithoutIslamabadStay} compact={compact} /> : null}
+    </div>
+  );
+}
+
 export async function generateStaticParams() {
   return allPackages.map(({ routeSlug }) => ({ slug: routeSlug }));
 }
@@ -376,7 +405,9 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
   }
 
   return {
-    title: pkg.title,
+    title: pkg.slug === "swat-kalam-malam-jabba-4-days"
+      ? "4 Days Swat Kalam Malam Jabba Tour Package | Hodophile"
+      : pkg.title,
     description: pkg.summary,
     alternates: {
       canonical: `/packages/${pkg.routeSlug}`,
@@ -421,7 +452,42 @@ export default async function PackagePage({ params }: PackagePageProps) {
     },
   ];
 
-  const faqs = [
+  const faqs = pkg.slug === "swat-kalam-malam-jabba-4-days"
+    ? [
+      {
+        question: "What is included in this package?",
+        answer: "The package includes accommodation, breakfast, a tour guide, luxury transport, tolls and taxes, and a bonfire. Malam Jabba chairlift, zipline and Khanpur Dam activities are separate.",
+      },
+      {
+        question: "Can this trip be upgraded?",
+        answer: "Ask the planning team which hotel, vehicle and room-sharing options are available for your dates. Changes and price differences are confirmed in your quote.",
+      },
+      {
+        question: "What happens if the route changes?",
+        answer: "If weather, road conditions or local access limit the usual route, the team may revise the schedule or substitute a safe alternative while keeping the trip comfortable.",
+      },
+      {
+        question: "How do I confirm my booking?",
+        answer: "Share your preferred travel dates and group size through WhatsApp or the inquiry form. The team will confirm the package, current pricing and booking process.",
+      },
+      {
+        question: "How much does the Swat Kalam Malam Jabba tour cost?",
+        answer: "With an Islamabad stay, quad sharing starts at PKR 33,500, triple at PKR 36,500, couple at PKR 38,500 and solo at PKR 54,500. Without an Islamabad stay, the listed rates start at PKR 30,500, PKR 34,500, PKR 35,500 and PKR 51,500 respectively.",
+      },
+      {
+        question: "How do I visit Mahodand Lake from Kalam?",
+        answer: "On day 2, a 4x4 jeep takes you from Kalam through Ushu Forest, Palogha Valley and Matiltan Waterfall to Mahodand Lake.",
+      },
+      {
+        question: "What is the best time for this Swat tour?",
+        answer: "Spring to autumn, roughly March to October, is best for green valleys and lakes. Winter snow can limit access to Mahodand Lake and Malam Jabba.",
+      },
+      {
+        question: "Is this tour suitable for families and couples?",
+        answer: "Yes. Quad, triple, couple and solo room options are available, and the moderate-paced itinerary suits families and couples.",
+      },
+    ]
+    : [
     {
       question: "What is included in this package?",
       answer: pkg.factsNeedConfirmation
@@ -444,32 +510,6 @@ export default async function PackagePage({ params }: PackagePageProps) {
     },
   ];
 
-  function SharingPriceTable({ compact = false }: { compact?: boolean }) {
-    if (!pkg?.sharingPrices && !pkg?.sharingPricesWithoutIslamabadStay) return null;
-
-    const PriceRows = ({ title, prices }: {
-      title: string;
-      prices: NonNullable<PackageDetail["sharingPrices"]>;
-    }) => (
-      <div className={`rounded-[1rem] bg-white ${compact ? "p-3" : "p-4"} shadow-sm`}>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-700">{title}</p>
-        <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-          <div><dt className="text-stone-500">Quad sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.quad.toLocaleString()}</dd></div>
-          <div><dt className="text-stone-500">Triple sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.triple.toLocaleString()}</dd></div>
-          <div><dt className="text-stone-500">Couple sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.twin.toLocaleString()}</dd></div>
-          <div><dt className="text-stone-500">Solo sharing</dt><dd className="mt-0.5 font-bold text-stone-900">PKR {prices.solo.toLocaleString()}</dd></div>
-        </dl>
-      </div>
-    );
-
-    return (
-      <div className="mt-4 grid gap-3">
-        {pkg?.sharingPrices ? <PriceRows title="With Islamabad stay" prices={pkg.sharingPrices} /> : null}
-        {pkg?.sharingPricesWithoutIslamabadStay ? <PriceRows title="Without Islamabad stay" prices={pkg.sharingPricesWithoutIslamabadStay} /> : null}
-      </div>
-    );
-  }
-
   return (
     <>
       <JsonLd
@@ -484,6 +524,31 @@ export default async function PackagePage({ params }: PackagePageProps) {
           ],
         })}
       />
+      {pkg.slug === "swat-kalam-malam-jabba-4-days" ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://hodophile.pk/" },
+                  { "@type": "ListItem", position: 2, name: "Swat Valley Tour Packages", item: "https://hodophile.pk/tours/northern-tours/swat-valley-tour-packages" },
+                  { "@type": "ListItem", position: 3, name: "Swat Kalam and Malam Jabba", item: "https://hodophile.pk/packages/swat-kalam-and-malam-jabba" },
+                ],
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
+            ],
+          }}
+        />
+      ) : null}
       <PageShell wide noTopPadding>
       <section className="site-full-bleed overflow-hidden">
         <div className="site-detail-hero-height relative">
@@ -548,7 +613,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                   <span className="font-bold text-stone-900">{pkg.priceWithoutIslamabadStay}</span>
                 </div>
               </div>}
-              <SharingPriceTable compact />
+              <SharingPriceTable pkg={pkg} compact />
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -619,7 +684,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                   <p className="mt-2 text-2xl font-black text-stone-900">{pkg.priceWithoutIslamabadStay}</p>
                 </div>
               </div>}
-              <SharingPriceTable />
+              <SharingPriceTable pkg={pkg} />
               {pkg.pricingGroups?.length ? (
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   {pkg.pricingGroups.map((group) => (

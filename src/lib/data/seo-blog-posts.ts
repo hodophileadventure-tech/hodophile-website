@@ -2153,4 +2153,184 @@ Plan ahead, check local conditions before your trip and choose the season that m
    A tour package is not required, but it can make travel easier, especially for families or first time visitors. Packages often include transport, hotels and planned sightseeing.
 `,
   },
+  {
+    slug: "best-tour-company-couples-pakistan",
+    title: "Best Tour Company for Couples in Pakistan: Romantic Itineraries, Prices and Tips",
+    metaTitle: "Best Tour Company for Couples in Pakistan: Plans and Prices",
+    metaDescription:
+      "Find the best tour company for couples in Pakistan. Explore romantic itineraries, price factors, best places, safety tips and how to book a private trip.",
+    keywords: [
+      "best tour company for couples in Pakistan",
+      "couples tour packages Pakistan",
+      "honeymoon packages Pakistan",
+      "romantic places in Pakistan",
+      "private couple tour Pakistan",
+      "Hunza honeymoon trip",
+      "Skardu couple tour",
+      "Swat honeymoon",
+      "Naran honeymoon",
+      "honeymoon packages from Karachi",
+    ],
+    category: "Couples Travel Guides",
+    excerpt:
+      "A practical guide to choosing a licensed couples tour operator and planning a private, romantic Pakistan itinerary with clear pricing and safety support.",
+    intro:
+      "The best tour company for couples in Pakistan is a licensed operator that offers private transport, verified hotels, flexible stops, a clear written quote and real support during the trip. Price alone does not make a trip romantic. Privacy, pacing and safety do.",
+    destinations: ["Hunza", "Skardu", "Swat", "Naran", "Neelum Valley"],
+    highlights: [
+      "Verify licence and association details",
+      "Choose private transport and verified stays",
+      "Plan a slower route with clear inclusions",
+    ],
+    sections: [
+      {
+        heading: "What makes a tour company best for couples",
+        body: [
+          "Check for a verifiable tourism licence, private transport, verified hotels, flexible pacing, clear pricing, local route knowledge, weather-aware safety planning and dependable support during the trip.",
+          "Ask for hotel names, room type and location, confirm whether the vehicle is private, and request a written quote with inclusions, exclusions and optional activities.",
+        ],
+      },
+      {
+        heading: "Best romantic destinations in Pakistan",
+        body: [
+          "Hunza combines terraced fields, heritage forts and dramatic mountain views. Skardu offers lakes, forts and wide highland landscapes. Swat is greener and easier to reach, while Naran is ideal for summer lakes and meadows.",
+          "Neelum Valley and Kashmir offer quieter river and village scenery. Couples from Karachi can also consider short coastal or desert-style getaways, though weekend camping trips may be less comfortable than a classic honeymoon stay.",
+        ],
+      },
+      {
+        heading: "How couples tour prices work",
+        body: [
+          "The final price depends on hotel category, room type, private transport, season, flights, meal plans and optional activities. June to August and Eid are usually the busiest and most expensive periods.",
+          "Confirm whether a quote is per person or per couple. Request a written list of inclusions and exclusions and compare at least two operators before paying.",
+        ],
+      },
+      {
+        heading: "Safety and planning tips for couples",
+        body: [
+          "Check weather, roads and flights before each travel day. Use experienced drivers, avoid unnecessary night driving and choose safe, reputable hotels in well-lit locations.",
+          "Carry CNIC or passports and any marriage certificate a hotel may request. Dress modestly, respect local customs and keep public affection private. Carry warm layers, medicines, a power bank and offline maps.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the best tour company for couples in Pakistan?",
+        answer:
+          "The best company has a verifiable tourism licence, offers private transport and verified hotels, shares a clear written quote and provides support during the trip.",
+      },
+      {
+        question: "Which places in Pakistan are best for a couples trip?",
+        answer:
+          "Hunza, Skardu, Swat, Naran Kaghan and Neelum Valley are popular choices. Hunza and Skardu suit dramatic scenery, Swat offers easy access, and Naran is ideal in summer.",
+      },
+      {
+        question: "How much does a couples tour in Pakistan cost?",
+        answer:
+          "Cost depends on the destination, hotel category, vehicle, season and flights. Confirm whether the quote is per person or per couple and request a complete inclusion and exclusion list.",
+      },
+      {
+        question: "What is the best time for a honeymoon in Pakistan?",
+        answer:
+          "May to October suits most northern routes. Spring and September to October offer fewer crowds, June to August is busiest and winter suits snow trips with flexible plans.",
+      },
+      {
+        question: "Can I customize a couples tour?",
+        answer:
+          "Yes. Hodophile Adventures can customize destinations, dates, hotels, transport and pace, and share an itinerary and quote before booking.",
+      },
+    ],
+    hero: "/images/package-cards/images__honeymoon__hero.webp",
+    heroAlt: "Romantic couple travel destinations in Pakistan",
+  },
+  {
+    slug: "4-days-skardu-valley-tour-package",
+    title: "4 Days Skardu Valley Tour Package: What Is Included, Cost and Best Time",
+    metaTitle: "4 Days Skardu Valley Tour Package: Cost and Best Time",
+    metaDescription:
+      "Planning a 4 days Skardu Valley tour package? See what is included, cost factors, a day by day plan, best time, safety tips and how to book by air.",
+    keywords: [
+      "4 days Skardu Valley tour package",
+      "4 days Skardu tour by air",
+      "Skardu 4 day itinerary",
+      "Skardu tour package cost",
+      "Skardu tour package inclusions",
+      "Shangrila Resort Skardu tour",
+      "Skardu Deosai Shigar tour",
+      "short Skardu trip",
+      "Skardu tour from Karachi",
+      "Skardu tour from Islamabad",
+    ],
+    category: "Skardu Travel Guides",
+    excerpt:
+      "A short air-based Skardu plan covering Shangrila, Upper Kachura, Shigar and Deosai when conditions allow, with costs, inclusions and practical safety checks.",
+    intro:
+      "A 4 days Skardu Valley tour package is a short, usually 4-day and 3-night trip that works best by air and covers Shangrila, Upper Kachura Lake, Shigar and, if weather allows, Deosai National Park. It is enough for a strong first look, but it is tight and flights can be delayed.",
+    destinations: ["Skardu", "Shangrila", "Shigar", "Deosai"],
+    highlights: [
+      "Best by air for a short schedule",
+      "May to October travel window",
+      "Deosai depends on current weather and road access",
+    ],
+    sections: [
+      {
+        heading: "Realistic day-by-day plan",
+        body: [
+          "Day 1: Arrive in Skardu, check in and take it easy before visiting Kharpocho Fort or a nearby viewpoint.",
+          "Day 2: Visit Shangrila Resort and Lower and Upper Kachura Lakes, with optional boating and a flexible stop at Soq Valley.",
+          "Day 3: If Deosai is open, travel by 4x4 via Sadpara Lake and Sheosar Lake. If access is closed, use Shigar, Basho or Katpana Cold Desert as a backup.",
+          "Day 4: Use the morning for a short local stop, then transfer to Skardu Airport. Keep the final day flexible because mountain flights can be rescheduled.",
+        ],
+      },
+      {
+        heading: "What a 4-day Skardu package usually includes",
+        body: [
+          "Typical inclusions are three hotel nights, airport pickup and drop, a private vehicle and driver, fuel and tolls, breakfast, sightseeing and a 4x4 vehicle for Deosai or rough tracks.",
+          "Air tickets, lunch and dinner, entry fees, optional boating or desert activities and personal expenses are often separate. Ask for a written list of inclusions and exclusions.",
+        ],
+      },
+      {
+        heading: "Cost factors and budget planning",
+        body: [
+          "The final cost depends on flights, hotel category, vehicle, season, group size and included meals. June to August and Eid are usually the busiest and most expensive periods.",
+          "Hodophile's longer Skardu routes have listed reference rates, while a 4-day customized air plan should be quoted around your dates, hotel level and group size.",
+        ],
+      },
+      {
+        heading: "Best time and safety",
+        body: [
+          "May to October is the best general window. June to September is the most reliable for Deosai, spring and October have fewer crowds, and winter brings a higher chance of flight and road disruption.",
+          "Check flight and road updates, use experienced drivers and 4x4 vehicles, rest on arrival, carry warm layers and keep your final day flexible.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is included in a 4 days Skardu Valley tour package?",
+        answer:
+          "Typical inclusions are hotel stays, airport transfers, a private vehicle and driver, fuel and tolls, a 4x4 for Deosai and breakfast. Flights, entry fees, most meals and optional activities are often separate.",
+      },
+      {
+        question: "How much does a 4 day Skardu tour cost?",
+        answer:
+          "Cost varies by hotel, season, group size and whether flights are included. Confirm whether the quote is per person or per couple and request every inclusion and exclusion in writing.",
+      },
+      {
+        question: "Is 4 days enough to see Skardu?",
+        answer:
+          "It is enough for Shangrila, the Kachura lakes, Shigar and Deosai if conditions allow. Khaplu, Basho or a slower pace need six to ten days.",
+      },
+      {
+        question: "Can I do a 4 day Skardu tour by road?",
+        answer:
+          "It is not practical. The journey from Islamabad to Skardu is long, so a short trip is usually planned by air.",
+      },
+      {
+        question: "How do I book a customized 4-day Skardu tour?",
+        answer:
+          "Share your dates, group size and budget through the Hodophile free trip plan form or WhatsApp team to receive an itinerary and written quote.",
+      },
+    ],
+    hero: "/images/package-cards/destination-skardu-mountains-blog.webp",
+    heroAlt: "Skardu Valley lakes and mountain landscape",
+  },
 ];

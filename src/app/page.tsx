@@ -14,16 +14,26 @@ import { featuredTourCards } from "@/lib/data/featured-tour-cards";
 import { absoluteUrl, destinations } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Best Affordable Tour Company in Pakistan",
+  title: "Top Tour Operators in Karachi 2026 and 2027: Licensed Picks",
   description:
-    "Hodophile is the best affordable tour company in Pakistan. Enjoy private, guided, family, and adventure tours with trusted local experts. Book today!",
+    "Compare the top tour operators in Karachi for 2026 and 2027. See licences, northern tour packages, pricing factors, safety standards and how to book.",
+  keywords: [
+    "top tour operators in Karachi",
+    "best tour operator in Karachi",
+    "licensed tour operator Karachi",
+    "travel agency in Karachi",
+    "Karachi to Hunza tour",
+    "Karachi to Skardu tour package",
+    "northern Pakistan tours from Karachi",
+    "DTS licensed tour operator",
+  ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Best Affordable Tour Company in Pakistan",
+    title: "Top Tour Operators in Karachi 2026 and 2027",
     description:
-      "Hodophile is the best affordable tour company in Pakistan. Enjoy private, guided, family, and adventure tours with trusted local experts. Book today!",
+      "Compare licensed tour operators in Karachi, northern Pakistan packages, pricing factors and safety standards before you book.",
     url: absoluteUrl("/"),
   },
   verification: {
@@ -155,7 +165,7 @@ export default function Home() {
           <div className="max-w-5xl text-white">
             <p className="eyebrow site-hero-copy-shadow">Hodophile Adventures · Pakistan</p>
             <h1 className="display-serif site-hero-copy-shadow mt-5 max-w-5xl text-4xl font-normal leading-[1.02] sm:text-5xl lg:text-6xl">
-              Best Affordable Tour Company in Pakistan for Private, Family, and Adventure Journeys
+              Top Tour Operators in Karachi: Licensed, Trusted and Worth Comparing in 2026 and 2027
             </h1>
             <p className="site-hero-copy-shadow mt-6 max-w-3xl text-base leading-7 text-white/85 sm:text-lg">
               Hodophile plans private, guided, family, and adventure journeys to Hunza, Skardu, Swat, Naran Kaghan, and destinations across Pakistan. Tell us your pace, budget, and interests, and we&apos;ll help you plan the details.
