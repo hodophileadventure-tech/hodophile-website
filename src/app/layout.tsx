@@ -58,6 +58,12 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="site-theme site-page-gradient min-h-full flex flex-col font-[var(--font-body)] text-[var(--text-primary)]">
+        <a
+          href="#main-content"
+          className="sr-only fixed left-4 top-4 z-[200] rounded-md bg-[#FCC000] px-4 py-3 font-semibold text-black focus:not-sr-only"
+        >
+          Skip to main content
+        </a>
         <JsonLd
           data={{
             "@context": "https://schema.org",

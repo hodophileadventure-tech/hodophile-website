@@ -118,6 +118,11 @@ const nextConfig: NextConfig = {
         destination: "/blogs",
         permanent: true,
       },
+      {
+        source: "/blog/:slug",
+        destination: "/blogs/:slug",
+        permanent: true,
+      },
       ...packageRouteRedirects,
     ];
   },

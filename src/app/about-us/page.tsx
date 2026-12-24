@@ -3,7 +3,6 @@ import Image from "next/image";
 import { AboutTeamTabDropdown } from "@/components/about-team-tab-dropdown";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
-import { companyStats } from "@/lib/data/company-stats";
 import { absoluteUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 
@@ -147,11 +146,16 @@ export default function AboutUsPage() {
       </section>
 
       <section className="mx-auto max-w-[96rem] rounded-[1.5rem] border border-stone-200 bg-white/70 px-6 py-10 shadow-[0_16px_36px_rgba(55,55,48,0.05)] lg:px-8 lg:py-12 xl:px-10">
-        <div className="flex flex-wrap gap-8 lg:gap-12">
-          {companyStats.map((stat) => (
-            <div key={stat.key}>
-              <p className="text-4xl font-bold text-[#fcc000]">{stat.value}</p>
-              <p className="mt-2 text-lg text-stone-600">{stat.label}</p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Licensed operator", "Tourism registration and affiliation details"],
+            ["Pakistan travel", "Northern, southern and heritage routes"],
+            ["Private journeys", "Flexible routes and travel planning"],
+            ["Trip support", "Planning help before and during travel"],
+          ].map(([title, detail]) => (
+            <div key={title} className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+              <p className="text-lg font-bold text-stone-950">{title}</p>
+              <p className="mt-2 text-sm leading-6 text-stone-600">{detail}</p>
             </div>
           ))}
         </div>

@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate input
-    if (!body.name || !body.email || !body.whatsapp) {
+    if (!body.name || !body.whatsapp) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }

@@ -38,7 +38,7 @@ export default function ToursPage() {
         <section className="site-hero-height theme-preserve-dark relative isolate flex items-center overflow-hidden bg-[#090909] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-10">
           <Image
             src="/images/package-cards/images__editorial__editorial-8.webp"
-            alt=""
+            alt="Scenic Pakistan mountain journey"
             fill
             priority
             sizes="100vw"

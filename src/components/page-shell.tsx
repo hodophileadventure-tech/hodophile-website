@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site-header";
+import { siteConfig } from "@/lib/site";
 
 type PageShellProps = {
   children: ReactNode;
@@ -105,7 +106,7 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
         <SiteHeader />
       </div>
 
-      <main className={`mx-auto ${shellWidthClass} ${mainPaddingClass} pb-16 ${topPaddingClass} ${mainClassName}`}>
+      <main id="main-content" className={`mx-auto ${shellWidthClass} ${mainPaddingClass} pb-16 ${topPaddingClass} ${mainClassName}`}>
         {children}
       </main>
 
@@ -152,10 +153,9 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
               <div className="mt-5">
                 <h3 className="premium-footer-heading">Contact & updates</h3>
                 <div className="premium-footer-contact">
-                  <a href="tel:+923377777460">+92 337 7777460</a>
-                  <a href="tel:+923378233777">+92 337 8233777</a>
-                  <a href="mailto:info@hodophile.pk">info@hodophile.pk</a>
-                  <p>PECHS, Block 2, Tariq Road<br />Karachi, Pakistan</p>
+                  <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}>{siteConfig.phone}</a>
+                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                  <p>{siteConfig.location}</p>
                 </div>
               </div>
             </div>
@@ -197,14 +197,14 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                       <div className="flex items-center gap-2">
                         <Image
                           src="/images/footer/taap-logo.webp"
-                          alt="TAAP â€” Travel Agents Association of Pakistan"
+                          alt="TAAP - Travel Agents Association of Pakistan"
                           width={64}
                           height={64}
                           className="h-14 w-14 rounded-lg border border-black/10 bg-white object-contain p-1"
                         />
                         <Image
                           src="/images/footer/affiliation-pato.webp"
-                          alt="PATO â€” Pakistan Association of Tour Operators"
+                          alt="PATO - Pakistan Association of Tour Operators"
                           width={64}
                           height={64}
                           className="h-14 w-14 rounded-lg border border-black/10 bg-white object-contain p-1"

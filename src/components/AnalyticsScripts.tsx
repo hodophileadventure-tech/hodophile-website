@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 import { trackPageView } from "@/lib/analytics";
+import { trackEvent } from "@/lib/analytics";
 
 export function AnalyticsScripts({
   gaTrackingId,
@@ -53,6 +54,19 @@ export function AnalyticsScripts({
     if (lastTrackedPath.current === pathname) return;
     lastTrackedPath.current = pathname;
     trackPageView(pathname);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!(target instanceof HTMLAnchorElement)) return;
+      const href = target.getAttribute("href") || "";
+      if (href.startsWith("tel:")) trackEvent("call_click", { location: pathname });
+      if (href.includes("wa.me") || href.includes("whatsapp")) trackEvent("whatsapp_click", { location: pathname });
+      if (href.includes("messenger.com")) trackEvent("messenger_click", { location: pathname });
+    };
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
   }, [pathname]);
 
   return null;

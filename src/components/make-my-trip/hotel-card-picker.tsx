@@ -36,7 +36,7 @@ export function HotelCardPicker({ hotels, selectedHotelId, label, onSelect }: Ho
               onClick={() => onSelect(hotel.id)}
               className={`flex h-20 min-w-0 w-[190.5px] max-w-full items-center gap-3 border p-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00] ${isSelected ? "border-[#b98d00] bg-[#fff9e8] ring-1 ring-[#fcc000]/50" : "border-stone-300 bg-white hover:border-[#b98d00]"}`}
             >
-              {hotel.image && !failedImages.includes(hotel.id) ? (
+              {hotel.image && !hotel.image.startsWith("https://images.booking.com") && !failedImages.includes(hotel.id) ? (
                 <Image
                   src={hotel.image}
                   alt=""

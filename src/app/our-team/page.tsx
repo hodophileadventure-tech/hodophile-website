@@ -26,6 +26,7 @@ export default function OurTeamPage() {
       <PageHeroImage
         image="/images/package-cards/images__team__our-team-header.webp"
         imageAlt="Hodophile Adventures travel team"
+        imageClassName="object-cover object-[center_25%]"
         eyebrow="Our Team"
         title="The people behind the journey."
         description="Meet the leadership, planning, operations, technology, and creative team behind Hodophile Adventures."

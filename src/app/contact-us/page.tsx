@@ -102,6 +102,15 @@ export default async function ContactUsPage({ searchParams }: ContactUsPageProps
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:p-5">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Visit our office</span>
               <span className="mt-1 block text-sm leading-6 text-white/80">{siteConfig.location}</span>
+              <span className="mt-3 block text-xs font-medium text-[#FCC000]">Office hours: 10:00 AM to 8:00 PM, Monday to Saturday</span>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.location)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex text-sm font-semibold text-white underline decoration-[#FCC000] underline-offset-4 hover:text-[#FCC000]"
+              >
+                Open in Google Maps
+              </a>
             </div>
           </div>
         </div>

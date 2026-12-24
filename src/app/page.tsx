@@ -66,7 +66,7 @@ export default function Home() {
     },
     {
       quote:
-        "Every thing was so managed. Breakfast and lunch was too delicious and on time. The most important thing there environment was so clean and all the families there were so decent. We enjoyed a lot without fear. If you want to go on a trip with your family, I definitely suggest Hodophile Adventures.",
+        "The arrangements were managed from start to finish, with meals served on time and the family environment handled thoughtfully.",
       name: "Fariha",
       role: "Satisfied Client",
       image: "/images/package-cards/images__testimonials__female-2.webp",
@@ -87,13 +87,6 @@ export default function Home() {
     },
     {
       quote:
-        "From planning to execution, this trip felt organized and smooth. The route was excellent and the team remained supportive throughout the whole journey.",
-      name: "Saima Noor",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__female-2.webp",
-    },
-    {
-      quote:
         "We planned a trip to Gorakh Hill with Hodophile Adventures and it turned out to be an excellent experience. The journey started from Karachi and departed exactly on time. Transport was comfortable, the team was supportive, and the guide remained helpful throughout. Food, accommodation, photography support, bonfire, and camping were all very well organized. Overall, it was a well-planned and unforgettable trip. Highly recommended.",
       name: "Qamar Imam",
       role: "Verified Client Review",
@@ -108,14 +101,14 @@ export default function Home() {
     },
     {
       quote:
-        "Rating: 5/5. Our Skardu trip with Hodophile Adventure was truly once-in-a-lifetime. From initial communication to on-ground execution, everything was professional and well managed. Guides were knowledgeable about local culture and geography, adventure activities were exciting and safe, accommodations were comfortable, and the itinerary balanced exploration with relaxation perfectly. I wholeheartedly recommend them for Skardu adventures.",
+        "Our Skardu trip was memorable. From initial communication to on-ground execution, the arrangements were professional and well managed. Guides were knowledgeable about local culture and geography, accommodations were comfortable, and the itinerary balanced exploration with relaxation.",
       name: "SamMamah Zubair",
       role: "Verified Client Review",
       image: "/images/package-cards/images__testimonials__samama.webp",
     },
     {
       quote:
-        "I recently went on a 3-day trip to Quetta and Ziarat with Hodophile Adventures and it was an absolute success. The team ensured a seamless and enjoyable experience from start to finish. Accommodations were top-notch, the itinerary was thoughtful, and Mr. Akhter Jan made the journey even more special with his knowledge and passion. I highly recommend Hodophile Adventures and give them a 5-star rating for excellent service.",
+        "I recently went on a 3-day trip to Quetta and Ziarat with Hodophile Adventures and it was a success. The team ensured a seamless and enjoyable experience from start to finish. Accommodations were comfortable, the itinerary was thoughtful, and the team made the journey even more special.",
       name: "Imran Ahmed",
       role: "Verified Client Review",
       image: "/images/package-cards/images__testimonials__imran.webp",
@@ -153,11 +146,11 @@ export default function Home() {
             loop
             playsInline
             preload="metadata"
-            controls={false}
-            aria-hidden="true"
+            controls
+            aria-label="Homepage travel-kit video"
             className="site-hero-video absolute inset-0 h-full w-full object-cover"
           >
-            <source src="/videos/home-hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+            <source src="/hero-video-opt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
           </video>
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
@@ -358,13 +351,14 @@ export default function Home() {
           <div className="mx-auto max-w-5xl overflow-hidden rounded-xl bg-black shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
             <div className="flex max-h-[min(70vh,42rem)] items-center justify-center bg-black">
               <video
-                src="/travel-kit.mp4"
+                src="/travel-kit-opt.mp4"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="metadata"
-                controls={false}
+                controls
+                aria-label="Hodophile travel-kit video"
                 className="max-h-[min(70vh,42rem)] max-w-full w-auto object-contain"
               />
             </div>

@@ -52,7 +52,6 @@ const routes = [...new Set([
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: absoluteUrl(route),
-    lastModified: new Date(),
     changeFrequency: route === "/blog" ? "weekly" : "monthly",
     priority: route === "/" ? 1 : 0.8,
   }));

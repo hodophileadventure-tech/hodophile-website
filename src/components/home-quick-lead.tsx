@@ -22,13 +22,9 @@ export function HomeQuickLeadForm() {
     const nextErrors: Partial<Record<keyof typeof formData, string>> = {};
 
     if (!formData.name.trim()) nextErrors.name = "Name is required";
-    if (!formData.email.trim()) nextErrors.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) nextErrors.email = "Enter a valid email";
     if (!formData.whatsapp.trim()) nextErrors.whatsapp = "WhatsApp number is required";
     else if (!/^\d{10,}$/.test(formData.whatsapp.replace(/\D/g, ""))) nextErrors.whatsapp = "Enter a valid number";
     if (!formData.destination) nextErrors.destination = "Choose a destination";
-    if (!formData.travelMonth) nextErrors.travelMonth = "Choose a travel month";
-    if (!/^[1-9]\d*$/.test(formData.travelers)) nextErrors.travelers = "Enter at least one traveler";
 
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -127,18 +123,6 @@ export function HomeQuickLeadForm() {
                     {errors.name ? <span className="mt-1 block text-xs text-red-600">{errors.name}</span> : null}
                   </label>
 
-                  <label className="block text-sm font-medium text-stone-700">
-                    Email
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-[#c39a21] focus:ring-4 focus:ring-[#fcc000]/20"
-                      placeholder="your@email.com"
-                    />
-                    {errors.email ? <span className="mt-1 block text-xs text-red-600">{errors.email}</span> : null}
-                  </label>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -174,36 +158,6 @@ export function HomeQuickLeadForm() {
                     {errors.destination ? <span className="mt-1 block text-xs text-red-600">{errors.destination}</span> : null}
                   </label>
 
-                  <label className="block text-sm font-medium text-stone-700">
-                    Travel month
-                    <select
-                      required
-                      value={formData.travelMonth}
-                      onChange={(event) => setFormData((current) => ({ ...current, travelMonth: event.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition focus:border-[#c39a21] focus:ring-4 focus:ring-[#fcc000]/20"
-                    >
-                      <option value="">Choose a month</option>
-                      {Array.from({ length: 12 }, (_, index) => {
-                        const month = new Date(2026, index).toLocaleString("en", { month: "long" });
-                        return <option key={month} value={month}>{month}</option>;
-                      })}
-                    </select>
-                    {errors.travelMonth ? <span className="mt-1 block text-xs text-red-600">{errors.travelMonth}</span> : null}
-                  </label>
-
-                  <label className="block text-sm font-medium text-stone-700 sm:col-span-2">
-                    Number of travelers
-                    <input
-                      required
-                      type="number"
-                      min="1"
-                      step="1"
-                      value={formData.travelers}
-                      onChange={(event) => setFormData((current) => ({ ...current, travelers: event.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition focus:border-[#c39a21] focus:ring-4 focus:ring-[#fcc000]/20"
-                    />
-                    {errors.travelers ? <span className="mt-1 block text-xs text-red-600">{errors.travelers}</span> : null}
-                  </label>
                 </div>
 
                 <button

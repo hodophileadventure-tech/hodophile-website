@@ -58,7 +58,7 @@ export function DealsPopup() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Summer Tour 2026 special deals"
+          aria-label="Hodophile special tour deals"
           className="relative my-2 flex max-h-[calc(100svh-1.5rem)] w-[min(92vw,32rem)] flex-col overflow-visible rounded-[15px] shadow-2xl animate-in fade-in zoom-in-95 duration-300 sm:my-8 sm:max-h-[calc(100vh-4rem)] sm:w-full sm:max-w-lg"
           onClick={(e) => e.stopPropagation()}
         >
