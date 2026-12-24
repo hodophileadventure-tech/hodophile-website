@@ -60,7 +60,7 @@ export const tourPackages: TourPackage[] = [
     description: "A four-day road journey from Islamabad to Kalam, Ushu Forest, Mahodand Lake and Malam Jabba, with hotel, breakfast, guide and 4x4 jeep support.",
     region: "northern",
     destinationSlugs: ["swat", "kalam", "malam-jabba"],
-    image: "/images/package-cards/images__destinations__swat-hd.webp",
+    image: "/images/package-cards/swat-mahodand.webp",
     routeStops: ["Islamabad", "Fiza Ghat", "Bahrain", "Kalam", "Ushu Forest", "Palogha Valley", "Matiltan", "Mahodand Lake", "Malam Jabba", "Khanpur Dam"],
     routeHighlights: ["Kalam Bazaar", "Ushu Forest", "Mahodand Lake", "Malam Jabba", "Optional Khanpur Dam stop"],
     bestFor: "Families, couples and first-time Swat visitors",
@@ -362,7 +362,7 @@ export const tourPackages: TourPackage[] = [
     description: "A six-day private journey from Islamabad through Malam Jabba, Swat, Shogran, and Khanpur Dam.",
     region: "northern",
     destinationSlugs: ["swat", "shogran"],
-    image: "/images/package-cards/swat-mahodand.webp",
+    image: "/images/package-cards/images__tour-packages__03.webp",
     routeStops: ["Islamabad", "Malam Jabba", "Fizagat", "Madyan", "Bahrain", "Kalam", "Ushu Forest", "Chakdara", "Mansehra", "Balakot", "Kiwai", "Shogran", "Khanpur Dam"],
     routeHighlights: ["Malam Jabba", "Swat River, Madyan and Bahrain", "Kalam and Ushu Forest", "Shogran via Kiwai", "Khanpur Dam"],
     bestFor: "A private Swat, Shogran, and Khanpur Dam journey",
@@ -777,6 +777,18 @@ export const tourPackages: TourPackage[] = [
     departures: [],
     travelStyles: ["adventure", "family", "tailored"],
     experiences: ["mountains", "nature", "offbeat"],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Karachi to Gorakh Hill",
+        description: "Depart Karachi at the confirmed departure time and travel through the southern route toward Gorakh Hill. Complete refreshment stops en route, check in at the approved hill-station accommodation where available, and enjoy sunset views before dinner and an overnight stay.",
+      },
+      {
+        day: "Day 2",
+        title: "Gorakh Hill to Karachi",
+        description: "After breakfast and morning viewpoints, check out and begin the return journey to Karachi. Refreshment stops may be arranged along the route. Arrival in Karachi completes the tour.",
+      },
+    ],
     notes: [
       "Quad sharing from PKR 16,500 with Islamabad stays, or PKR 16,500 without them.",
       "Room rates: triple PKR 17,500, twin PKR 18,500, solo PKR 18,500.",

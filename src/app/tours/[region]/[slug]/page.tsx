@@ -86,6 +86,14 @@ export async function generateMetadata({ params }: TourPackagePageProps): Promis
     return {};
   }
 
+  const matchingPackages = getTourPackagesForDestination(item.destinationSlug);
+  if (matchingPackages.length === 0) {
+    return {
+      title: item.label,
+      robots: { index: false, follow: false },
+    };
+  }
+
   if (slug === "skardu-valley-tour-packages") {
     return skarduTourPageMetadata;
   }

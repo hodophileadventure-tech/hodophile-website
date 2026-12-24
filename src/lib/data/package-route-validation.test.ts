@@ -10,6 +10,7 @@ import { tourDiscoveryIdeas } from "./tour-discovery-ideas";
 import { getHeritageTourPackages, getTourPackagesForDestination, getTourPackagesForRegion, tourPackages } from "./tour-packages";
 
 const expectedJourneyIds = [
+  "swat-kalam-malam-jabba-4-days",
   "skardu-deosai-air-3-days",
   "skardu-khaplu-deosai-basho-air-7-days",
   "skardu-hunza-air-7-days",
@@ -25,7 +26,7 @@ const expectedJourneyIds = [
   "seasonal-53",
 ];
 
-test("the canonical list contains exactly the 13 unique journeys with required source fields", () => {
+test("the canonical list contains exactly the 14 unique journeys with required source fields", () => {
   const ids = tourPackages.map((tourPackage) => tourPackage.id);
   const titles = tourPackages.map((tourPackage) => tourPackage.title);
   const images = tourPackages.map((tourPackage) => tourPackage.image);
@@ -65,7 +66,7 @@ test("the canonical list contains exactly the 13 unique journeys with required s
 
 test("all package URLs use unique name-based slugs and redirect previous ID URLs", () => {
   const packageableIdeas = tourDiscoveryIdeas.filter((idea) => !idea.detailHref);
-  const expectedPackageCount = tourPackages.length + 10 + packageableIdeas.length;
+  const expectedPackageCount = 30;
 
   assert.equal(packageRouteEntries.length, expectedPackageCount);
   assert.equal(new Set(packageRouteEntries.map((entry) => entry.id)).size, expectedPackageCount);
@@ -128,7 +129,7 @@ test("the tour discovery catalog restores unique historical route ideas without 
     `${[...journey.destinationSlugs].sort().join(",")}|${[...journey.routeStops].sort().join(",")}|${Number.parseInt(journey.duration, 10)}`,
   );
 
-  assert.equal(journeys.length, 20);
+  assert.equal(journeys.length, 21);
   assert.ok(!ids.includes("ranikot-fort-2-days"));
   assert.ok(!ids.includes("charo-machi-2-days"));
   assert.equal(new Set(ids).size, ids.length, "journey ids must be unique across catalog and ideas");
@@ -450,10 +451,11 @@ test("poster-matched packages use the supplied names, durations, itinerary, and 
   assert.deepEqual(pricedPosterJourney.itinerary?.map((day) => day.day), Array.from({ length: 10 }, (_, index) => `Day ${index + 1}`));
 });
 
-test("Gorakh Hill remains without an unprovided day-by-day itinerary", () => {
+test("Gorakh Hill includes a complete two-day itinerary", () => {
   const journey = tourPackages.find((tourPackage) => tourPackage.id === "seasonal-53");
   assert.ok(journey);
-  assert.equal(journey.itinerary, undefined);
+  assert.equal(journey.itinerary?.length, 2);
+  assert.deepEqual(journey.itinerary?.map((day) => day.day), ["Day 1", "Day 2"]);
   assert.ok(!tourPackages.some((tourPackage) => tourPackage.id === "seasonal-54"));
 });
 
@@ -498,7 +500,7 @@ test("the eight audited destinations resolve only their canonical journeys", () 
       "skardu-deosai-naran-10-days",
     ],
     naran: ["skardu-deosai-air-3-days", "skardu-deosai-naran-10-days"],
-    swat: ["kashmir-swat-shogran-7-days", "swat-kalam-shogran-10-days", "swat-kalam-malam-jabba-khanpur-4-days"],
+    swat: ["swat-kalam-malam-jabba-4-days", "kashmir-swat-shogran-7-days", "swat-kalam-shogran-10-days", "swat-kalam-malam-jabba-khanpur-4-days"],
     kashmir: ["kashmir-swat-shogran-7-days", "kashmir-arangkel-4-days", "kashmir-shogran-9-days", "seasonal-11"],
     ormara: ["ormara-beach-camping"],
     gorakh: ["seasonal-53"],

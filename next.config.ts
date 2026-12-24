@@ -113,6 +113,18 @@ const nextConfig: NextConfig = {
         destination: "/tours/northern-tours/by-air-or-road/skardu-hunza-8-days",
         permanent: true,
       },
+      ...["safar", "noor", "sukoon", "barakah", "rahat", "manzil", "rehmat", "haramain", "aafiyat", "maqam"].flatMap((tier) => [
+        {
+          source: `/umrah-packages/10-${tier}`,
+          destination: `/umrah-packages/15-${tier}`,
+          permanent: true,
+        },
+        {
+          source: `/umrah-packages/20-${tier}`,
+          destination: `/umrah-packages/15-${tier}`,
+          permanent: true,
+        },
+      ]),
       {
         source: "/blog",
         destination: "/blogs",

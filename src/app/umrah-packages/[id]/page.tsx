@@ -73,6 +73,11 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {prices.map(([room, price]) => <div key={room} className="border border-[#dedbd2] bg-[#f7f5ef] p-5"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">{room === "quint" ? "5-Person" : room === "quad" ? "4-Person" : room}</p><p className="mt-3 text-2xl font-semibold">{formatPKR(price)}</p><p className="mt-2 text-xs text-[#666]">per person</p></div>)}
             </div>
+            {pkg.prices.quint >= pkg.prices.quad ? (
+              <p className="mt-5 rounded-xl border border-[#d6d1c5] bg-white px-4 py-3 text-xs leading-6 text-[#666]">
+                5-person and 4-person occupancy rates for this package require confirmation against the official MIQAT rate sheet before booking.
+              </p>
+            ) : null}
             <p className="mt-6 text-sm leading-7 text-[#666]">Prices are subject to availability and may change depending on travel dates and airline availability. Final hotel confirmation and booking details are reviewed with the MIQAT team.</p>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl, allTourRoutes, blogPosts, destinationGalleryRoutes } from "@/lib/site";
+import { absoluteUrl, allTourRoutes, blogPosts, destinationGalleryRoutes, tourMenu } from "@/lib/site";
+import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
 import { indexableFeaturedTourRoutePaths } from "@/lib/data/featured-tour-cards";
 import { umrahPackages } from "@/lib/data/umrah-packages";
 import { exclusiveOffers, premiumDestinations, readyToBookDestinations } from "@/lib/data/premiumDestinations";
@@ -41,9 +42,13 @@ const routes = [...new Set([
   "/tours/adventure",
   "/umrah-packages",
   "/umrah-packages/book",
-  ...umrahPackages.map((pkg) => `/umrah-packages/${pkg.id}`),
+  ...umrahPackages.filter((pkg) => pkg.duration === 15).map((pkg) => `/umrah-packages/${pkg.id}`),
   ...packageRoutes,
-  ...allTourRoutes,
+  ...allTourRoutes.filter((route) => {
+    if (!route.startsWith("/tours/southern-tours/")) return true;
+    const destination = tourMenu.find((group) => group.href === "/tours/southern-tours")?.items.find((item) => item.href === route)?.destinationSlug;
+    return Boolean(destination && getTourPackagesForDestination(destination).length > 0);
+  }),
   ...northernAirTours.map((tour) => getNorthernAirTourPath(tour.id)),
   ...indexableFeaturedTourRoutePaths,
   ...destinationGalleryRoutes,
