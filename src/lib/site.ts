@@ -41,6 +41,7 @@ export type TourMenuItem = {
   href: string;
   destinationSlug: string;
   description?: string;
+  image?: string;
 };
 
 export type TourMenuGroup = {
@@ -101,12 +102,14 @@ export const tourMenu: TourMenuGroup[] = [
         href: "/tours/southern-tours/ormara-beach-packages",
         destinationSlug: "ormara",
         description: "Refined coastal itineraries for private groups and family departures.",
+        image: "/images/destinations/ormara-beach-camping.png",
       },
       {
         label: "Gorakh Hill Packages",
         href: "/tours/southern-tours/gorakh-hill-packages",
         destinationSlug: "gorakh",
         description: "Cool-weather highland escapes with sunset viewpoints and overnight options.",
+        image: "/images/package-cards/images__tour-packages__27.webp",
       },
       {
         label: "Quetta Ziyarat Packages",

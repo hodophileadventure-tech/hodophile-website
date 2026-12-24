@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import { navigation, tourMenu, whatsappUrl } from "@/lib/site";
+import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
+import { destinations, navigation, tourMenu, whatsappUrl } from "@/lib/site";
 
 type NavigationItem = (typeof navigation)[number];
 
@@ -21,6 +22,13 @@ const desktopPrimaryHrefs = new Set([
 ]);
 
 const desktopMoreLinks = navigation.filter((item) => !desktopPrimaryHrefs.has(item.href));
+
+function getTourMenuItemImage(item: (typeof tourMenu)[number]["items"][number]) {
+  if (item.image) return item.image;
+  const matchingPackage = getTourPackagesForDestination(item.destinationSlug).find((tourPackage) => tourPackage.image);
+  if (matchingPackage?.image) return matchingPackage.image;
+  return destinations.find((destination) => destination.slug === item.destinationSlug)?.image;
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -268,12 +276,27 @@ export function SiteHeader() {
                           <Link
                             key={subItem.href}
                             href={subItem.href}
-                            className="group/item rounded-lg border border-stone-100 bg-white px-4 py-3 transition hover:border-[#fcc000]/50 hover:bg-[#fffdf5]"
+                            className="group/item grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-3 rounded-lg border border-stone-100 bg-white p-2 pr-4 transition hover:border-[#fcc000]/50 hover:bg-[#fffdf5]"
                           >
-                            <div className="text-sm font-semibold text-stone-900 group-hover/item:text-[#8b6b00]">{subItem.label}</div>
-                            {subItem.description ? (
-                              <div className="mt-1 text-xs leading-5 text-stone-600">{subItem.description}</div>
-                            ) : null}
+                            {getTourMenuItemImage(subItem) ? (
+                              <div className="relative h-14 overflow-hidden rounded-md bg-stone-100">
+                                <Image
+                                  src={getTourMenuItemImage(subItem)!}
+                                  alt=""
+                                  fill
+                                  sizes="68px"
+                                  className="object-cover transition duration-300 group-hover/item:scale-[1.04]"
+                                />
+                              </div>
+                            ) : (
+                              <div className="h-14 rounded-md border border-dashed border-stone-200 bg-stone-50" aria-hidden="true" />
+                            )}
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold text-stone-900 group-hover/item:text-[#8b6b00]">{subItem.label}</div>
+                              {subItem.description ? (
+                                <div className="mt-1 text-xs leading-5 text-stone-600">{subItem.description}</div>
+                              ) : null}
+                            </div>
                           </Link>
                         ))}
                       </div>

@@ -44,27 +44,28 @@ function resolveItem(region: string, slug: string) {
   return { group, item };
 }
 
-function getPackageImage(slug: string) {
+function getPackageImage(
+  slug: string,
+  destinationSlug: string,
+  itemImage: string | undefined,
+  matchingPackages: Array<{ image?: string }>,
+) {
+  if (itemImage) return itemImage;
+
+  const matchingPackageImage = matchingPackages.find((tourPackage) => tourPackage.image)?.image;
+  if (matchingPackageImage) return matchingPackageImage;
+
+  const destinationImage = destinations.find((destination) => destination.slug === destinationSlug)?.image;
+  if (destinationImage) return destinationImage;
+
   const normalized = slug.toLowerCase();
   if (normalized.includes("hunza")) return "/images/package-cards/images__destinations__hunza-custom.webp";
   if (normalized.includes("skardu")) return "/images/package-cards/images__destinations__skardu-1080x1920.webp";
   if (normalized.includes("astor")) return "/images/package-cards/images__destinations__hunza-custom.webp";
   if (normalized.includes("naran") || normalized.includes("kaghan")) return "/images/package-cards/images__destinations__naran-hd.webp";
   if (normalized.includes("swat")) return "/images/package-cards/images__destinations__swat-hd.webp";
-  if (
-    normalized.includes("kashmir") ||
-    normalized.includes("beach") ||
-    normalized.includes("gwadar") ||
-    normalized.includes("ormara") ||
-    normalized.includes("charna") ||
-    normalized.includes("bhit") ||
-    normalized.includes("moola") ||
-    normalized.includes("gorakh") ||
-    normalized.includes("quetta")
-  ) {
-    return "/images/package-cards/destination-kashmir-valley-tour.webp";
-  }
-  return destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif";
+  if (normalized.includes("kashmir")) return "/images/package-cards/destination-kashmir-valley-tour.webp";
+  return "/images/package-cards/images__default-image.svg";
 }
 
 export async function generateStaticParams() {
@@ -192,7 +193,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
           description={
             item.description ?? routeContent.summary
           }
-          image={getPackageImage(slug)}
+          image={getPackageImage(slug, item.destinationSlug, item.image, matchingPackages)}
           highlights={["Tailored itinerary", "Route support", "Private options", "Booking assistance"]}
           ctaHref="/make-my-trip"
           ctaLabel="Request This Package"
