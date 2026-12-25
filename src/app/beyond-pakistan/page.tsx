@@ -492,7 +492,7 @@ export default function BeyondPakistanPage() {
             className="absolute inset-0 -z-20 object-cover"
           />
           <HeroVideo
-            src="/videos/beyond-pakistan.mp4"
+            src="/videos/beyond-pakistan.mp4?v=2"
             poster="/images/international/dubai-thailand.webp"
             className="absolute inset-0 -z-20 h-full w-full object-cover"
           />

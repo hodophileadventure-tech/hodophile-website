@@ -13,7 +13,7 @@ const pagePath = "/tours/northern-tours/swat-valley-tour-packages";
 const pageTitle = "Best Affordable Swat Valley Tour Packages | Hodophile";
 const pageDescription =
   "Book the best affordable Swat Valley tour packages in Pakistan. Private Kalam, Malam Jabba, and Shogran trips with hotel and guide. From PKR 33,500.";
-const heroImage = "/images/package-cards/images__destinations__swat-hd.webp";
+const heroImage = "/images/package-cards/images__destinations__swat-hd.webp?v=2";
 const heroImageAlt = "Swat Valley green hills and river scenery in Khyber Pakhtunkhwa, Pakistan";
 const whatsappNumber = "https://wa.me/923377777460";
 

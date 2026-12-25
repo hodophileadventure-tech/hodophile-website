@@ -13,7 +13,7 @@ const pagePath = "/tours/northern-tours/kashmir-valley-tour-packages";
 const pageTitle = "Best Kashmir Tour Packages Pakistan | Hodophile";
 const pageDescription =
   "Book Kashmir tour packages from Islamabad with Hodophile Adventures. Private Neelum Valley trips to Keran, Arang Kel & Taobat. From PKR 32,000/person.";
-const heroImage = "/images/destinations/kashmir.webp";
+const heroImage = "/images/destinations/kashmir.webp?v=2";
 const heroImageAlt = "Neelum Valley river and green mountains in Azad Kashmir, Pakistan";
 const whatsappNumber = "https://wa.me/923377777460";
 

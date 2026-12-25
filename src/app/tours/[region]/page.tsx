@@ -24,7 +24,7 @@ function getRegionImage(region: string) {
   if (region === "southern-tours") {
     return "/images/destinations/ormara-beach-camping.webp";
   }
-  return destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif";
+  return destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif?v=2";
 }
 
 export async function generateStaticParams() {

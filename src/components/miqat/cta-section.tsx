@@ -17,7 +17,7 @@ export function CTASection() {
       >
         <div className="relative h-[24rem] sm:h-[28rem]">
           <Image
-            src="/images/package-cards/images__umrah__kabah-shareef.webp"
+            src="/images/package-cards/images__umrah__kabah-shareef.webp?v=2"
             alt="Pilgrims near the Kaaba"
             fill
             sizes="100vw"

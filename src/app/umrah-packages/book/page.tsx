@@ -26,7 +26,7 @@ export default function UmrahBookingPage() {
   return (
     <PageShell wide noTopPadding>
       <PageHeroImage
-        image="/images/package-cards/images__miqat__miqat-booking-header.webp"
+        image="/images/package-cards/images__miqat__miqat-booking-header.webp?v=2"
         imageAlt="MIQAT by Hodophile Umrah booking form"
         imageClassName="object-contain object-center"
         eyebrow="MIQAT Booking"

@@ -19,12 +19,12 @@ const durationOptions: Array<[DurationPreference, string]> = [
 
 const monthOptions = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const tripMoods: Array<{ key: string; title: string; description: string; style: TravelStyle; image: string }> = [
-  { key: "adventure", title: "Adventure", description: "Mountain roads and active days outdoors.", style: "adventure", image: "/images/destinations/hunza-unsplash.webp" },
-  { key: "luxury", title: "Luxury escape", description: "A tailored route with premium stays.", style: "tailored", image: "/images/destinations/skardu-unsplash.webp" },
-  { key: "romantic", title: "Romantic", description: "A considered getaway for two.", style: "couples", image: "/images/destinations/kashmir.webp" },
-  { key: "family", title: "Family", description: "A route shaped for travelling together.", style: "family", image: "/images/destinations/naran-unsplash.webp" },
-  { key: "photography", title: "Photography", description: "Journeys through varied landscapes.", style: "adventure", image: "/images/destinations/fairy-meadows-unsplash.webp" },
-  { key: "slow-scenic", title: "Slow & scenic", description: "A more considered pace through the valleys.", style: "tailored", image: "/images/destinations/swat-unsplash.webp" },
+  { key: "adventure", title: "Adventure", description: "Mountain roads and active days outdoors.", style: "adventure", image: "/images/destinations/hunza-unsplash.webp?v=2" },
+  { key: "luxury", title: "Luxury escape", description: "A tailored route with premium stays.", style: "tailored", image: "/images/destinations/skardu-unsplash.webp?v=2" },
+  { key: "romantic", title: "Romantic", description: "A considered getaway for two.", style: "couples", image: "/images/destinations/kashmir.webp?v=2" },
+  { key: "family", title: "Family", description: "A route shaped for travelling together.", style: "family", image: "/images/destinations/naran-unsplash.webp?v=2" },
+  { key: "photography", title: "Photography", description: "Journeys through varied landscapes.", style: "adventure", image: "/images/destinations/fairy-meadows-unsplash.webp?v=2" },
+  { key: "slow-scenic", title: "Slow & scenic", description: "A more considered pace through the valleys.", style: "tailored", image: "/images/destinations/swat-unsplash.webp?v=2" },
 ];
 
 function formatDestination(slug: string) {

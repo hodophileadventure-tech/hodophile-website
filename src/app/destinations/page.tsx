@@ -27,9 +27,9 @@ export default function DestinationsPage() {
   return (
     <PageShell wide noTopPadding>
       <PageHeroImage
-        image="/images/package-cards/images__editorial__editorial-4.webp"
+        image="/images/package-cards/images__editorial__editorial-4.webp?v=2"
         imageAlt="Mountain valley with river"
-        videoSrc="/videos/destinations-hero-upload.mp4"
+        videoSrc="/videos/destinations-hero-upload.mp4?v=2"
         videoOverlay="subtle"
         eyebrow="Destinations"
         title="Find your next destination in Pakistan."

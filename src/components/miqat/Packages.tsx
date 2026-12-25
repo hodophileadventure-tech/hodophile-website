@@ -9,12 +9,12 @@ const packages = [
   {
     tier: "Economy",
     detail: "Thoughtfully paced stays with essential comforts and complete guidance.",
-    image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp",
+    image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp?v=2",
   },
   {
     tier: "Premium",
     detail: "A refined balance of comfort, service and spiritual ease throughout the journey.",
-    image: "/images/package-cards/images__umrah__kabah-shareef.webp",
+    image: "/images/package-cards/images__umrah__kabah-shareef.webp?v=2",
   },
   {
     tier: "HARAMAIN",

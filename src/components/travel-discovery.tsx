@@ -270,7 +270,7 @@ function RouteCard({
 
   return (
     <JourneyCard
-      image={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp"}
+      image={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp?v=2"}
       imageAlt={packageItem.title}
       imageSizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
       imageHeight="aspect-[16/10]"
@@ -570,7 +570,7 @@ function TripMatchPanel({
               {results.map(({ trip, score, reasons }) => (
                 <JourneyCard
                   key={trip.id}
-                  image={trip.image ?? "/images/package-cards/images__destinations__swat-hd.webp"}
+                  image={trip.image ?? "/images/package-cards/images__destinations__swat-hd.webp?v=2"}
                   imageAlt={trip.title}
                   imageSizes="(max-width: 1024px) 100vw, 50vw"
                   badge={`${score}% match`}
@@ -1387,7 +1387,7 @@ export function CompareTripsClient() {
                 <th key={packageItem.id} className="min-w-[220px] pr-4 align-top">
                   <div className="overflow-hidden rounded-[1.3rem] border border-[#e8dbb6] bg-[linear-gradient(155deg,_#fffdf7,_#f5f0e1)] p-3 shadow-[0_12px_28px_rgba(50,40,10,0.08)] sm:p-4">
                     <div className="relative mb-2 h-24 overflow-hidden rounded-xl bg-stone-200">
-                      <Image src={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp"} alt="" fill sizes="(max-width: 768px) 70vw, 220px" className="object-cover" />
+                      <Image src={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp?v=2"} alt="" fill sizes="(max-width: 768px) 70vw, 220px" className="object-cover" />
                     </div>
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Journey {comparePackages.indexOf(packageItem) + 1}</p>
                     <p className="font-serif text-lg leading-tight text-stone-950">{packageItem.title}</p>
@@ -1686,7 +1686,7 @@ export function WishlistTripsClient() {
           <article key={packageItem.id} className="overflow-hidden rounded-[1.5rem] border border-stone-200 bg-white shadow-[0_15px_32px_rgba(55,55,48,0.05)]">
           <div className="relative aspect-[4/3]">
             <Image
-              src={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp"}
+              src={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp?v=2"}
               alt={packageItem.title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"

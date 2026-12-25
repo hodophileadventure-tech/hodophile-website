@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const places = [
   { title: "Masjid Al Haram", image: "/images/package-cards/images__umrah__kabah.webp" },
-  { title: "Masjid An Nabawi", image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp" },
+  { title: "Masjid An Nabawi", image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp?v=2" },
 ];
 
 export function SacredPlaces() {

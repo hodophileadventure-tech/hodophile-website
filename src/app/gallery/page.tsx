@@ -10,7 +10,7 @@ const galleryImages = Array.from({ length: 136 }, (_, index) => {
   const photoNumber = String(index + 1).padStart(3, "0");
 
   return {
-    src: `/images/gallery/gallery-${photoNumber}.webp`,
+    src: `/images/gallery/gallery-${photoNumber}.webp?v=2`,
     alt: "Approved Hodophile Pakistan travel gallery photograph",
     caption: "Hodophile approved travel moment",
   };

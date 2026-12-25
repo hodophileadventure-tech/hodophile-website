@@ -76,17 +76,17 @@ const experienceCards = [
   {
     title: "Cultural Journeys",
     description: "Discover centuries of history, traditions and living heritage.",
-    image: "/images/package-cards/hero-images__zain-raza-unsplash.webp",
+    image: "/images/package-cards/hero-images__zain-raza-unsplash.webp?v=2",
   },
   {
     title: "Luxury Escapes",
     description: "Thoughtfully planned journeys with comfort, privacy and exceptional service.",
-    image: "/images/package-cards/hero-images__hussain-ahmed-unsplash.webp",
+    image: "/images/package-cards/hero-images__hussain-ahmed-unsplash.webp?v=2",
   },
   {
     title: "Private Journeys",
     description: "Your dates. Your pace. Your route.",
-    image: "/images/package-cards/hero-images__kamran-ch-unsplash.webp",
+    image: "/images/package-cards/hero-images__kamran-ch-unsplash.webp?v=2",
   },
   {
     title: "Honeymoon & Romantic Escapes",
@@ -106,7 +106,7 @@ const journeyCards = [
     duration: "6 days",
     route: "Skardu & Basho",
     description: "A six-day escape pairing Skardu with the mountain scenery of Basho.",
-    image: "/images/pakistan-journeys/skardu-basho.webp",
+    image: "/images/pakistan-journeys/skardu-basho.webp?v=2",
   },
   {
     duration: "6 days",
@@ -265,7 +265,7 @@ export function ExplorePakistanPageContent() {
       <section className="site-full-bleed site-hero-height theme-preserve-dark isolate overflow-hidden bg-stone-950">
         <div className="absolute inset-0">
           <Image
-            src="/images/package-cards/hero-images__kamran-ch-unsplash.webp"
+            src="/images/package-cards/hero-images__kamran-ch-unsplash.webp?v=2"
             alt="Snow-capped mountain valley in Pakistan"
             fill
             priority
@@ -273,8 +273,8 @@ export function ExplorePakistanPageContent() {
             className="object-cover"
           />
           <HeroVideo
-            src="/videos/explore-pakistan-hero.mp4"
-            poster="/images/package-cards/hero-images__kamran-ch-unsplash.webp"
+            src="/videos/explore-pakistan-hero.mp4?v=2"
+            poster="/images/package-cards/hero-images__kamran-ch-unsplash.webp?v=2"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="site-hero-overlay" aria-hidden="true" />
@@ -316,7 +316,7 @@ export function ExplorePakistanPageContent() {
           <div className="grid items-center gap-0 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="relative min-h-[360px] overflow-hidden">
               <Image
-                src="/images/package-cards/hero-images__zain-raza-unsplash.webp"
+                src="/images/package-cards/hero-images__zain-raza-unsplash.webp?v=2"
                 alt="Snowy mountain range in Pakistan"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -537,7 +537,7 @@ export function ExplorePakistanPageContent() {
           <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="relative min-h-[340px] overflow-hidden">
               <Image
-                src="/images/package-cards/hero-images__obaid-awan-unsplash.jpg.webp"
+                src="/images/package-cards/hero-images__obaid-awan-unsplash.jpg.webp?v=2"
                 alt="Pakistan mountain route at golden hour"
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -633,7 +633,7 @@ export function ExplorePakistanPageContent() {
         <div className="theme-preserve-dark relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border border-stone-200 bg-stone-900">
           <div className="absolute inset-0">
             <Image
-              src="/images/package-cards/hero-images__hussain-ahmed-unsplash.webp"
+              src="/images/package-cards/hero-images__hussain-ahmed-unsplash.webp?v=2"
               alt="Pakistan mountain landscape waiting to be explored"
               fill
               sizes="100vw"

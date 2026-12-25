@@ -126,7 +126,7 @@ export default function AboutUsPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url(/images/package-cards/images__editorial__about-us-hero.webp)",
+            backgroundImage: "url(/images/package-cards/images__editorial__about-us-hero.webp?v=2)",
           }}
         />
 

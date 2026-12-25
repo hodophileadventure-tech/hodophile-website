@@ -63,9 +63,9 @@ function getPackageImage(
   if (normalized.includes("hunza")) return "/images/package-cards/images__destinations__hunza-custom.webp";
   if (normalized.includes("skardu")) return "/images/package-cards/images__destinations__skardu-1080x1920.webp";
   if (normalized.includes("astor")) return "/images/package-cards/images__destinations__hunza-custom.webp";
-  if (normalized.includes("naran") || normalized.includes("kaghan")) return "/images/package-cards/images__destinations__naran-hd.webp";
-  if (normalized.includes("swat")) return "/images/package-cards/images__destinations__swat-hd.webp";
-  if (normalized.includes("kashmir")) return "/images/package-cards/destination-kashmir-valley-tour.webp";
+  if (normalized.includes("naran") || normalized.includes("kaghan")) return "/images/package-cards/images__destinations__naran-hd.webp?v=2";
+  if (normalized.includes("swat")) return "/images/package-cards/images__destinations__swat-hd.webp?v=2";
+  if (normalized.includes("kashmir")) return "/images/package-cards/destination-kashmir-valley-tour.webp?v=2";
   return "/images/package-cards/images__default-image.svg";
 }
 

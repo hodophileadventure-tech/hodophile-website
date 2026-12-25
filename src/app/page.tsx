@@ -120,7 +120,7 @@ export default function Home() {
     },
   ];
 
-  const heroImage = destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif";
+  const heroImage = destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif?v=2";
   const packageCards = featuredTourCards.map((tour) => {
     const [firstPart, rest] = tour.title.split(/,\s+(.+)/);
 
@@ -146,7 +146,7 @@ export default function Home() {
             className="absolute inset-0 object-cover"
           />
           <HeroVideo
-            src="/videos/home-hero.mp4"
+            src="/videos/home-hero.mp4?v=2"
             poster={heroImage}
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -244,7 +244,7 @@ export default function Home() {
                 destination.slug === "hunza"
                   ? "/images/destinations/hunza-home-lake.webp"
                   : destination.slug === "skardu"
-                    ? "/images/package-cards/skardu-home-card.webp"
+                    ? "/images/package-cards/skardu-home-card.webp?v=2"
                     : destination.image
               }
               media={
@@ -254,7 +254,7 @@ export default function Home() {
                     destination.slug === "hunza"
                       ? "/images/destinations/hunza-home-lake.webp"
                       : destination.slug === "skardu"
-                        ? "/images/package-cards/skardu-home-card.webp"
+                        ? "/images/package-cards/skardu-home-card.webp?v=2"
                         : destination.image
                   }
                   alt={destination.name}

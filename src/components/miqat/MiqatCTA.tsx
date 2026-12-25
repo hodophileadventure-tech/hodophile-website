@@ -17,7 +17,7 @@ export function MiqatCTA() {
       >
         <div className="relative h-[min(60vh,42rem)] min-h-[28rem]">
           <Image
-            src="/images/package-cards/images__umrah__kabah-shareef.webp"
+            src="/images/package-cards/images__umrah__kabah-shareef.webp?v=2"
             alt="Makkah night"
             fill
             sizes="100vw"

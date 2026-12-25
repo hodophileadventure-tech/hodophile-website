@@ -41,7 +41,7 @@ test("the canonical list contains exactly the 13 unique journeys with required s
     assert.ok(tourPackage.routeStops.length > 0);
     assert.ok(tourPackage.description.trim().length > 0);
     assert.ok(tourPackage.image.startsWith("/"));
-    assert.ok(existsSync(resolve(process.cwd(), "public", tourPackage.image.slice(1))), `missing image for ${tourPackage.id}`);
+    assert.ok(existsSync(resolve(process.cwd(), "public", tourPackage.image.slice(1).split("?")[0])), `missing image for ${tourPackage.id}`);
     assert.ok(Number.isFinite(tourPackage.pricePerPerson) && tourPackage.pricePerPerson > 0);
     assert.ok(Number.parseInt(tourPackage.duration, 10) > 0);
     assert.ok(tourPackage.travelStyles.length > 0);
@@ -144,7 +144,7 @@ test("the tour discovery catalog restores unique historical route ideas without 
     assert.ok(idea.experiences.length > 0);
     assert.ok(idea.routeHighlights.length > 0);
     assert.ok(idea.bestFor.trim().length > 0);
-    assert.ok(existsSync(resolve(process.cwd(), "public", idea.image.slice(1))), `missing image for ${idea.id}`);
+    assert.ok(existsSync(resolve(process.cwd(), "public", idea.image.slice(1).split("?")[0])), `missing image for ${idea.id}`);
     if (idea.id === "hunza-naltar-10-days") {
       assert.equal(idea.pricePerPerson, 39000);
       assert.equal(idea.detailHref, "/tours/featured/hunza-naltar");

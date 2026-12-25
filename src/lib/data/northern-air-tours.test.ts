@@ -37,7 +37,7 @@ test("Northern by Air detail pages have itinerary, pricing, and package informat
 
   for (const tour of northernAirTours) {
     assert.ok(
-      existsSync(resolve(process.cwd(), "public", tour.image.slice(1))),
+      existsSync(resolve(process.cwd(), "public", tour.image.slice(1).split("?")[0])),
       `missing card image for ${tour.id}`,
     );
     assert.deepEqual(

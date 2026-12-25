@@ -48,7 +48,7 @@ export default function ToursPage() {
             className="absolute inset-0 -z-20 object-cover"
           />
           <HeroVideo
-            src="/videos/tours-hero.mp4"
+            src="/videos/tours-hero.mp4?v=2"
             poster="/images/video-posters/tours-hero.webp"
             className="max-sm:origin-bottom max-sm:scale-[1.2] absolute inset-0 -z-20 h-full w-full object-cover"
           />

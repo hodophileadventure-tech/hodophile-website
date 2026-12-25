@@ -86,7 +86,7 @@ export default function HoneymoonPackagesPage() {
       <PageHeroImage
         image="/images/package-cards/images__honeymoon__hero.webp"
         imageAlt="Honeymoon header"
-        videoSrc="/videos/honeymoon-hero.mp4"
+        videoSrc="/videos/honeymoon-hero.mp4?v=2"
         eyebrow="Couples and honeymoon travel"
         title="Best Tour Company for Couples in Pakistan"
         description="Choose licensed, private and thoughtfully paced honeymoon journeys across Hunza, Skardu, Swat, Naran and Kashmir."

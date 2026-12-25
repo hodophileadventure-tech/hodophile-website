@@ -287,7 +287,7 @@ export const northernAirTours: NorthernAirTour[] = [
   {
     id: "skardu-minimerg-bilamik-8-days",
     title: "Skardu, Minimerg & Bilamik · 8 Days",
-    image: "/images/northern-air-tours/skardu-minimerg-bilamik-8-days.webp",
+    image: "/images/northern-air-tours/skardu-minimerg-bilamik-8-days.webp?v=2",
     summary: "An eight-day journey through Skardu, Minimerg, Domel Valley, and Bilamik Valley with remote 4x4 excursions.",
     pricing: [
       { packageType: "Standard", rates: ["PKR 135,000 per head (without air tickets)", "PKR 255,000 per couple"] },

@@ -26,7 +26,7 @@ export default function OurTeamPage() {
   return (
     <PageShell wide noTopPadding>
       <PageHeroImage
-        image="/images/editorial/about-us-hero.webp"
+        image="/images/editorial/about-us-hero.webp?v=2"
         imageAlt="Hodophile Adventures travel team"
         imageClassName="object-cover object-[center_25%]"
         eyebrow="Our Team"

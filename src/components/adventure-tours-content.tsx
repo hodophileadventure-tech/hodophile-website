@@ -429,7 +429,7 @@ export function AdventureToursContent() {
       <section className="site-full-bleed site-hero-height theme-preserve-dark isolate overflow-hidden bg-[#101010] text-white">
         <div className="site-hero-height relative">
           <Image
-            src="/images/editorial/adventure-routes.webp"
+            src="/images/editorial/adventure-routes.webp?v=2"
             alt="Hiker looking across a mountain lake"
             fill
             priority
@@ -437,8 +437,8 @@ export function AdventureToursContent() {
             className="object-cover"
           />
           <HeroVideo
-            src="/videos/adventure-hero.mp4"
-            poster="/images/editorial/adventure-routes.webp"
+            src="/videos/adventure-hero.mp4?v=2"
+            poster="/images/editorial/adventure-routes.webp?v=2"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="site-hero-overlay" aria-hidden="true" />

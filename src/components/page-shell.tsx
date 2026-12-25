@@ -220,11 +220,11 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                   <h3 className="premium-footer-heading">Gallery</h3>
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     {[
-                      { src: "/images/destinations/hunza-unsplash.webp", alt: "Hunza Valley", href: "/destinations/hunza" },
-                      { src: "/images/destinations/skardu-unsplash.webp", alt: "Skardu", href: "/destinations/skardu" },
-                      { src: "/images/destinations/naran-unsplash.webp", alt: "Naran Valley", href: "/destinations/naran" },
-                      { src: "/images/destinations/swat-hd.webp", alt: "Swat Valley", href: "/destinations/swat" },
-                      { src: "/images/destinations/kashmir.webp", alt: "Kashmir", href: "/destinations/kashmir" },
+                      { src: "/images/destinations/hunza-unsplash.webp?v=2", alt: "Hunza Valley", href: "/destinations/hunza" },
+                      { src: "/images/destinations/skardu-unsplash.webp?v=2", alt: "Skardu", href: "/destinations/skardu" },
+                      { src: "/images/destinations/naran-unsplash.webp?v=2", alt: "Naran Valley", href: "/destinations/naran" },
+                      { src: "/images/destinations/swat-hd.webp?v=2", alt: "Swat Valley", href: "/destinations/swat" },
+                      { src: "/images/destinations/kashmir.webp?v=2", alt: "Kashmir", href: "/destinations/kashmir" },
                       { src: "/images/destinations/shogran-siri-paye.webp", alt: "Shogran and Siri Paye", href: "/destinations/shogran" },
                     ].map((item) => (
                       <Link key={item.src} href={item.href} className="group relative aspect-square overflow-hidden rounded-lg border border-black/10 bg-stone-100" aria-label={`View ${item.alt}`}>

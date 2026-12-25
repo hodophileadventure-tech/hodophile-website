@@ -11,15 +11,15 @@ const sacredPlaces = [
   },
   {
     title: "Masjid an Nabawi",
-    image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp",
+    image: "/images/package-cards/images__umrah__masjid-e-nabvi.webp?v=2",
   },
   {
     title: "Mount Arafat",
-    image: "/images/package-cards/images__umrah__kabah-shareef.webp",
+    image: "/images/package-cards/images__umrah__kabah-shareef.webp?v=2",
   },
   {
     title: "Jabal al Noor",
-    image: "/images/package-cards/images__umrah__masjid-nabvi.webp",
+    image: "/images/package-cards/images__umrah__masjid-nabvi.webp?v=2",
   },
 ];
 

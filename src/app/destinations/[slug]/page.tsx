@@ -20,7 +20,7 @@ const destinationGalleries = {
     name: "Hunza",
     description: "Terraced valleys, dramatic peaks, and scenic stays. Experience the magic of Hunza's alpine beauty.",
     images: [
-      { src: "/images/package-cards/images__destinations__hunza.avif", alt: "Hunza Valley" },
+      { src: "/images/package-cards/images__destinations__hunza.avif?v=2", alt: "Hunza Valley" },
       { src: "/images/package-cards/images__destinations__featured-hunza-naltar.webp", alt: "Hunza Naltar" },
     ],
     highlights: ["Terraced valleys", "Dramatic peaks", "Alpine beauty", "Scenic stays"],
@@ -46,7 +46,7 @@ const destinationGalleries = {
     name: "Skardu",
     description: "Lakes, forts, and wide alpine views. A premium destination for northern adventures.",
     images: [
-      { src: "/images/package-cards/destination-skardu-mountains-detail.webp", alt: "Skardu" },
+      { src: "/images/package-cards/destination-skardu-mountains-detail.webp?v=2", alt: "Skardu" },
       { src: "/images/package-cards/images__destinations__featured-skardu-basho.webp", alt: "Skardu Basho" },
       { src: "/images/package-cards/images__destinations__featured-skardu-hunza.webp", alt: "Skardu Hunza" },
     ],
@@ -99,7 +99,7 @@ const destinationGalleries = {
     name: "Kashmir",
     description: "Soft valleys, clean air, and scenic routes. A calm getaway in nature.",
     images: [
-      { src: "/images/package-cards/destination-kashmir-valley-detail.webp", alt: "Kashmir" },
+      { src: "/images/package-cards/destination-kashmir-valley-detail.webp?v=2", alt: "Kashmir" },
     ],
     highlights: ["Soft valleys", "Clean mountain air", "Scenic routes", "Peaceful getaway"],
     journeyStyle: "A calm valley experience built around comfort, pacing, and scenic quietude.",
@@ -124,8 +124,8 @@ const destinationGalleries = {
     name: "Swat",
     description: "Green hills and peaceful routes. A classic domestic Pakistan tour.",
     images: [
-      { src: "/images/package-cards/destination-swat-valley-detail.webp", alt: "Swat" },
-      { src: "/images/package-cards/images__destinations__featured-kalam-malam-jabba.webp", alt: "Swat Kalam" },
+      { src: "/images/package-cards/destination-swat-valley-detail.webp?v=2", alt: "Swat" },
+      { src: "/images/package-cards/images__destinations__featured-kalam-malam-jabba.webp?v=2", alt: "Swat Kalam" },
     ],
     highlights: ["Green hills", "Peaceful routes", "Valley scenery", "Cultural experiences"],
     journeyStyle: "A balanced valley route with scenic roads, relaxed evenings, and easy family pacing.",
@@ -149,7 +149,7 @@ const destinationGalleries = {
   khaplu: {
     name: "Khaplu",
     description: "A quiet Baltistan valley of historic forts, wide mountain views, and peaceful cultural routes.",
-    images: [{ src: "/images/destinations/khaplu-palace.webp", alt: "Khaplu Palace beneath the mountains" }],
+    images: [{ src: "/images/destinations/khaplu-palace.webp?v=2", alt: "Khaplu Palace beneath the mountains" }],
     highlights: ["Khaplu Palace", "Baltistan culture", "Mountain views", "Quiet routes"],
     journeyStyle: "A calmer Baltistan route for travelers who prefer low-noise, heritage-filled mountain travel.",
     bestSeason: "May to October",
@@ -173,7 +173,7 @@ const destinationGalleries = {
     name: "Astore",
     description: "A quiet highland valley of Rama Meadows, alpine lakes, and offbeat mountain routes.",
     images: [
-      { src: "/images/astore-ready.webp", alt: "Astore Valley mountain landscape" },
+      { src: "/images/astore-ready.webp?v=2", alt: "Astore Valley mountain landscape" },
       { src: "/images/custom-astore.jpg", alt: "Astore Valley travel route" },
     ],
     highlights: ["Rama Meadows", "Rama Lake", "Rainbow Lake", "Highland scenery"],
@@ -244,7 +244,7 @@ const destinationGalleries = {
   "fairy-meadows": {
     name: "Fairy Meadows",
     description: "Remote alpine meadows beneath Nanga Parbat, made for dramatic views and mountain-hike journeys.",
-    images: [{ src: "/images/package-cards/destination-fairy-meadows-detail.webp", alt: "Fairy Meadows" }],
+    images: [{ src: "/images/package-cards/destination-fairy-meadows-detail.webp?v=2", alt: "Fairy Meadows" }],
     highlights: ["Nanga Parbat", "Alpine meadows", "Mountain hikes", "Remote escape"],
     journeyStyle: "A remote, photo-driven route that rewards a slower, more deliberate plan.",
     bestSeason: "June to September",

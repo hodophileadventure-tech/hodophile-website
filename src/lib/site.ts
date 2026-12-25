@@ -174,7 +174,7 @@ export const destinations: Destination[] = [
   {
     slug: "hunza",
     name: "Hunza",
-    image: "/images/package-cards/images__destinations__hunza-unsplash.webp",
+    image: "/images/package-cards/images__destinations__hunza-unsplash.webp?v=2",
     description: "Terraced valleys, dramatic peaks, and heritage villages for scenic slow travel.",
     season: "May to October",
     duration: "6 Days",
@@ -183,7 +183,7 @@ export const destinations: Destination[] = [
   {
     slug: "skardu",
     name: "Skardu",
-    image: "/images/package-cards/images__destinations__skardu-unsplash.webp",
+    image: "/images/package-cards/images__destinations__skardu-unsplash.webp?v=2",
     description: "Alpine lakes, forts, and cinematic mountain routes for immersive northern tours.",
     season: "April to October",
     duration: "7 Days",
@@ -192,7 +192,7 @@ export const destinations: Destination[] = [
   {
     slug: "naran",
     name: "Naran",
-    image: "/images/package-cards/images__destinations__naran-unsplash.webp",
+    image: "/images/package-cards/images__destinations__naran-unsplash.webp?v=2",
     description: "River valleys, emerald meadows, and summer road journeys with crisp mountain air.",
     season: "May to September",
     duration: "4 Days",
@@ -201,7 +201,7 @@ export const destinations: Destination[] = [
   {
     slug: "swat",
     name: "Swat",
-    image: "/images/package-cards/images__destinations__swat-unsplash.webp",
+    image: "/images/package-cards/images__destinations__swat-unsplash.webp?v=2",
     description: "Pine landscapes and calm valleys tailored for family and group travelers.",
     season: "April to November",
     duration: "4 Days",
@@ -210,7 +210,7 @@ export const destinations: Destination[] = [
   {
     slug: "astore",
     name: "Astore",
-    image: "/images/astore-ready.webp",
+    image: "/images/astore-ready.webp?v=2",
     description: "High-altitude valleys, Rama Meadows, lakes, and quiet offbeat routes.",
     season: "May to October",
     duration: "5 to 7 Days",
@@ -219,7 +219,7 @@ export const destinations: Destination[] = [
   {
     slug: "fairy-meadows",
     name: "Fairy Meadows",
-    image: "/images/package-cards/destination-fairy-meadows-discovery.webp",
+    image: "/images/package-cards/destination-fairy-meadows-discovery.webp?v=2",
     description: "Remote alpine meadows with iconic Nanga Parbat views, perfect for camping and mountain-hike journeys.",
     season: "June to September",
     duration: "5 Days",
@@ -237,7 +237,7 @@ export const destinations: Destination[] = [
   {
     slug: "kashmir",
     name: "Kashmir",
-    image: "/images/package-cards/destination-kashmir-valley-discovery.webp",
+    image: "/images/package-cards/destination-kashmir-valley-discovery.webp?v=2",
     description: "Soft green hills and elegant getaways designed for couples and private groups.",
     season: "All Year",
     duration: "5 Days",
@@ -246,7 +246,7 @@ export const destinations: Destination[] = [
   {
     slug: "khaplu",
     name: "Khaplu",
-    image: "/images/destinations/khaplu-palace.webp",
+    image: "/images/destinations/khaplu-palace.webp?v=2",
     description: "A quiet Baltistan valley of historic forts, wide mountain views, and peaceful cultural routes.",
     season: "May to October",
     duration: "7 Days",
@@ -434,7 +434,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes, especially when the trip is planned with comfortable transport, well-timed breaks, and hotel coordination that keeps the group settled after the long drive.",
       },
     ],
-    hero: "/images/package-cards/destination-skardu-mountains-blog.webp",
+    hero: "/images/package-cards/destination-skardu-mountains-blog.webp?v=2",
     heroAlt: "Skardu lakes and mountains",
   },
   {
@@ -486,7 +486,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes. It pairs well with Shogran, Kaghan, and other northern route combinations when the total trip length is planned realistically.",
       },
     ],
-    hero: "/images/package-cards/images__destinations__naran-hd.webp",
+    hero: "/images/package-cards/images__destinations__naran-hd.webp?v=2",
     heroAlt: "Naran valley and lake",
   },
   {
@@ -590,7 +590,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes. They are among the easiest destinations to shape into a quiet couple-friendly getaway.",
       },
     ],
-    hero: "/images/package-cards/destination-kashmir-valley-blog.webp",
+    hero: "/images/package-cards/destination-kashmir-valley-blog.webp?v=2",
     heroAlt: "Kashmir valley",
   },
   {
@@ -642,7 +642,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes, but it works best when the route is kept realistic and the number of stops is limited.",
       },
     ],
-    hero: "/images/package-cards/destination-nathia-gali-blog.webp",
+    hero: "/images/package-cards/destination-nathia-gali-blog.webp?v=2",
     heroAlt: "Murree hills",
   },
   {
@@ -701,7 +701,7 @@ const existingBlogPosts: BlogPost[] = [
           "Gulberg is usually better for comfort and easier driving, while Old Lahore is closer to heritage sites. For a weekend escape, Gulberg or DHA is a safer choice for most travelers.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-1.webp",
+    hero: "/images/package-cards/images__editorial__editorial-1.webp?v=2",
     heroAlt: "Lahore urban trip",
   },
   {
@@ -878,7 +878,7 @@ const existingBlogPosts: BlogPost[] = [
           "Seven to ten days gives a comfortable minimum for the main northern highlights.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-4.webp",
+    hero: "/images/package-cards/images__editorial__editorial-4.webp?v=2",
     heroAlt: "Gilgit-Baltistan trip",
   },
   {
@@ -937,7 +937,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes, when the itinerary is arranged with a reliable local operator and comfortable accommodation.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-5.webp",
+    hero: "/images/package-cards/images__editorial__editorial-5.webp?v=2",
     heroAlt: "Thar desert travel",
   },
   {
@@ -1173,7 +1173,7 @@ const existingBlogPosts: BlogPost[] = [
           "Rainproof layers, quick-dry clothing, and good walking shoes are essential.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-1.webp",
+    hero: "/images/package-cards/images__editorial__editorial-1.webp?v=2",
     heroAlt: "Monsoon valley travel",
   },
   {
@@ -1350,7 +1350,7 @@ const existingBlogPosts: BlogPost[] = [
           "Private transport is often the best value for groups because it saves time and lets the itinerary stay flexible.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-4.webp",
+    hero: "/images/package-cards/images__editorial__editorial-4.webp?v=2",
     heroAlt: "Budget travel Pakistan",
   },
   {
@@ -1409,7 +1409,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes, but keep the number of destinations moderate so the experience stays relaxing.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-5.webp",
+    hero: "/images/package-cards/images__editorial__editorial-5.webp?v=2",
     heroAlt: "Luxury mountain hotel",
   },
   {
@@ -1645,7 +1645,7 @@ const existingBlogPosts: BlogPost[] = [
           "Yes, if you want sharp landscape shots and evening portraits.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-1.webp",
+    hero: "/images/package-cards/images__editorial__editorial-1.webp?v=2",
     heroAlt: "Mountain photography travel",
   },
   {
@@ -1822,7 +1822,7 @@ const existingBlogPosts: BlogPost[] = [
           "They are better for travelers who already have some comfort with mountain logistics.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-4.webp",
+    hero: "/images/package-cards/images__editorial__editorial-4.webp?v=2",
     heroAlt: "Offbeat northern travel",
   },
 ];

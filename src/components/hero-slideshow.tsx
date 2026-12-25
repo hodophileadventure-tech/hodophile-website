@@ -15,28 +15,28 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    src: "/images/package-cards/hero-images__hunza.avif",
+    src: "/images/package-cards/hero-images__hunza.avif?v=2",
     label: "Hunza",
     slug: "hunza",
     headline: "Experience Alpine\nMagic",
     description: "Terraced valleys, dramatic peaks, and premium stays curated for the discerning traveler.",
   },
   {
-    src: "/images/package-cards/hero-images__skurdu.webp",
+    src: "/images/package-cards/hero-images__skurdu.webp?v=2",
     label: "Skardu",
     slug: "skardu",
     headline: "Discover Crystal\nLakes",
     description: "Alpine lakes, ancient forts, and panoramic views for the ultimate luxury retreat.",
   },
   {
-    src: "/images/package-cards/hero-images__Naran.webp",
+    src: "/images/package-cards/hero-images__Naran.webp?v=2",
     label: "Naran",
     slug: "naran",
     headline: "Mountain Roads\nUnwind",
     description: "Scenic routes, river escapes, and perfect family moments in nature's embrace.",
   },
   {
-    src: "/images/package-cards/hero-images__kashmir.webp",
+    src: "/images/package-cards/hero-images__kashmir.webp?v=2",
     label: "Kashmir",
     slug: "kashmir",
     headline: "Paradise\nAwaits",

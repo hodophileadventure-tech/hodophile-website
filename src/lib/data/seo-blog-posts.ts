@@ -78,7 +78,7 @@ export const seoBlogPosts: BlogPost[] = [
           "Skardu is a popular destination for families and first time visitors. Check current advisories and weather, use experienced local drivers, avoid unnecessary night driving and travel with a licensed operator for added support.",
       },
     ],
-    hero: "/images/package-cards/destination-skardu-mountains-blog.webp",
+    hero: "/images/package-cards/destination-skardu-mountains-blog.webp?v=2",
     heroAlt: "Skardu Valley lakes and mountains in northern Pakistan",
     contentMarkdown: `
 Skardu is the gateway to the Karakoram, with turquoise lakes, ancient forts, a cold desert and one of the highest plateaus in the world. It is also a destination where a good guide can make the trip easier to navigate. Roads are long, weather can shift quickly and the best viewpoints are not always obvious to first-time visitors. This guide explains what packages include, what they cost, how to choose between air and road, and how to plan safely. Browse the [Skardu Valley tour packages](/tours/northern-tours/skardu-valley-tour-packages) to compare available routes.
@@ -431,7 +431,7 @@ A flight from Islamabad takes around an hour in good weather. By road, the journ
           "Advance amounts vary by operator and season. Ask for the schedule in writing, pay through a traceable business account where possible and keep every receipt.",
       },
     ],
-    hero: "/images/package-cards/images__editorial__editorial-1.webp",
+    hero: "/images/package-cards/images__editorial__editorial-1.webp?v=2",
     heroAlt: "Traveler reviewing a Pakistan tour package and licence",
   },
   {
@@ -494,7 +494,7 @@ A flight from Islamabad takes around an hour in good weather. By road, the journ
           "You can explore available options through Hodophile's Swat Valley Tour Packages. Contact the team to confirm travel dates, package availability, current prices, accommodation, and winter transport arrangements.",
       },
     ],
-    hero: "/images/package-cards/images__destinations__swat-unsplash.webp",
+    hero: "/images/package-cards/images__destinations__swat-unsplash.webp?v=2",
     heroAlt: "Snowy mountain scenery in Swat, Pakistan",
     contentMarkdown: `
 Before planning your journey, explore our [Swat travel guide](/destinations/swat) to discover more about this beautiful destination.
@@ -803,7 +803,7 @@ You can explore available options through [Hodophile's Swat Valley Tour Packages
           "Visit the Skardu and Basho by Road package page on Hodophile.pk. Share your preferred dates and group size to confirm the current price, availability, itinerary, accommodation, and package details.",
       },
     ],
-    hero: "/images/package-cards/images__destinations__skardu-unsplash.webp",
+    hero: "/images/package-cards/images__destinations__skardu-unsplash.webp?v=2",
     heroAlt: "Skardu mountains and valley in northern Pakistan",
     contentMarkdown: `
 Skardu is surrounded by high mountains, valleys, lakes, and cold desert landscapes. Its weather changes throughout the year, and conditions can be very different between Skardu city and higher-altitude destinations such as Deosai and Basho Valley. Some places are easier to explore during summer, while winter is better suited to travelers who want to experience cold weather and possible snowfall.
@@ -1108,7 +1108,7 @@ Final Travel Tip: Skardu is beautiful in every season, but the best experience c
           "You can explore Hodophile's Skardu and Basho by Road six day package on its website. Share your preferred dates and group size to confirm the latest price, availability, transport, accommodation, and itinerary details.",
       },
     ],
-    hero: "/images/package-cards/images__destinations__skardu-unsplash.webp",
+    hero: "/images/package-cards/images__destinations__skardu-unsplash.webp?v=2",
     heroAlt: "Best time to visit Skardu for mountain views and sightseeing in Gilgit Baltistan",
     contentMarkdown: `
 ## What Is the Best Time to Visit Skardu?
@@ -1735,7 +1735,7 @@ You can explore the Hunza travel options on Hodophile's website and review the a
           "Both options work. A tour package saves time, includes verified hotels and transport, and gives you local support if plans change. Planning yourself offers more freedom but needs more research and flexibility.",
       },
     ],
-    hero: "/images/destinations/swat-unsplash.webp",
+    hero: "/images/destinations/swat-unsplash.webp?v=2",
     heroAlt: "Swat Valley river, green hills, and mountain scenery in Khyber Pakhtunkhwa, Pakistan",
     contentMarkdown: `
 Swat Valley is often called the Switzerland of Pakistan, and it earns the comparison. Pine forests climb steep mountainsides, the Swat River runs clear and fast through the valley floor, and snow peaks sit behind small villages. It also holds some of the oldest Buddhist heritage in the region, so it appeals to nature lovers and history readers alike.
@@ -1979,7 +1979,7 @@ Swat Valley remains one of the most rewarding destinations in Pakistan for famil
           "A tour package is not required, but it can make travel easier, especially for families or first time visitors. Packages often include transport, hotels and planned sightseeing.",
       },
     ],
-    hero: "/images/destinations/swat-hd.webp",
+    hero: "/images/destinations/swat-hd.webp?v=2",
     heroAlt: "Swat Valley mountains and valley landscape showing seasonal scenery in northern Pakistan",
     contentMarkdown: `
 # Best Time to Visit Swat Valley in 2026 & 2027: Weather, Seasons & Travel Guide
@@ -2330,7 +2330,7 @@ Plan ahead, check local conditions before your trip and choose the season that m
           "Share your dates, group size and budget through the Hodophile free trip plan form or WhatsApp team to receive an itinerary and written quote.",
       },
     ],
-    hero: "/images/package-cards/destination-skardu-mountains-blog.webp",
+    hero: "/images/package-cards/destination-skardu-mountains-blog.webp?v=2",
     heroAlt: "Skardu Valley lakes and mountain landscape",
   },
 ];

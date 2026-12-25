@@ -234,10 +234,10 @@ const destinationCardDetails: Record<string, { image?: string; description: stri
   Skardu: { image: "/images/custom-skardu.jpg", description: "Lakes and highlands" },
   Naran: { image: "/images/package-cards/images__destinations__naran.webp", description: "Alpine lakes" },
   Astore: { image: "/images/custom-astore.jpg", description: "Remote valley routes" },
-  Kashmir: { image: "/images/package-cards/destination-kashmir-valley-planner.webp", description: "Forests and valleys" },
-  Swat: { image: "/images/package-cards/destination-swat-valley-planner.webp", description: "Green mountain valleys" },
+  Kashmir: { image: "/images/package-cards/destination-kashmir-valley-planner.webp?v=2", description: "Forests and valleys" },
+  Swat: { image: "/images/package-cards/destination-swat-valley-planner.webp?v=2", description: "Green mountain valleys" },
   "Malam Jabba": { image: "/images/custom-malam-jabba.jpg", description: "Ski resort and mountain views" },
-  "Fairy Meadows": { image: "/images/package-cards/destination-fairy-meadows-planner.webp", description: "Alpine meadow journeys" },
+  "Fairy Meadows": { image: "/images/package-cards/destination-fairy-meadows-planner.webp?v=2", description: "Alpine meadow journeys" },
   Shogran: { image: "/images/custom-shogran.jpg", description: "Meadows and mountain views" },
   "Nathia Gali": { image: "/images/custom-nathia-gali.webp", description: "Forest-covered hills" },
   Murree: { image: "/images/package-cards/images__honeymoon__murree-tour.webp", description: "Hill-station escapes" },
@@ -245,7 +245,7 @@ const destinationCardDetails: Record<string, { image?: string; description: stri
 
 const plannerInspiration = {
   city: "Hunza",
-  image: "/images/package-cards/hero-images__hunza.avif",
+  image: "/images/package-cards/hero-images__hunza.avif?v=2",
   description: "Terraced valleys beneath towering peaks.",
 };
 
