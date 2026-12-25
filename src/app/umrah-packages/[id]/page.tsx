@@ -60,8 +60,8 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b7000]">Package overview</p>
             <div className="mt-5 grid gap-5 md:grid-cols-2">
-              <div className="border border-[#d6d1c5] bg-white p-6"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">Makkah hotel</p><p className="mt-3 text-xl font-semibold">{pkg.makkah.hotel}</p><p className="mt-2 text-sm text-[#666]">Listed distance: {pkg.makkah.distance}</p></div>
-              <div className="border border-[#d6d1c5] bg-white p-6"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">Madinah hotel</p><p className="mt-3 text-xl font-semibold">{pkg.madinah.hotel}</p><p className="mt-2 text-sm text-[#666]">Listed distance: {pkg.madinah.distance}</p></div>
+              <div className="border border-[#d6d1c5] bg-white p-6"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">Makkah hotel</p><p className="mt-3 text-xl font-semibold">{pkg.makkah.hotel}</p><p className="mt-2 text-sm text-[#666]">{pkg.makkah.distance === "Shuttle" ? "Shuttle transfer" : `Listed distance: ${pkg.makkah.distance}`}</p></div>
+              <div className="border border-[#d6d1c5] bg-white p-6"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">Madinah hotel</p><p className="mt-3 text-xl font-semibold">{pkg.madinah.hotel}</p><p className="mt-2 text-sm text-[#666]">{pkg.madinah.distance === "Shuttle" ? "Shuttle transfer" : `Listed distance: ${pkg.madinah.distance}`}</p></div>
             </div>
           </div>
         </section>

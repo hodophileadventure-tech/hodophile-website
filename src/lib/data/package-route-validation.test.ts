@@ -18,7 +18,6 @@ const expectedJourneyIds = [
   "kashmir-swat-shogran-7-days",
   "swat-kalam-shogran-10-days",
   "kashmir-arangkel-4-days",
-  "swat-kalam-malam-jabba-khanpur-4-days",
   "kashmir-shogran-9-days",
   "hunza-skardu-naran-12-days",
   "skardu-deosai-naran-10-days",
@@ -26,7 +25,7 @@ const expectedJourneyIds = [
   "seasonal-53",
 ];
 
-test("the canonical list contains exactly the 14 unique journeys with required source fields", () => {
+test("the canonical list contains exactly the 13 unique journeys with required source fields", () => {
   const ids = tourPackages.map((tourPackage) => tourPackage.id);
   const titles = tourPackages.map((tourPackage) => tourPackage.title);
   const images = tourPackages.map((tourPackage) => tourPackage.image);
@@ -66,7 +65,7 @@ test("the canonical list contains exactly the 14 unique journeys with required s
 
 test("all package URLs use unique name-based slugs and redirect previous ID URLs", () => {
   const packageableIdeas = tourDiscoveryIdeas.filter((idea) => !idea.detailHref);
-  const expectedPackageCount = 30;
+  const expectedPackageCount = 29;
 
   assert.equal(packageRouteEntries.length, expectedPackageCount);
   assert.equal(new Set(packageRouteEntries.map((entry) => entry.id)).size, expectedPackageCount);
@@ -87,6 +86,7 @@ test("all package URLs use unique name-based slugs and redirect previous ID URLs
     ["/packages/charo-machi-weekend", "/tours"],
     ["/packages/seasonal-54", "/tours"],
     ["/packages/02-days-moola-chotok", "/tours"],
+    ["/packages/swat-kalam-malam-jabba-khanpur-4-days", "/packages/swat-kalam-and-malam-jabba"],
     ["/packages/swat-kalam-malam-jabba-balakot-and-shogran", "/packages/swat-shogran-and-khanpur-dam"],
   ] as const) {
     assert.ok(packageRouteRedirects.some(
@@ -129,7 +129,7 @@ test("the tour discovery catalog restores unique historical route ideas without 
     `${[...journey.destinationSlugs].sort().join(",")}|${[...journey.routeStops].sort().join(",")}|${Number.parseInt(journey.duration, 10)}`,
   );
 
-  assert.equal(journeys.length, 21);
+  assert.equal(journeys.length, 20);
   assert.ok(!ids.includes("ranikot-fort-2-days"));
   assert.ok(!ids.includes("charo-machi-2-days"));
   assert.equal(new Set(ids).size, ids.length, "journey ids must be unique across catalog and ideas");
@@ -362,20 +362,26 @@ test("the four-day Kashmir and Arang Kel package uses the supplied itinerary and
   assert.deepEqual(journey.itinerary?.map((day) => day.day), ["Day 1", "Day 2", "Day 3", "Day 4"]);
 });
 
-test("the four-day Swat, Kalam, and Malam Jabba package uses the supplied itinerary and rate", () => {
-  const journey = tourPackages.find((tourPackage) => tourPackage.id === "swat-kalam-malam-jabba-khanpur-4-days");
+test("the catalog keeps one canonical four-day Swat, Kalam, and Malam Jabba package", () => {
+  const journeys = tourPackages.filter((tourPackage) =>
+    tourPackage.destinationSlugs.includes("swat") &&
+    tourPackage.duration === "4 Days / 3 Nights" &&
+    tourPackage.destinationSlugs.includes("kalam") &&
+    tourPackage.destinationSlugs.includes("malam-jabba"),
+  );
 
+  assert.equal(journeys.length, 1);
+  const journey = journeys[0];
   assert.ok(journey);
+  assert.equal(journey.id, "swat-kalam-malam-jabba-4-days");
   assert.equal(journey.duration, "4 Days / 3 Nights");
   assert.equal(journey.pricePerPerson, 33500);
-  assert.equal(journey.couplePrice, 77000);
+  assert.equal(journey.couplePrice, 38500);
   assert.deepEqual(journey.sharingPrices, { quad: 33500, triple: 36500, twin: 38500, solo: 54500 });
   assert.deepEqual(journey.sharingPricesWithoutIslamabadStay, { quad: 30500, triple: 34500, twin: 35500, solo: 51500 });
   assert.equal(journey.priceOnRequest, undefined);
   assert.deepEqual(journey.itinerary?.map((day) => day.day), ["Day 1", "Day 2", "Day 3", "Day 4"]);
   assert.ok(journey.includes?.includes("Breakfast"));
-  assert.ok(journey.excludes?.some((item) => /chairlift.*zipline/i.test(item)));
-  assert.ok(journey.excludes?.some((item) => /Khanpur Dam.*activities/i.test(item)));
 });
 
 test("Ormara Beach Night Camping uses its dedicated beach-camping image", () => {
@@ -404,7 +410,7 @@ test("provided Ormara and Skardu-Deosai-Naran itineraries match their listed tri
 
 test("poster-matched packages use the supplied names, durations, itinerary, and current price status", () => {
   const posterJourneys = [
-    { id: "skardu-deosai-air-3-days", title: "Skardu, Deosai & Naran by Road", days: 6, priceOnRequest: true },
+    { id: "skardu-deosai-air-3-days", title: "Skardu, Deosai & Naran — Private 6-Day Road Tour", days: 6, priceOnRequest: true },
     { id: "swat-kalam-shogran-10-days", title: "Swat, Shogran & Khanpur Dam", days: 6, priceOnRequest: undefined },
     { id: "kashmir-shogran-9-days", title: "Kashmir, Shogran & Murree", days: 6, priceOnRequest: true },
     { id: "hunza-skardu-naran-12-days", title: "Hunza, Skardu & Basho", days: 8, priceOnRequest: undefined },
@@ -500,7 +506,7 @@ test("the eight audited destinations resolve only their canonical journeys", () 
       "skardu-deosai-naran-10-days",
     ],
     naran: ["skardu-deosai-air-3-days", "skardu-deosai-naran-10-days"],
-    swat: ["swat-kalam-malam-jabba-4-days", "kashmir-swat-shogran-7-days", "swat-kalam-shogran-10-days", "swat-kalam-malam-jabba-khanpur-4-days"],
+    swat: ["swat-kalam-malam-jabba-4-days", "kashmir-swat-shogran-7-days", "swat-kalam-shogran-10-days"],
     kashmir: ["kashmir-swat-shogran-7-days", "kashmir-arangkel-4-days", "kashmir-shogran-9-days", "seasonal-11"],
     ormara: ["ormara-beach-camping"],
     gorakh: ["seasonal-53"],

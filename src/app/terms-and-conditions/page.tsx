@@ -11,7 +11,7 @@ const terms = [
   },
   {
     title: "Prices, inclusions, and payment",
-    body: "Prices depend on the confirmed route, travel dates, group size, room-sharing arrangement, transport, and selected services. The written quotation should identify what is included and excluded, any optional costs, the amount and due date of each payment, and the validity period of the price. A service not listed as included should be treated as excluded unless confirmed in writing.",
+    body: "Prices depend on the confirmed route, travel dates, group size, room-sharing arrangement, transport, and selected services. Payment is accepted by bank transfer to Hodophile's company account. Private trips require 100% advance, while group trips require 50% advance. The written quotation should state the advance amount, payment due dates, what is included and excluded, optional costs, and the price validity period before payment. A service not listed as included should be treated as excluded unless confirmed in writing.",
   },
   {
     title: "Changes and travel conditions",
@@ -19,7 +19,7 @@ const terms = [
   },
   {
     title: "Cancellations and refunds",
-    body: "Before paying, review the cancellation and refund schedule in your written quotation or package confirmation. The applicable schedule depends on the trip and third-party services such as hotels and transport tickets. Any non-refundable charges, supplier deductions, cancellation deadlines, and refund method should be disclosed in that booking document. Contact us in writing to request a cancellation; a conversation alone does not cancel a reservation.",
+    body: "Standard cancellation deadlines and refund amounts are not currently set. Before paying, review the cancellation and refund schedule in your written quotation or package confirmation. The applicable terms depend on the trip and third-party services such as hotels and transport tickets. Any non-refundable charges, supplier deductions, cancellation deadlines, and refund method must be disclosed in that booking document. Contact us in writing to request a cancellation; a conversation alone does not cancel a reservation.",
   },
   {
     title: "Traveler responsibilities",
@@ -59,6 +59,8 @@ export default function TermsAndConditionsPage() {
         title="Booking terms that keep the trip process clear and predictable."
         description="Review how tour requests become bookings, what your written quotation should confirm, and how changes and cancellations are handled. Package-specific terms are provided before payment."
       />
+
+      <p className="mt-6 text-sm text-stone-600">Effective from 24 December 2026.</p>
 
       <section className="site-section-gap grid gap-6 md:grid-cols-2">
         {terms.map((term) => (

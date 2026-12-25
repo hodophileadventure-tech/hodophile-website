@@ -35,7 +35,7 @@ export default function ToursPage() {
   return (
     <PageShell wide noTopPadding>
       <div className="site-full-bleed overflow-hidden">
-        <section className="site-hero-height theme-preserve-dark relative isolate flex items-center overflow-hidden bg-[#090909] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-10">
+        <section className="theme-preserve-dark relative isolate flex min-h-[24rem] items-center overflow-hidden bg-[#090909] px-5 py-8 text-white sm:min-h-[28rem] sm:px-8 sm:py-10 lg:min-h-[32rem] lg:px-14">
           <Image
             src="/images/package-cards/images__editorial__editorial-8.webp"
             alt="Scenic Pakistan mountain journey"
@@ -45,7 +45,6 @@ export default function ToursPage() {
             className="absolute inset-0 -z-20 object-cover"
           />
           <video
-            autoPlay
             loop
             muted
             playsInline

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 import { packageRouteRedirects } from "./src/lib/data/package-routes";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Production optimizations
   reactStrictMode: true,
   
@@ -74,6 +75,11 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; img-src 'self' data: https: blob:; media-src 'self' https: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://www.google.com; base-uri 'self'; form-action 'self';",
+          },
         ],
       },
     ];
@@ -109,22 +115,35 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/international-tours",
+        destination: "/beyond-pakistan",
+        permanent: true,
+      },
+      {
+        source: "/indonesia-tours",
+        destination: "/beyond-pakistan",
+        permanent: true,
+      },
+      {
+        source: "/gorakh-hills-tour",
+        destination: "/tours/southern-tours/gorakh-hill-packages",
+        permanent: true,
+      },
+      {
+        source: "/hunza-tour-packages",
+        destination: "/tours/northern-tours/hunza-valley-tour-packages",
+        permanent: true,
+      },
+      {
+        source: "/bhit-khori-night-packages",
+        destination: "/tours/southern-tours/bhit-khori-night-packages",
+        permanent: true,
+      },
+      {
         source: "/tours/northern-tours/by-air/skardu-hunza-8-days",
         destination: "/tours/northern-tours/by-air-or-road/skardu-hunza-8-days",
         permanent: true,
       },
-      ...["safar", "noor", "sukoon", "barakah", "rahat", "manzil", "rehmat", "haramain", "aafiyat", "maqam"].flatMap((tier) => [
-        {
-          source: `/umrah-packages/10-${tier}`,
-          destination: `/umrah-packages/15-${tier}`,
-          permanent: true,
-        },
-        {
-          source: `/umrah-packages/20-${tier}`,
-          destination: `/umrah-packages/15-${tier}`,
-          permanent: true,
-        },
-      ]),
       {
         source: "/blog",
         destination: "/blogs",

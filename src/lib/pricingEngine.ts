@@ -1,3 +1,5 @@
+import "server-only";
+
 import { getRouteById } from "./data/routes";
 import { getHotelById } from "./data/hotels";
 import { calculateJeepCost, getJeepAddonById } from "./data/jeeps";

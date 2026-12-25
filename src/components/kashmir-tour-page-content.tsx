@@ -227,7 +227,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
                 ))}
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
                 <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Kashmir Valley tour packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10">WhatsApp an expert</a>
                 <Link href="/tours" className="site-button-secondary border-white/25 text-white">Back to Tours</Link>
               </div>
@@ -361,7 +361,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           <h2 className="display-serif text-3xl leading-tight text-stone-950 sm:text-4xl">Book Your Kashmir Tour with Hodophile Adventures</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">Share your dates and group size, and we will confirm availability and the best current price for your Kashmir journey.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+            <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
             <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I want to book a Kashmir tour package. Please confirm availability and the best current price.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-900 transition hover:border-[#c39a21]">WhatsApp an expert</a>
           </div>
         </section>

@@ -151,8 +151,8 @@ const allPackages: PackageDetail[] = [
         ],
       },
     ],
-    priceWithIslamabadStay: "PKR 25,000",
-    priceWithoutIslamabadStay: "PKR 20,000",
+    priceWithIslamabadStay: "Price on request",
+    priceWithoutIslamabadStay: "Price on request",
     tourNotes: [
       "The package is designed for a relaxed and scenic route with managed transfers and comfort-first pacing.",
       "Road and weather conditions in northern Pakistan may affect the exact timing of sightseeing stops.",
@@ -524,6 +524,33 @@ export default async function PackagePage({ params }: PackagePageProps) {
             { name: pkg.title, url: `/packages/${pkg.routeSlug}` },
           ],
         })}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TouristTrip",
+          name: pkg.title,
+          description: pkg.summary,
+          url: absoluteUrl(`/packages/${pkg.routeSlug}`),
+          touristType: "Private and group travelers",
+          itinerary: pkg.itinerary.map((day) => ({
+            "@type": "ItemList",
+            name: day.day,
+            description: `${day.title}. ${day.description}`,
+          })),
+          ...(pkg.sharingPrices?.quad
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  priceCurrency: "PKR",
+                  price: pkg.sharingPrices.quad,
+                  availability: "https://schema.org/InStock",
+                  url: absoluteUrl(`/packages/${pkg.routeSlug}`),
+                  description: "Starting listed quad-sharing rate; confirm current availability and inclusions.",
+                },
+              }
+            : {}),
+        }}
       />
       {pkg.slug === "swat-kalam-malam-jabba-4-days" ? (
         <JsonLd

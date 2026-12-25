@@ -20,7 +20,9 @@ export type NorthernAirTour = {
 };
 
 export const northernAirTourBookingTerms = [
-  "Confirm the booking with a 50% advance payment per person. The remaining 50% is handed to the tour manager at departure.",
+  "Private trips require 100% advance payment. Group trips require 50% advance payment to confirm the booking.",
+  "The remaining group-trip balance is due according to the written booking confirmation.",
+  "Cancellation deadlines and refund amounts are confirmed per booking because no standard public schedule is currently set.",
   "Children under 3 years travel free; air ticket charges still apply.",
   "Children aged 3–7 are charged 50% and receive a jumper seat.",
   "Children above 7 years are charged 100%.",

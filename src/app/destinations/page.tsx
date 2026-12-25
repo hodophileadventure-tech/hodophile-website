@@ -4,6 +4,7 @@ import { JourneyCard } from "@/components/journey-card";
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, destinations } from "@/lib/site";
+import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
 
 export const metadata: Metadata = {
   title: "Pakistan Travel Destinations",
@@ -34,7 +35,13 @@ export default function DestinationsPage() {
       />
 
       <section className="site-section-gap mx-auto grid max-w-[96rem] gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {destinations.map((destination) => (
+        {destinations.map((destination) => {
+          const packages = getTourPackagesForDestination(destination.slug);
+          const lowest = packages
+            .map((item) => item.pricePerPerson)
+            .filter((price): price is number => typeof price === "number")
+            .sort((a, b) => a - b)[0];
+          return (
             <JourneyCard
               key={destination.name}
               href={`/destinations/${destination.slug}`}
@@ -49,13 +56,14 @@ export default function DestinationsPage() {
               <p className="text-sm leading-7 text-stone-600">{destination.description}</p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-300 pt-4 text-sm text-stone-600">
                 {destination.duration ? <span>Ideal duration: {destination.duration}</span> : null}
-                {destination.priceFrom && <span className="font-semibold text-[#806000]">{destination.priceFrom}</span>}
+                <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : "Price on request"}</span>
               </div>
               <span className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#fcc000] px-5 text-sm font-semibold text-black transition group-hover:bg-[#ffda4d]">
                 Explore destination
               </span>
             </JourneyCard>
-          ))}
+          );
+        })}
       </section>
     </PageShell>
   );

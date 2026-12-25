@@ -90,7 +90,7 @@ const packageList: DiscoveryPackage[] = [
     duration: tourPackage.duration,
     pricePerPerson: tourPackage.priceOnRequest ? undefined : tourPackage.pricePerPerson,
     listedPricePerPerson: tourPackage.priceOnRequest ? tourPackage.pricePerPerson : undefined,
-    listedPriceNote: tourPackage.priceOnRequest ? "Confirm current rate" : undefined,
+    listedPriceNote: tourPackage.priceOnRequest ? "Price on request" : undefined,
     scheduleNote: tourPackage.scheduleNote,
     departureAvailability: tourPackage.departureAvailability,
     region: tourPackage.region,
@@ -313,6 +313,9 @@ function RouteCard({
               {packageItem.listedPriceNote ?? packageItem.packagePrice?.label ?? (packageItem.pricePerPerson === undefined && packageItem.listedPricePerPerson === undefined ? "Pricing" : "From")}
             </p>
             <p className="mt-1 text-xl font-semibold text-[#806000]">{priceText}</p>
+            {packageItem.pricePerPerson !== undefined || packageItem.listedPricePerPerson !== undefined ? (
+              <p className="mt-1 text-xs text-stone-500">per person</p>
+            ) : null}
           </div>
           <span className="max-w-[48%] text-right text-xs leading-5 text-stone-600">
             <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500">Best for</span>

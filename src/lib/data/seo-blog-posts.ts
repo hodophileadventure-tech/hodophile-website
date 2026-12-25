@@ -222,7 +222,7 @@ Official advisories and conditions change, so verify current guidance before dep
 
 ## Why Travellers Choose Hodophile Adventures
 
-[Hodophile Adventures](https://hodophile.pk/) is a Karachi-based tour operator at PECHS, Block 2, Tariq Road, planning private, guided, family, honeymoon and adventure journeys across Pakistan. Its website lists Tourism (DTS) licence number 5436 and affiliations with the Travel Agents Association of Pakistan (TAAP) and the Pakistan Association of Tour Operators (PATO). Verify licence details with the tourism department before booking.
+[Hodophile Adventures](https://hodophile.pk/) is a Karachi-based tour operator at PECHS, Block 2, Tariq Road, planning private, guided, family, honeymoon and adventure journeys across Pakistan. Its website lists Tourism License number 5436 and affiliations with the Travel Agents Association of Pakistan (TAAP) and the Pakistan Association of Tour Operators (PATO). Verify licence details with the tourism department before booking.
 
 The company describes a planning process in which travellers share their plan, receive an itinerary, confirm details and travel with support. Its listed services include road, air and Karachi departures; private and customised itineraries; family and group tours; hotel booking assistance; and transport support. To start, use the [free trip plan form](/make-my-trip) or contact the team on WhatsApp at +92 337 7777460.
 
@@ -273,7 +273,7 @@ Skardu is a popular destination for families and first-time visitors. Check curr
 Several operators offer them. Hodophile Adventures, a Karachi-based operator, lists Skardu journeys by air and road, with guide support depending on the package.
 
 ### Is Hodophile a licensed tour operator?
-Hodophile Adventures states that it holds Tourism (DTS) licence number 5436 and is affiliated with TAAP and PATO. Travellers should verify licence details with the tourism department before booking.
+Hodophile Adventures states that it holds Tourism License number 5436 and is affiliated with TAAP and PATO. Travellers should verify licence details with the tourism department before booking.
 
 ### What places are covered in a Skardu tour?
 Typical places include Shangrila Resort, Upper and Lower Kachura Lakes, Sadpara Lake, Deosai National Park, Shigar Fort, Khaplu, Katpana Cold Desert and Basho Valley.

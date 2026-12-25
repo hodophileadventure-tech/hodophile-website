@@ -115,7 +115,7 @@ export const tourPackages: TourPackage[] = [
   },
   {
     id: "skardu-deosai-air-3-days",
-    title: "Skardu, Deosai & Naran by Road",
+    title: "Skardu, Deosai & Naran — Private 6-Day Road Tour",
     description: "A six-day private road journey from Islamabad through Chilas and Skardu, across the Deosai plateau, and onward to Naran.",
     region: "northern",
     destinationSlugs: ["skardu", "naran"],
@@ -222,7 +222,7 @@ export const tourPackages: TourPackage[] = [
     scheduleNote: "Arrive at Skardu Airport; depart from Gilgit Airport to Islamabad, subject to flight availability.",
     departureAvailability: "on-request",
     departures: [],
-    transport: ["Corolla G/X for 4 days", "Land Cruiser Prado for 2 days (1992-95 model)"],
+    transport: ["Corolla G/X for 4 days", "Road-appropriate Prado or equivalent for 2 days"],
     excludes: ["Air tickets", "Airport pick and drop"],
     itinerary: [
       {
@@ -461,53 +461,6 @@ export const tourPackages: TourPackage[] = [
     ],
   },
   {
-    id: "swat-kalam-malam-jabba-khanpur-4-days",
-    title: "Swat, Kalam & Malam Jabba",
-    description: "A four-day journey from Islamabad to Kalam, Ushu Forest, and Malam Jabba, with an optional Khanpur Dam stop on the return.",
-    region: "northern",
-    destinationSlugs: ["swat", "kalam", "malam-jabba"],
-    image: "/images/package-cards/images__destinations__swat-hd.webp",
-    routeStops: ["Islamabad", "Fiza Ghat", "Bahrain", "Kalam", "Ushu Forest", "Palogha Valley", "Matiltan Waterfall", "Mahudand Lake", "Malam Jabba", "Khanpur Dam"],
-    routeHighlights: ["Kalam Bazaar", "Ushu Forest and Mahudand Lake", "Malam Jabba", "Khanpur Dam if time allows"],
-    bestFor: "A four-day Swat and Kalam escape",
-    pace: "Moderate",
-    travelStyles: ["family", "couples", "adventure", "tailored"],
-    experiences: ["mountains", "lakes-valleys", "nature", "adventure"],
-    duration: "4 Days / 3 Nights",
-    pricePerPerson: 33500,
-    couplePrice: 77000,
-    sharingPrices: { quad: 33500, triple: 36500, twin: 38500, solo: 54500 },
-    sharingPricesWithoutIslamabadStay: { quad: 30500, triple: 34500, twin: 35500, solo: 51500 },
-    scheduleNote: "Four-day tour from Islamabad; Khanpur Dam is visited only if time allows.",
-    departureAvailability: "on-request",
-    departures: [],
-    transport: ["Luxury transport", "4x4 jeep for Ushu Forest, Palogha Valley, Matiltan, and Mahudand Lake"],
-    includes: ["Accommodation", "Breakfast", "Tour guide", "Luxury transport", "Tolls and taxes", "Bonfire"],
-    excludes: ["Malam Jabba chairlift, zipline, and other activities", "Khanpur Dam entry tickets and activities, including paragliding, speedboat, and jet ski"],
-    itinerary: [
-      {
-        day: "Day 1",
-        title: "Islamabad to Kalam",
-        description: "Depart Islamabad for Kalam with breakfast on the way and short stops at Fiza Ghat and Bahrain. Arrive in Kalam, check in to the hotel, explore the traditional Kalam Bazaar at leisure, and stay overnight in Kalam Valley.",
-      },
-      {
-        day: "Day 2",
-        title: "Ushu Forest and Mahudand Lake",
-        description: "Travel by 4x4 jeep to Ushu Forest and continue to Palogha Valley, Matiltan Waterfall, and Mahudand Lake. Return to the hotel in Kalam for dinner and the night stay.",
-      },
-      {
-        day: "Day 3",
-        title: "Kalam to Malam Jabba and back",
-        description: "Depart for Malam Jabba with breakfast on the way. Spend leisure time there; chairlift, zipline, and other activities are optional and not included. Return to Kalam for hotel check-in, dinner, and the night stay.",
-      },
-      {
-        day: "Day 4",
-        title: "Kalam to Islamabad via Khanpur Dam",
-        description: "Depart for Islamabad. Visit Khanpur Dam if time allows; entry tickets and activities such as paragliding, speedboat, and jet ski are not included. Continue to Islamabad for participant drop-off.",
-      },
-    ],
-  },
-  {
     id: "kashmir-shogran-9-days",
     title: "Kashmir, Shogran & Murree",
     description: "A six-day private tour from Islamabad through Keran and Muzaffarabad to Shogran, with a Murree pickup.",
@@ -630,7 +583,7 @@ export const tourPackages: TourPackage[] = [
   },
   {
     id: "skardu-deosai-naran-10-days",
-    title: "Skardu, Deosai & Naran",
+    title: "Skardu, Deosai & Naran — 10-Day Coach Circuit",
     description: "A 10-day coach journey from Karachi via Islamabad through Chilas, Skardu, Deosai, and Naran, returning to Karachi.",
     region: "northern",
     destinationSlugs: ["skardu", "naran"],
@@ -648,8 +601,8 @@ export const tourPackages: TourPackage[] = [
     scheduleNote: "The listed itinerary starts from Karachi by bus and joins the northern route in Islamabad.",
     departureAvailability: "on-request",
     departures: [],
-    transport: ["Youtong return bus tickets between Karachi and Islamabad", "Comfortable road transport", "4x4 jeep for Deosai"],
-    includes: ["Youtong return bus tickets Karachi-Islamabad-Karachi", "2 nights Islamabad stay", "Dinner for Islamabad stay (one side)", "Standard hotel on quad-sharing basis", "Half-board meals", ...northernTransport],
+    transport: ["Return coach tickets between Karachi and Islamabad", "Comfortable road transport", "4x4 jeep for Deosai"],
+    includes: ["Return coach tickets Karachi-Islamabad-Karachi", "2 nights Islamabad stay", "Dinner for Islamabad stay (one side)", "Standard hotel on quad-sharing basis", "Half-board meals", ...northernTransport],
     notes: ["With two Islamabad hotel nights: quad sharing PKR 47,500 per person or couple sharing PKR 109,000 per couple. Directly joining from Islamabad without those nights: quad sharing PKR 43,500 per person or couple sharing PKR 99,000 per couple."],
     itinerary: [
       {

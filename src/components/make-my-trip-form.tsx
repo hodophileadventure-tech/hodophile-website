@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -24,7 +25,7 @@ import {
   Users,
   TriangleAlert,
 } from "lucide-react";
-import { calculateQuotation, type QuotationBreakdown, type QuotationInput } from "@/lib/pricingEngine";
+import type { QuotationBreakdown, QuotationInput } from "@/lib/pricingEngine";
 import { formatPKR } from "@/lib/currency";
 import {
   getHotelById,
@@ -966,11 +967,7 @@ export function MakeMyTripForm() {
           if (customQuoteRequestRef.current !== requestId) return;
           if (!response.ok || !body.success || !body.quotation) {
             console.error("Custom itinerary quotation failed:", body.error || response.status);
-            if (quotationInput.travelMode === "air") {
-              setQuoteError(body.error || "Unable to calculate the By Air road route. Please try again.");
-              return;
-            }
-            setQuotation(calculateQuotation(quotationInput));
+            setQuoteError(body.error || "Unable to calculate the trip estimate. Please try again.");
             return;
           }
           setQuotation(body.quotation);
@@ -979,23 +976,13 @@ export function MakeMyTripForm() {
         .catch((error: unknown) => {
           if (controller.signal.aborted || customQuoteRequestRef.current !== requestId) return;
           console.error("Custom itinerary quotation request failed:", error);
-          if (quotationInput.travelMode === "air") {
-            setQuoteError("Unable to calculate the By Air road route. Please try again.");
-            return;
-          }
-          setQuotation(calculateQuotation(quotationInput));
+          setQuoteError("Unable to calculate the trip estimate. Please try again.");
         });
     }, 300);
   };
 
   const refreshQuotationForMode = (quotationInput: QuotationInput, requestId: number) => {
-    if (quotationInput.travelMode === "air") {
-      refreshCustomQuotation(quotationInput, requestId);
-      return;
-    }
-
-    setQuoteError("");
-    setQuotation(calculateQuotation(quotationInput));
+    refreshCustomQuotation(quotationInput, requestId);
   };
 
   const shouldAutoIncludeIslamabad = (): boolean => {
@@ -1804,8 +1791,8 @@ export function MakeMyTripForm() {
     const hotelSelectionsComplete = supportsMultipleHotelsInSingleCity
       ? singleCityHotelStays.length > 0 && singleCityHotelStays.every((stay) => stay.hotelId && stay.roomId && stay.nights > 0)
       : Boolean(hotelId && roomId);
-    if (!vehicleName || !hotelSelectionsComplete || !tripDate || adults < 1) {
-      setPromoError("Complete the tour, hotel, room, traveller, and date details before applying this code.");
+    if (!vehicleName || !hotelSelectionsComplete || adults < 1) {
+      setPromoError("Complete the tour, hotel, room, and traveller details before applying this code.");
       return;
     }
 
@@ -2164,7 +2151,7 @@ export function MakeMyTripForm() {
 
   const customerNameValid = customerName.trim().length > 1;
   const customerPhoneValid = phoneRegex13Digit.test(customerPhone.trim()) || phoneRegex11Digit.test(customerPhone.trim());
-  const tripDateValid = Boolean(tripDate);
+  const tripDateValid = true;
   const startingPointValid = startingPoint === "Other" ? otherStartingPoint.trim().length > 0 : Boolean(startingPoint);
   const airDestinationError = travelMode === "air" &&
     selectedAirDestinations.length > 0 &&
@@ -2250,15 +2237,13 @@ export function MakeMyTripForm() {
   const plannerSteps = [
     { number: 1, label: "Discover" },
     { number: 2, label: "Journey" },
-    { number: 3, label: "Travellers" },
-    { number: 4, label: "Stay & transport" },
-    { number: 5, label: "Review" },
+    { number: 3, label: "Travellers & stay" },
+    { number: 4, label: "Review" },
   ];
   const completedPlannerSteps = [
-    tripDateValid && startingPointValid,
+    startingPointValid,
     destinationValid && !isInvalidCombination,
-    adultsValid && numberOfRooms > 0 && !roomCapacityError,
-    vehicleValid && hotelSelectionValid,
+    adultsValid && numberOfRooms > 0 && !roomCapacityError && vehicleValid && hotelSelectionValid,
     customerNameValid && customerPhoneValid && quotationReady,
   ];
 
@@ -2438,7 +2423,6 @@ export function MakeMyTripForm() {
 
   const validatePlannerStep = (step: number): string | null => {
     if (step === 1) {
-      if (!tripDate) return "Please select your travel date.";
       if (!startingPointValid) return "Please select your starting city.";
     }
 
@@ -2678,6 +2662,14 @@ export function MakeMyTripForm() {
   return (
     <div className="relative isolate flex min-h-screen items-center justify-center overflow-x-hidden bg-[radial-gradient(ellipse_at_12%_8%,rgba(252,192,0,0.38),transparent_28%),radial-gradient(ellipse_at_88%_18%,rgba(190,128,0,0.3),transparent_30%),radial-gradient(ellipse_at_72%_82%,rgba(252,192,0,0.22),transparent_32%),radial-gradient(ellipse_at_8%_78%,rgba(112,76,0,0.28),transparent_30%),linear-gradient(135deg,#080808_0%,#211906_38%,#100f0b_68%,#080808_100%)] px-4 pb-28 pt-8 sm:px-6 lg:px-0">
       <div className="make-my-trip-form relative z-10 mx-auto w-full max-w-7xl">
+        <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-black/30 px-4 py-3 backdrop-blur">
+          <Link href="/" aria-label="Hodophile Adventures home" className="inline-flex items-center">
+            <Image src="/images/package-cards/logo-transparent.webp" alt="Hodophile Adventures" width={180} height={52} className="h-10 w-auto" />
+          </Link>
+          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fcc000] hover:text-white">
+            Back to home
+          </Link>
+        </div>
         <style>{`
           .make-my-trip-form input,
           .make-my-trip-form select,
@@ -2872,7 +2864,7 @@ export function MakeMyTripForm() {
           <form ref={plannerFormRef} onSubmit={handleSubmit} noValidate className="grid min-w-0 gap-5 scroll-mt-6">
             <TripPlannerProgress
               steps={plannerSteps}
-              currentStep={plannerStep}
+              currentStep={plannerStep >= 5 ? 4 : plannerStep === 3 || plannerStep === 4 ? 3 : plannerStep}
               completion={formProgress}
               completedSteps={completedPlannerSteps}
               error={stepError}
@@ -2883,7 +2875,7 @@ export function MakeMyTripForm() {
                   return;
                 }
                 setStepError("");
-                setPlannerStep(step);
+                setPlannerStep(step === 4 ? 5 : step);
               }}
             />
 
@@ -2898,7 +2890,6 @@ export function MakeMyTripForm() {
                 <input
                   ref={customerNameRef}
                   type="text"
-                  required
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Full name"
@@ -2929,12 +2920,10 @@ export function MakeMyTripForm() {
                 <label className="grid gap-2 text-sm font-medium text-black">
                   <span className="flex items-center gap-2">
                     <CalendarDays className={LABEL_ICON_CLASS} aria-hidden="true" />
-                    <span>Trip Start Date *</span>
-                    {tripDateValid && <Check className={VALIDATION_ICON_CLASS} aria-hidden="true" />}
+                    <span>Trip Start Date</span>
                   </span>
                   <input
                     type="date"
-                    required
                     value={tripDate}
                     onChange={(e) => setTripDate(e.target.value)}
                     className="glow-focus rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
@@ -2991,9 +2980,13 @@ export function MakeMyTripForm() {
                     className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                   >
                     <option value="private">Private Tour</option>
+                    <option value="group">Group Tour</option>
                   </select>
                 </label>
               </div>
+              <p className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-xs leading-5 text-stone-700">
+                Price range: your estimate will appear as soon as your route, stay, travellers, and vehicle are selected. It is based on final availability and confirmed services.
+              </p>
 
               {startingPoint === "Other" && (
                 <label className="grid gap-2 text-sm font-medium text-black lg:col-span-2">

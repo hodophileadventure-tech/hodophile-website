@@ -204,7 +204,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
           image={getPackageImage(slug, item.destinationSlug, item.image, matchingPackages)}
           highlights={["Tailored itinerary", "Route support", "Private options", "Booking assistance"]}
           ctaHref="/make-my-trip"
-          ctaLabel="Request This Package"
+          ctaLabel="Get a quote"
         />
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] xl:gap-8">

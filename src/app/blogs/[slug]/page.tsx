@@ -235,6 +235,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
             ...(post.hero ? { image: absoluteUrl(post.hero) } : {}),
             author: { "@type": "Organization", name: "Hodophile Adventures" },
             publisher: { "@type": "Organization", name: "Hodophile Adventures" },
+            ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+            ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
           },
           ...(post.faqs.length > 0
             ? [{
@@ -287,6 +289,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <span className="text-white">Hodophile Editorial</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
               <span>{readingTime} min read</span>
+              <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
+              <span>{post.publishedAt ? `Published ${post.publishedAt}` : "Published date pending"}{post.updatedAt ? ` · Updated ${post.updatedAt}` : ""}</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
               <span>{post.destinations.join(" · ")}</span>
             </div>

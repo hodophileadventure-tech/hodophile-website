@@ -477,7 +477,7 @@ export function ExplorePakistanPageContent() {
                     rel="noopener noreferrer"
                     className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#FCC000] px-5 py-3.5 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-[#ffda4d]"
                   >
-                    Request this journey
+                    Get a quote
                     <span aria-hidden="true" className="text-base">↗</span>
                   </a>
                 </div>

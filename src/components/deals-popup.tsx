@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 
 export function DealsPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -84,16 +83,12 @@ export function DealsPopup() {
           </button>
 
           <div className="min-h-0 max-h-full overflow-x-hidden overflow-y-auto rounded-[15px]">
-            {/* Image Container - Scrollable */}
-            <div className="w-full bg-black sm:max-h-[80vh]">
-              <Image
-                src="/images/summer-deals-popup.jpeg"
-                alt="Summer travel deals"
-                width={1080}
-                height={1350}
-                sizes="(max-width: 640px) 92vw, 32rem"
-                className="block max-h-[calc(100svh-8rem)] w-full object-contain sm:max-h-none"
-              />
+            <div className="bg-[#111] px-6 py-8 text-center text-white sm:px-8">
+              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#FCC000]">Plan with Hodophile</p>
+              <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">Build a trip around your dates and budget.</h2>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-white/70">
+                Request a written itinerary and confirm availability, hotels, transport, and the final price before booking.
+              </p>
             </div>
 
             {/* Call-to-action button overlay */}

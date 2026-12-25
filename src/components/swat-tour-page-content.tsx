@@ -19,7 +19,6 @@ const whatsappNumber = "https://wa.me/923377777460";
 
 const packageHeadingById: Record<string, string> = {
   "swat-kalam-shogran-10-days": "Swat, Shogran and Khanpur Dam",
-  "swat-kalam-malam-jabba-khanpur-4-days": "Swat, Kalam and Malam Jabba",
 };
 
 const faqs = [
@@ -60,9 +59,9 @@ const faqs = [
 const hotelPlanItems = ["Accommodation"];
 const vehiclePlanItems = [
   "Honda BR V",
-  "4x4 jeep for Ushu Forest, Palogha Valley, Matiltan, Mahudand Lake, and Shogran",
+  "4x4 jeep for Ushu Forest, Palogha Valley, Matiltan, Mahodand Lake, and Shogran",
   "Luxury transport",
-  "4x4 jeep for Ushu Forest, Palogha Valley, Matiltan, and Mahudand Lake",
+  "4x4 jeep for Ushu Forest, Palogha Valley, Matiltan, and Mahodand Lake",
 ];
 const pricingClarityItems = [
   "Swat, Kalam, Malam Jabba, Balakot and Shogran: PKR 47,500",
@@ -198,7 +197,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
                 ))}
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
                 <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Swat Valley Tour Packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10">WhatsApp an expert</a>
                 <Link href="/tours" className="site-button-secondary border-white/25 text-white">Back to Tours</Link>
               </div>
@@ -319,7 +318,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
         <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Choose how you travel">Swat Valley Tour Packages from Islamabad, Lahore, and Karachi</SectionHeading>
           <p className="mt-5 text-sm leading-7 text-stone-600">Our private road journeys start in Islamabad, close to Rawalpindi, and head north to Swat. Road access has improved with the motorway, which makes the drive smoother. Travelers from Lahore, Karachi, Faisalabad, and Multan can meet us in Islamabad or ask for a custom pickup plan.</p>
-          <p className="mt-4 text-sm leading-7 text-stone-600">Browse northern <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">road journeys</Link> or compare <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Skardu Valley Tour Packages</Link> and <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Astor Valley Tour Packages</Link>. Our listed journeys run 4 and 6 days. Short Swat trips and 2, 3, or 5 day plans can be customized, and a weekend trip works for travelers who start in Islamabad. Longer 7, 8, or 10 day holidays can combine Swat with Shogran, Naran, and Kashmir.</p>
+          <p className="mt-4 text-sm leading-7 text-stone-600">Browse northern <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">road journeys</Link> or compare <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Skardu Valley Tour Packages</Link> and <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Astore Valley Tour Packages</Link>. Our listed journeys run 4 and 6 days. Short Swat trips and 2, 3, or 5 day plans can be customized, and a weekend trip works for travelers who start in Islamabad. Longer 7, 8, or 10 day holidays can combine Swat with Shogran, Naran, and Kashmir.</p>
           <h3 className="mt-6 font-[var(--font-display)] text-2xl text-stone-950">Best time to visit Swat Valley</h3>
           <p className="mt-3 text-sm leading-7 text-stone-600">Spring to autumn, roughly March to October, is best for green valleys and lakes, and winter brings snow to Malam Jabba. Read our guide to the <Link href="/10-best-places-to-visit-in-swat-in-winter/" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">best places to visit in Swat in winter</Link>. Road conditions can change, so we check them before each departure and plan realistic driving days.</p>
         </section>
@@ -340,7 +339,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           <h2 className="display-serif text-3xl leading-tight text-stone-950 sm:text-4xl">Book your Swat adventure with Hodophile</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">Share your dates and group size, and we will confirm availability and the best current price for your Swat journey.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+            <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
             <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I want to book a Swat Valley tour. Please confirm availability and the best current price.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-900 transition hover:border-[#c39a21]">WhatsApp an expert</a>
           </div>
         </section>

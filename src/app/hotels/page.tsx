@@ -53,7 +53,10 @@ export default function HotelsGalleryPage() {
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight text-stone-900">{city} hotels</h2>
               </div>
               <span className="inline-flex rounded-full border border-stone-300 bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700">
-                {hotels.filter((hotel) => hotel.city === city).length} hotels
+                {(() => {
+                  const count = hotels.filter((hotel) => hotel.city === city).length;
+                  return `${count} ${count === 1 ? "hotel" : "hotels"}`;
+                })()}
               </span>
             </div>
 
@@ -61,7 +64,10 @@ export default function HotelsGalleryPage() {
               {hotels
                 .filter((hotel) => hotel.city === city)
                 .map((hotel) => {
-                  const hotelImage = hotel.image || hotel.rooms.find((room) => room.image)?.image || fallbackImage;
+                  const rawHotelImage = hotel.image || hotel.rooms.find((room) => room.image)?.image;
+                  const hotelImage = rawHotelImage && !rawHotelImage.includes("images.booking.com")
+                    ? rawHotelImage
+                    : fallbackImage;
 
                   return (
                     <article key={hotel.id} className="overflow-hidden rounded-[2rem] border border-black/10 bg-white/95 shadow-[0_22px_50px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(15,23,42,0.12)]">

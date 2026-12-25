@@ -20,6 +20,11 @@ export const metadata: Metadata = {
       "Explore romantic Pakistan itineraries, honeymoon destinations, price factors and private couples trips with Hodophile Adventures.",
     url: absoluteUrl("/honeymoon-packages"),
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Tour Company for Couples in Pakistan",
+    description: "Explore romantic Pakistan itineraries and private couples trips.",
+  },
 };
 
 const honeymoonPackages = Object.values(additionalHoneymoonPackages);
@@ -98,6 +103,11 @@ export default function HoneymoonPackagesPage() {
             bodyClassName="p-5 sm:p-6"
           >
             <p className="line-clamp-2 flex-1 text-sm leading-6 text-stone-600">{item.detail}</p>
+            {item.includes?.length ? (
+              <p className="mt-3 text-xs leading-5 text-stone-500">
+                {item.includes.slice(0, 3).join(" · ")}
+              </p>
+            ) : null}
             <div className="mt-5 flex items-end justify-between gap-4 border-t border-stone-300 pt-5">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">From</p>

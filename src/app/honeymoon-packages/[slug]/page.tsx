@@ -101,7 +101,7 @@ export default async function PackagePage({ params }: Props) {
                 href="/make-my-trip"
                 className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
               >
-                Request This Package
+                Get a quote
               </Link>
               <Link
                 href="/honeymoon-packages"

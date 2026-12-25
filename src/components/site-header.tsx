@@ -421,7 +421,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div ref={mobileMenuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" className="max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-stone-200 bg-[#f4f1eb] px-5 pb-6 pt-4 text-stone-900 shadow-[0_18px_32px_rgba(25,22,16,0.08)] sm:px-6 xl:hidden">
           <nav className="mx-auto grid max-w-xl gap-1">
-            {navigation.map((item) => (
+            {navigation.slice(0, 9).map((item) => (
               item.href === "/tours" ? (
                 <div key={item.href} className="border-b border-stone-200 py-3">
                   <button

@@ -11,7 +11,7 @@ export const siteConfig = {
   email: "info@hodophile.pk",
   phone: "+923377777460",
   whatsapp: "+923377777460",
-  location: "Hodophile Adventure, Plot# 111-113C, Dupatta Gali, PECHS, Block2, Tariq Road, Karachi, Pakistan, 75400",
+  location: "Hodophile Adventures, Plot# 111-113C, Dupatta Gali, PECHS, Block 2, Tariq Road, Karachi, Pakistan, 75400",
 };
 
 export function whatsappUrl(message?: string) {
@@ -68,7 +68,7 @@ export const tourMenu: TourMenuGroup[] = [
         description: "Lakes, forts, and premium glacial landscapes.",
       },
       {
-        label: "Astor Valley Tour Packages",
+        label: "Astore Valley Tour Packages",
         href: "/tours/northern-tours/astor-valley-tour-packages",
         destinationSlug: "astore",
         description: "Remote valley routes with river views, mountain scenery, and calm pacing.",
@@ -157,7 +157,7 @@ export const destinationTourPageRedirects = {
   moola: "/tours/southern-tours/moola-chotok-packages",
 } as const;
 
-export const destinationGallerySlugs = ["hunza", "skardu", "naran", "kashmir", "swat", "khaplu", "shogran", "ormara"];
+export const destinationGallerySlugs = ["hunza", "skardu", "astore", "naran", "kashmir", "swat", "khaplu", "shogran", "ormara"];
 export const destinationGalleryRoutes = destinationGallerySlugs.map((slug) => `/destinations/${slug}`);
 
 export type Destination = {
@@ -208,6 +208,15 @@ export const destinations: Destination[] = [
     priceFrom: "From PKR 58,000",
   },
   {
+    slug: "astore",
+    name: "Astore",
+    image: "/images/astore-ready.webp",
+    description: "High-altitude valleys, Rama Meadows, lakes, and quiet offbeat routes.",
+    season: "May to October",
+    duration: "5 to 7 Days",
+    priceFrom: "Price on request",
+  },
+  {
     slug: "fairy-meadows",
     name: "Fairy Meadows",
     image: "/images/package-cards/destination-fairy-meadows-discovery.webp",
@@ -249,7 +258,7 @@ export const destinations: Destination[] = [
     image: "/images/destinations/shogran-siri-paye.png",
     description: "A cool forested hill retreat with meadow views and an easy escape into the Kaghan Valley.",
     season: "May to October",
-    duration: "9 Days",
+    duration: "2 to 4 Days",
     priceFrom: "From PKR 39,000",
   },
   {
@@ -303,6 +312,8 @@ export type BlogPost = {
   metaTitle?: string;
   metaDescription?: string;
   keywords?: string[];
+  publishedAt?: string;
+  updatedAt?: string;
   category: string;
   excerpt: string;
   intro: string;

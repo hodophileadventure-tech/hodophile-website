@@ -18,7 +18,7 @@ function HotelBlock({ city, hotel, distance }: { city: string; hotel: string; di
     <div className="border-l-2 border-[#FCC000] pl-4">
       <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#777]">{city}</p>
       <p className="mt-2 font-medium text-[#111]">{hotel}</p>
-      <p className="mt-1 text-sm text-[#666]">{distance}</p>
+      <p className="mt-1 text-sm text-[#666]">{distance === "Shuttle" ? "Shuttle transfer" : distance}</p>
     </div>
   );
 }

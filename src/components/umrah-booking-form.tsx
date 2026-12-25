@@ -169,9 +169,9 @@ export function UmrahBookingForm() {
       <div className="grid gap-6 lg:grid-cols-[1fr_420px] lg:items-start">
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-widest text-[#FCC000]">MIQAT Package Inquiry</p>
-          <h1 className="font-[var(--font-display)] text-4xl leading-tight text-white sm:text-5xl">
+          <h2 className="font-[var(--font-display)] text-3xl leading-tight text-white sm:text-4xl">
             Submit your Umrah package preferences
-          </h1>
+          </h2>
           <p className="max-w-2xl text-sm leading-7 text-stone-300">
             Share your travel dates, hotel preferences, and transfer choices — our team will prepare a tailored MIQAT package proposal.
           </p>
@@ -200,9 +200,11 @@ export function UmrahBookingForm() {
         <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
         <div className="grid gap-4 lg:grid-cols-2">
           <label className="grid gap-2 text-sm text-stone-100">
-            Client Name
+            Client Name *
               <input
               type="text"
+              required
+              aria-required="true"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className={`h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-white outline-none placeholder:text-stone-500 focus:border-[#FCC000]/50 focus:ring-2 focus:ring-[#FCC000]/15 transition-shadow ${
@@ -213,9 +215,11 @@ export function UmrahBookingForm() {
             {errors.name && <p className="text-red-400 text-sm">{errors.name}</p>}
           </label>
           <label className="grid gap-2 text-sm text-stone-100">
-            Number
+            Number *
               <input
               type="tel"
+              required
+              aria-required="true"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               className={`h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-white outline-none placeholder:text-stone-500 focus:border-[#FCC000]/50 focus:ring-2 focus:ring-[#FCC000]/15 transition-shadow ${
@@ -232,9 +236,11 @@ export function UmrahBookingForm() {
             Travel dates
             <div className="flex w-full gap-2">
               <div className="flex-1 grid gap-1">
-                <span className="text-xs text-stone-300">Start date</span>
+                <span className="text-xs text-stone-300">Start date *</span>
                 <input
                   type="date"
+                  required
+                  aria-required="true"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   className="h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-white outline-none placeholder:text-stone-500 focus:border-[#FCC000]/50 focus:ring-2 focus:ring-[#FCC000]/15"
@@ -242,9 +248,11 @@ export function UmrahBookingForm() {
                 />
               </div>
               <div className="flex-1 grid gap-1">
-                <span className="text-xs text-stone-300">End date</span>
+                <span className="text-xs text-stone-300">End date *</span>
                 <input
                   type="date"
+                  required
+                  aria-required="true"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                   className="h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-white outline-none placeholder:text-stone-500 focus:border-[#FCC000]/50 focus:ring-2 focus:ring-[#FCC000]/15"
@@ -257,10 +265,12 @@ export function UmrahBookingForm() {
             )}
           </label>
           <label className="grid gap-2 text-sm text-stone-100">
-            Adults
+            Adults *
             <input
               type="number"
               min="1"
+              required
+              aria-required="true"
               value={adults}
               onChange={(e) => setAdults(parseInt(e.target.value || "0", 10))}
               className={`h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-white outline-none placeholder:text-stone-500 focus:border-[#FCC000]/50 focus:ring-2 focus:ring-[#FCC000]/15 ${

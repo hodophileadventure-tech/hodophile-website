@@ -115,6 +115,11 @@ export const packageRouteRedirects = [
     permanent: true,
   })),
   {
+    source: "/packages/swat-kalam-malam-jabba-khanpur-4-days",
+    destination: getPackagePath("swat-kalam-malam-jabba-4-days"),
+    permanent: true,
+  },
+  {
     source: "/packages/swat-kalam-malam-jabba-balakot-and-shogran",
     destination: getPackagePath("swat-kalam-shogran-10-days"),
     permanent: true,

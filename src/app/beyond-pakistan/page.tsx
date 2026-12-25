@@ -115,7 +115,6 @@ const internationalPackages: InternationalPackage[] = [
           "Adult: PKR 595,000 per person on double or triple sharing",
           "Child (6–12): PKR 570,000 · child without bed (2–6): PKR 495,000",
           "Infant (1–23 months): PKR 145,000",
-          "The supplied sheet quotes a USD exchange rate of 280",
         ],
       },
     ],
@@ -222,31 +221,6 @@ const internationalPackages: InternationalPackage[] = [
     note: "The departure year, duration, and exact flight sequence are not clear in the supplied details. Confirm the final itinerary and price before booking.",
   },
   {
-    id: "istanbul-antalya",
-    name: "Istanbul + Antalya",
-    region: "Türkiye",
-    duration: "6 days · 5 nights",
-    departure: "25 Sep 2026 · listed departure has passed",
-    price: "PKR 295,000*",
-    image: "/images/international/istanbul-antalya.png",
-    imageAlt: "Istanbul and Antalya holiday highlights",
-    summary:
-      "An Istanbul and Antalya escape listed in the supplied package sheet, pending a corrected itinerary and current quote.",
-    highlights: ["Istanbul + Antalya", "6 days / 5 nights", "Request updated departure"],
-    sections: [
-      {
-        title: "Details to confirm",
-        items: [
-          "The sheet lists a 6-day, 5-night Istanbul + Antalya package and a starting figure of PKR 295,000",
-          "The listed departure date, 25 September 2026, has passed",
-          "The remaining accommodation, visa, flight, and sightseeing text describes Baku and Umrah travel rather than Türkiye",
-          "The detailed sharing prices also conflict with the headline starting figure",
-        ],
-      },
-    ],
-    note: "The price and inclusions are not reliable enough to present as a current offer. Request a corrected Türkiye itinerary, new dates, and written quotation.",
-  },
-  {
     id: "uzbekistan",
     name: "Uzbekistan Promo",
     region: "Uzbekistan",
@@ -302,6 +276,11 @@ export const metadata: Metadata = {
     description: pageDescription,
     url: absoluteUrl("/beyond-pakistan"),
     images: ["/images/international/dubai-thailand.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
   },
 };
 
@@ -428,7 +407,7 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
             rel="noopener noreferrer"
             className="theme-preserve-dark inline-flex items-center justify-center gap-3 rounded-full bg-[#11110f] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#FCC000] hover:text-black"
           >
-            Request this tour
+            Get a quote
             <span aria-hidden="true" className="text-base text-[#FCC000] transition group-hover:text-black">↗</span>
           </a>
         </div>

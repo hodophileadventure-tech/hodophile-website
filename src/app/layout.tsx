@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
+    images: ["/images/package-cards/hero-images__hunza.avif"],
   },
   alternates: {
     canonical: "/",

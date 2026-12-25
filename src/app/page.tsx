@@ -140,25 +140,13 @@ export default function Home() {
             unoptimized
             className="absolute inset-0 object-cover"
           />
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            controls
-            aria-label="Homepage travel-kit video"
-            className="site-hero-video absolute inset-0 h-full w-full object-cover"
-          >
-            <source src="/hero-video-opt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-          </video>
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
         <div className="home-page-hero-content relative z-10 flex w-full items-end px-6 pb-10 pt-24 sm:pb-12 sm:pt-28 lg:px-16 lg:pb-14 lg:pt-32">
           <div className="max-w-5xl text-white">
             <p className="eyebrow site-hero-copy-shadow">Hodophile Adventures · Pakistan</p>
             <h1 className="display-serif site-hero-copy-shadow mt-5 max-w-5xl text-4xl font-normal leading-[1.02] sm:text-5xl lg:text-6xl">
-              Top Tour Operators in Karachi: Licensed, Trusted and Worth Comparing in 2026 and 2027
+              Thoughtful journeys across Pakistan, planned around you.
             </h1>
             <p className="site-hero-copy-shadow mt-6 max-w-3xl text-base leading-7 text-white/85 sm:text-lg">
               Hodophile plans private, guided, family, and adventure journeys to Hunza, Skardu, Swat, Naran Kaghan, and destinations across Pakistan. Tell us your pace, budget, and interests, and we&apos;ll help you plan the details.
@@ -352,7 +340,6 @@ export default function Home() {
             <div className="flex max-h-[min(70vh,42rem)] items-center justify-center bg-black">
               <video
                 src="/travel-kit-opt.mp4"
-                autoPlay
                 muted
                 loop
                 playsInline

@@ -34,8 +34,8 @@ export const umrahPackages: UmrahPackage[] = [
     tagline: "A Journey of Faith",
     duration: 10,
     image: "/images/package-cards/images__miqat__miqat-10-safar.webp",
-    makkah: { hotel: "Hidaya Tower", distance: "Shuttle" },
-    madinah: { hotel: "Ritaj Al Madinah", distance: "Shuttle" },
+    makkah: { hotel: "Hidaya Tower", distance: "Shuttle transfer" },
+    madinah: { hotel: "Ritaj Al Madinah", distance: "Shuttle transfer" },
     prices: { quint: 210847, quad: 214994, triple: 220922, double: 237042 },
   },
   {
@@ -144,8 +144,8 @@ export const umrahPackages: UmrahPackage[] = [
     tagline: "A Journey of Faith",
     duration: 20,
     image: "/images/package-cards/images__miqat__miqat-10-safar.webp",
-    makkah: { hotel: "Hidaya Tower", distance: "Shuttle" },
-    madinah: { hotel: "Ritaj Al Madinah", distance: "Shuttle" },
+    makkah: { hotel: "Hidaya Tower", distance: "Shuttle transfer" },
+    madinah: { hotel: "Ritaj Al Madinah", distance: "Shuttle transfer" },
     prices: { quint: 232197, quad: 240613, triple: 256259, double: 277904 },
   },
   {

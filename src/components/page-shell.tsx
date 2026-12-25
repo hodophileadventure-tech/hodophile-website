@@ -268,7 +268,7 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
 
           <div className="flex flex-col gap-3 border-t border-black/10 py-6 text-sm text-black sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 Hodophile Adventures. All rights reserved.</p>
-            <p>DTS License No. 5436 · TAAP &amp; PATO affiliated</p>
+            <p>Tourism License No. 5436 · TAAP &amp; PATO affiliated</p>
           </div>
         </div>
       </footer>

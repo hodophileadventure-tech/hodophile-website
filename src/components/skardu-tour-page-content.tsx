@@ -16,6 +16,8 @@ const heroImage = "/images/package-cards/images__destinations__skardu-1080x1920.
 const whatsappNumber = "https://wa.me/923377777460";
 
 const packageHeadingByTitle: Record<string, string> = {
+  "Skardu, Deosai & Naran — Private 6-Day Road Tour": "Skardu, Deosai and Naran — Private 6-Day Road Tour",
+  "Skardu, Deosai & Naran — 10-Day Coach Circuit": "Skardu, Deosai and Naran — 10-Day Coach Circuit",
   "Skardu, Deosai & Naran by Road": "Skardu, Deosai and Naran by Road",
   "Skardu & Khaplu": "Skardu and Khaplu",
   "Skardu & Hunza by Air": "Skardu and Hunza by Air",
@@ -34,18 +36,18 @@ const vehicleDetails = [
   "Private road transport from Islamabad",
   "4x4 jeep for Deosai and for Basho Valley",
   "Road transport from Karachi; 4x4 access where required",
-  "Corolla G/X for 4 days; Land Cruiser Prado for 2 days (1992 to 95 model)",
+  "Corolla G/X for 4 days; road-appropriate Prado or equivalent for 2 days",
   "Local jeep for Deosai; local transport for Khunjerab Pass as required",
-  "Youtong return bus tickets between Karachi and Islamabad",
+  "Return coach tickets between Karachi and Islamabad, when included",
   "Comfortable road transport",
 ];
 
 const packagePrices = [
-  "Skardu, Deosai and Naran by Road: PKR 45,000",
-  "Skardu and Khaplu: PKR 47,500",
-  "Skardu and Hunza by Air: PKR 55,000",
-  "Skardu and Hunza: PKR 55,000",
-  "Skardu, Deosai and Naran: PKR 47,500",
+  "Skardu, Deosai and Naran by Road: From PKR 45,000 per person",
+  "Skardu and Khaplu: From PKR 47,500 per person",
+  "Skardu and Hunza by Air: From PKR 55,000 per person",
+  "Skardu and Hunza: From PKR 55,000 per person",
+  "Skardu, Deosai and Naran: From PKR 47,500 per person",
 ];
 
 const priceFactors = [
@@ -57,13 +59,13 @@ const priceFactors = [
 
 const includedItems = [
   "Hotel accommodation",
-  "Luxury transport",
+  "Road transport",
   "Breakfasts",
   "Tolls and taxes",
   "Driver cum tour guide",
   "Bonfire",
   "Tour guide",
-  "Youtong return bus tickets Karachi, Islamabad, and Karachi",
+  "Return coach tickets between Karachi and Islamabad, when included",
   "2 nights Islamabad stay",
   "Dinner for Islamabad stay (one side)",
   "Standard hotel on quad sharing basis",
@@ -73,7 +75,6 @@ const includedItems = [
 ];
 
 const separateItems = [
-  "Optional quad bike, jeep safari, and horse riding in Shigar and Sarfaranga",
   "Optional quad biking, jeep safari, and horse riding",
   "Personal expenses and attraction entry fees",
   "Train meals",
@@ -255,7 +256,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
                 ))}
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
                 <WhatsAppLink message="Hi Hodophile, I'm interested in Skardu Valley Tour Packages. Please share availability and booking details.">
                   WhatsApp an expert
                 </WhatsAppLink>
@@ -426,7 +427,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
             <p className="mt-5 text-sm leading-7 text-stone-600">
               Stops differ by package, and we can add more on request. A Skardu to Deosai tour suits nature lovers, while a Skardu to Khaplu tour adds Baltistan cultural landmarks. Want more peaks? Pair Skardu with{" "}
               <Link href="/tours/northern-tours/hunza-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Hunza Valley Tour Packages</Link>, remote river views on the{" "}
-              <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Astor Valley Tour Packages</Link>, or trekking on our{" "}
+ or trekking on our{" "}
               <Link href="/tours/adventure" className="font-semibold text-[#806000] underline underline-offset-4">Adventure Tours</Link>.
             </p>
           </article>
@@ -473,7 +474,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
             Share your dates and group size, and we will confirm availability and the best current price for your Skardu journey.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+            <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
             <WhatsAppLink message="Hi Hodophile, I want to plan a Skardu trip. Please confirm availability and the best current price.">
               WhatsApp an expert
             </WhatsAppLink>

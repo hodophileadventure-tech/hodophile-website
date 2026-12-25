@@ -169,6 +169,32 @@ const destinationGalleries = {
       { question: "Is it ideal for a premium trip?", answer: "Yes, especially when travelers want a slower and more refined Baltistan route." },
     ],
   },
+  astore: {
+    name: "Astore",
+    description: "A quiet highland valley of Rama Meadows, alpine lakes, and offbeat mountain routes.",
+    images: [
+      { src: "/images/astore-ready.webp", alt: "Astore Valley mountain landscape" },
+      { src: "/images/custom-astore.jpg", alt: "Astore Valley travel route" },
+    ],
+    highlights: ["Rama Meadows", "Rama Lake", "Rainbow Lake", "Highland scenery"],
+    journeyStyle: "A slower offbeat mountain route that works best with realistic road and weather buffers.",
+    bestSeason: "May to October",
+    idealDuration: "5 to 7 days",
+    bestFor: "Adventure travelers, photographers, and couples",
+    tripHighlights: [
+      "Scenic valley and meadow stops around Rama",
+      "Flexible 4x4 planning for remote road segments",
+      "A quieter alternative to the most crowded northern routes",
+    ],
+    routeSuggestions: [
+      { title: "Astore Valley Tour Packages", href: "/tours/northern-tours/astor-valley-tour-packages", meta: "Remote valley route" },
+      { title: "Build a custom Astore trip", href: "/make-my-trip", meta: "Plan dates and transport" },
+    ],
+    faq: [
+      { question: "How many days are ideal for Astore?", answer: "A 5 to 7 day plan gives enough time for the main valley, Rama Meadows, and weather or road buffers." },
+      { question: "Is Astore suitable for a first northern trip?", answer: "It can work, but the route is better for travelers comfortable with longer drives and limited remoteness." },
+    ],
+  },
   shogran: {
     name: "Shogran",
     description: "A cool forested hill retreat with meadow views and an easy escape into the Kaghan Valley.",

@@ -29,15 +29,15 @@ const hotelDetails = [
 
 const vehicleDetails = [
   "Corolla G/X for 4 days",
-  "Land Cruiser Prado for 2 days (1992 to 95 model)",
+  "Current, road-appropriate Prado or equivalent for 2 days",
   "Road transport from Islamabad",
   "Local jeep for Deosai",
   "Local transport for Khunjerab Pass as required",
 ];
 
 const packagePrices = [
-  "Skardu and Hunza by Air: PKR 55,000",
-  "Skardu and Hunza: PKR 55,000",
+  "Skardu and Hunza by Air: From PKR 55,000 per person",
+  "Skardu and Hunza: From PKR 55,000 per person",
 ];
 
 const priceFactors = [
@@ -49,7 +49,7 @@ const priceFactors = [
 
 const includedItems = [
   "Hotel accommodation",
-  "Luxury transport",
+  "Road transport",
   "Breakfasts",
   "Tolls and taxes",
   "Tour guide",
@@ -196,7 +196,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
               </p>
               <p className="mt-3 text-sm font-medium text-stone-700">Alpine scenery, boutique stays, and curated mountain circuits.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/make-my-trip" className="site-button-primary !text-black">Request This Package</Link>
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
                 <WhatsAppLink message="Hi Hodophile, I am interested in Hunza Valley Tour Packages. Please share availability and current rates.">
                   WhatsApp an expert
                 </WhatsAppLink>
@@ -370,7 +370,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
             ))}
           </div>
           <p className="mt-6 text-sm leading-7 text-stone-600">
-            Karimabad is the cultural heart of the valley, and Baltit and Altit forts tell its royal history. Travelers who want high-altitude drama continue through Gulmit and Gojal to the Passu Cones and Khunjerab Pass. Stops differ by package, and we can add more on request. Want more peaks? Pair Hunza with <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Skardu Valley Tour Packages</Link>, remote river views on the <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Astor Valley Tour Packages</Link>, or trekking on our <Link href="/tours/adventure" className="font-semibold text-[#806000] underline underline-offset-4">Adventure Tours</Link>.
+            Karimabad is the cultural heart of the valley, and Baltit and Altit forts tell its royal history. Travelers who want high-altitude drama continue through Gulmit and Gojal to the Passu Cones and Khunjerab Pass. Stops differ by package, and we can add more on request. Want more peaks? Pair Hunza with <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Skardu Valley Tour Packages</Link>,             remote river views on the <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Astore Valley Tour Packages</Link>, or trekking on our <Link href="/tours/adventure" className="font-semibold text-[#806000] underline underline-offset-4">Adventure Tours</Link>.
           </p>
         </section>
 

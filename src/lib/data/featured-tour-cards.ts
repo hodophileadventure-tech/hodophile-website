@@ -78,13 +78,12 @@ export const featuredTourTermsAndConditions: TourDetailSection[] = [
   {
     title: "SECTION 7: Cancellation & Booking Policy",
     content: [
-      "When you make a booking, kindly view the terms & conditions which reflects the cancellation, refund with booking terms & conditions. If you find difficulty in cancelling, you can get the same cancelled by calling our numbers. Cancellation of your request may require a minimum processing time, subject to specific terms and conditions applicable to the type of tour.",
-      "There may be a full cancellation penalty on our booked tours, which are cancelled after the cancellation deadline mentioned in the terms and conditions.",
+      "Private trips require 100% advance payment. Group trips require 50% advance payment.",
+      "No standard cancellation deadline or refund percentage is currently published. Cancellation and refund terms will be stated in the written booking confirmation.",
       "You agree to bear the full cost of any booking and cancellation fees for any services booked but not utilized for any reason. In some cases, HODOPHILE ADVENTURES may charge cancellation or amendment fees in addition to those imposed by travel service providers.",
       "HODOPHILE ADVENTURES reserves the right to decline any booking for any reason and shall not be held liable for any resulting claims of losses or compensation. In such an event, HODOPHILE ADVENTURES shall refund to you all unutilized money collected from you for that.",
       "For bookings which have already been paid by you, when cancelled, refunds will be made based on the refund policy mentioned in terms and conditions while making the booking. For corporate or customized tours, it may take between 15 to 25 working days for the amount to get credited into your account. Refund policies may vary for every tour and service.",
       "Cancellation policy is subject to change. It is purely depending upon the cancellation policy of respective hotels. In peak seasons, some hotels may charge 100% cancellation.",
-      "Cancellation Policy: 48 HRS or less, 100% cancellation charges of the advanced amount apply. More than 48 HRS, 50% cancellation charges of the advanced amount apply. 4 days or more, no cancellation charges. No amount will be refunded if any person leaves the trip at any stage due to any reason.",
     ],
   },
 ];
@@ -219,9 +218,9 @@ const distinctFeaturedTourCards: FeaturedTourCard[] = [
       "Train baggage allowance is 10 kg per person; guests are responsible for their own luggage.",
     ],
     bookingPolicy: [
-      "Reserve a seat with 50% advance payment at least 7 days before departure.",
+      "Group trips require 50% advance payment; private trips require 100% advance.",
       "Send payment confirmation screenshot or transfer receipt after payment.",
-      "Remaining payment is due 3 days before departure from Karachi or on departure day in Islamabad.",
+      "Remaining payment is due before departure according to the written booking confirmation.",
     ],
     detailSections: [
       {
@@ -234,9 +233,8 @@ const distinctFeaturedTourCards: FeaturedTourCard[] = [
       {
         title: "Refund Policy",
         content: [
-          "50% refund if cancellation occurs 7 days before the tour.",
-          "30% refund if cancellation occurs 3 days before the tour.",
-          "0% refund if cancellation occurs one day before the tour.",
+          "A standard cancellation deadline and refund percentage are not currently published.",
+          "Cancellation and refund terms are confirmed for each booking in writing.",
         ],
       },
       {
@@ -421,9 +419,9 @@ const distinctFeaturedTourCards: FeaturedTourCard[] = [
       "Unexpected weather or road closures may require itinerary changes.",
     ],
     bookingPolicy: [
-      "Reserve a seat with 50% advance payment at least 7 days before departure.",
+      "Group trips require 50% advance payment; private trips require 100% advance.",
       "Send payment confirmation screenshot or transfer receipt after payment.",
-      "Remaining payment due 3 days before departure from Karachi or on departure day in Islamabad.",
+      "Remaining payment is due before departure according to the written booking confirmation.",
     ],
     detailSections: [
       {
@@ -436,9 +434,8 @@ const distinctFeaturedTourCards: FeaturedTourCard[] = [
       {
         title: "Refund Policy",
         content: [
-          "50% refund if cancellation is made 7 days before the event.",
-          "30% refund if cancellation is made 3 days before the event.",
-          "0% refund if cancellation is made one day before the event.",
+          "A standard cancellation deadline and refund percentage are not currently published.",
+          "Cancellation and refund terms are confirmed for each booking in writing.",
         ],
       },
       {

@@ -1,3 +1,5 @@
+import "server-only";
+
 // Vehicle daily rental rates and fuel consumption
 export interface VehicleRate {
   name: string;

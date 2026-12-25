@@ -21,6 +21,7 @@ export default function ComparePage() {
   return (
     <PageShell wide>
       <div className="pt-8 md:pt-10">
+        <h1 className="mb-6 text-3xl font-semibold text-stone-950 sm:text-4xl">Compare Pakistan tour routes</h1>
         <CompareTripsClient />
       </div>
     </PageShell>

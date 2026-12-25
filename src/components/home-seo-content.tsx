@@ -34,11 +34,6 @@ const travelServices = [
     description: "Local insight and practical support throughout your itinerary.",
   },
   {
-    icon: "👨‍👩‍👧‍👦",
-    title: "Family Travel Services",
-    description: "Comfortable schedules and route planning for families traveling together.",
-  },
-  {
     icon: "👥",
     title: "Group Tours in Pakistan",
     description: "Travel coordination for friends, clubs, and organized groups.",
@@ -104,7 +99,7 @@ const faqs = [
   {
     question: "How do I contact Hodophile Adventures?",
     answer:
-      "You can contact Hodophile on WhatsApp or phone at +92 337 7777460 or +92 337 8233777, use the free trip plan form on the website or visit the office at PECHS, Block 2, Tariq Road, Karachi.",
+      "You can contact Hodophile by WhatsApp or phone at +92 337 7777460, use the trip plan form on the website, or visit the office at PECHS, Block 2, Tariq Road, Karachi.",
   },
 ];
 
@@ -245,7 +240,7 @@ export function HomeSeoSections() {
             <p className="mt-4 text-sm leading-7 text-stone-600">
               A useful quote makes the route and inclusions easy to understand. We can discuss transport, stays, guide arrangements, and possible upgrades before you decide.
             </p>
-            <Link href="/make-my-trip" className="site-button-primary mt-6 inline-flex !text-black">Get an exact quote</Link>
+            <Link href="/make-my-trip" className="site-button-primary mt-6 inline-flex !text-black">Get a quote</Link>
           </article>
           <article className="group relative overflow-hidden rounded-[1.75rem] border border-[#d7c58d]/60 bg-white p-7 shadow-[0_20px_60px_rgba(54,44,18,0.08)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(54,44,18,0.13)] sm:p-9">
             <span className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fcc000]/15 text-2xl" aria-hidden="true">🗺️</span>
@@ -300,7 +295,7 @@ export function HomeKarachiSection() {
           description:
             "Hodophile Adventures is a licensed Karachi based tour operator planning private, guided, family, honeymoon and adventure tours across Pakistan.",
           telephone: "+92 337 7777460",
-          identifier: "DTS Licence 5436",
+          identifier: "Tourism License 5436",
           address: {
             "@type": "PostalAddress",
             streetAddress: "PECHS, Block 2, Tariq Road",
@@ -365,7 +360,7 @@ export function HomeKarachiSection() {
                 ))}
               </ul>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/make-my-trip" className="site-button-primary !text-black">Request a written quote</Link>
+                <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
                 <Link href="/tours/northern-tours" className="inline-flex min-h-11 items-center rounded-full border border-stone-900/30 px-5 text-sm font-semibold text-stone-950">Compare northern tours</Link>
               </div>
             </article>

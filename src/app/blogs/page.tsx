@@ -46,6 +46,10 @@ export default function BlogsPage() {
               <h2 className="mt-3 font-serif text-2xl leading-tight text-stone-950">{post.title}</h2>
               <p className="mt-3 line-clamp-3 text-sm leading-6 text-stone-600">{post.excerpt}</p>
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-stone-200 pt-4">
+                <span className="text-xs text-stone-500">
+                  {post.publishedAt ? `Published ${post.publishedAt}` : "Published date pending"}
+                  {post.updatedAt ? ` · Updated ${post.updatedAt}` : ""}
+                </span>
                 <span className="text-xs font-semibold text-stone-500">{post.destinations.join(" · ")}</span>
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-stone-900">Read article ↗</span>
               </div>

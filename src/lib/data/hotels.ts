@@ -47,7 +47,7 @@ export interface Hotel {
 
 export const MAX_GUESTS_PER_ROOM = 4;
 
-export const hotels: Hotel[] = [
+const rawHotels: Hotel[] = [
   {
     id: "skardu-dera-lamsa",
     name: "Skardu Dera Lamsa",
@@ -63,28 +63,28 @@ export const hotels: Hotel[] = [
         peak: 35000,
         blossom: 26999,
         off: 21850,
-        image: "https://images.booking.com/data2/Hotel/72/720/72087/72087_362_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "Dera Deluxe Room",
         peak: 30000,
         blossom: 22500,
         off: 19500,
-        image: "https://images.booking.com/data2/Hotel/72/720/72087/72087_363_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "Dera Family Suite",
         peak: 55000,
         blossom: 35999,
         off: 31999,
-        image: "https://images.booking.com/data2/Hotel/72/720/72087/72087_364_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "Heritage Villa",
         peak: 79900,
         blossom: 60999,
         off: 45999,
-        image: "https://images.booking.com/data2/Hotel/72/720/72087/72087_365_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
     ],
   },
@@ -92,20 +92,20 @@ export const hotels: Hotel[] = [
     id: "hispar-hotel-skardu",
     name: "Hispar Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/73/735/73517/73517a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
-      { name: "Standard", price: 12000, image: "https://images.booking.com/data2/Hotel/73/735/73517/73517_262_z.jpg" },
-      { name: "Deluxe", price: 16000, image: "https://images.booking.com/data2/Hotel/73/735/73517/73517_263_z.jpg" },
-      { name: "Deluxe Family", price: 16000, image: "https://images.booking.com/data2/Hotel/73/735/73517/73517_264_z.jpg" },
-      { name: "Deluxe Plus", price: 18000, image: "https://images.booking.com/data2/Hotel/73/735/73517/73517_265_z.jpg" },
-      { name: "Deluxe Family Plus", price: 18000, image: "https://images.booking.com/data2/Hotel/73/735/73517/73517_266_z.jpg" },
+      { name: "Standard", price: 12000, image: "/images/editorial/editorial-2.webp" },
+      { name: "Deluxe", price: 16000, image: "/images/editorial/editorial-2.webp" },
+      { name: "Deluxe Family", price: 16000, image: "/images/editorial/editorial-2.webp" },
+      { name: "Deluxe Plus", price: 18000, image: "/images/editorial/editorial-2.webp" },
+      { name: "Deluxe Family Plus", price: 18000, image: "/images/editorial/editorial-2.webp" },
     ],
   },
   {
     id: "khoj-hotel-skardu",
     name: "Khoj Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/74/745/74512/74512a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     seasons: {
       peak: "May - September",
       off: "September - February",
@@ -115,25 +115,25 @@ export const hotels: Hotel[] = [
         name: "River Edge King Hammock Villa",
         peak: 52000,
         off: 42000,
-        image: "https://images.booking.com/data2/Hotel/74/745/74512_101_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "River View Loft Villa",
         peak: 48000,
         off: 38000,
-        image: "https://images.booking.com/data2/Hotel/74/745/74512_102_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "River View Family Villa",
         peak: 48000,
         off: 38000,
-        image: "https://images.booking.com/data2/Hotel/74/745/74512_103_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "River Edge Loft Hammock Villa",
         peak: 57000,
         off: 47000,
-        image: "https://images.booking.com/data2/Hotel/74/745/74512_104_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       { name: "Executive Room", price: 25000 },
     ],
@@ -142,19 +142,19 @@ export const hotels: Hotel[] = [
     id: "khar-hotel-skardu",
     name: "Khar Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/75/755/75523/75523a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       {
         name: "Twin Master",
         peak: 35000,
         off: 35000,
-        image: "https://images.booking.com/data2/Hotel/75/755/75523_201_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       {
         name: "Master",
         peak: 32500,
         off: 32500,
-        image: "https://images.booking.com/data2/Hotel/75/755/75523_202_z.jpg",
+        image: "/images/editorial/editorial-2.webp",
       },
       { name: "Executive Room", price: 25000 },
     ],
@@ -163,17 +163,17 @@ export const hotels: Hotel[] = [
     id: "ifq-premier-skardu",
     name: "IFQ Premier Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/76/760/76012/76012a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
-      { name: "Standard", price: 20000, image: "https://images.booking.com/data2/Hotel/76/760/76012/76012_251_z.jpg" },
-      { name: "Deluxe", price: 25000, image: "https://images.booking.com/data2/Hotel/76/760/76012/76012_252_z.jpg" },
+      { name: "Standard", price: 20000, image: "/images/editorial/editorial-2.webp" },
+      { name: "Deluxe", price: 25000, image: "/images/editorial/editorial-2.webp" },
     ],
   },
   {
     id: "qayam-hotels-skardu",
     name: "Qayam Hotels Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/77/770/77023/77023a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       {
         name: "Deluxe",
@@ -196,7 +196,7 @@ export const hotels: Hotel[] = [
     id: "maple-resort-skardu",
     name: "Maple Resort Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/78/780/78034/78034a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       {
         name: "Executive Hut",
@@ -216,7 +216,7 @@ export const hotels: Hotel[] = [
     id: "himmel-hotel-skardu",
     name: "Himmel Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/79/790/79045/79045a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     seasons: {
       peak: "May 24 - Sep 15",
       blossom: "Apr 1 - May 23",
@@ -234,7 +234,7 @@ export const hotels: Hotel[] = [
     id: "shangrila-resort-skardu",
     name: "Shangrila Resort Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/80/800/80056/80056a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Mountain View Room", price: 18000 },
       { name: "Lake Side Junior Room", price: 35000 },
@@ -254,7 +254,7 @@ export const hotels: Hotel[] = [
     id: "gumaan-resort-skardu",
     name: "Gumaan Resort Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/81/810/81067/81067a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     seasons: {
       peak: "June - September",
       off: "September - December",
@@ -270,7 +270,7 @@ export const hotels: Hotel[] = [
     id: "rockview-hotel-skardu",
     name: "Rockview Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/82/820/82078/82078a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard", price: 5000 },
     ],
@@ -279,7 +279,7 @@ export const hotels: Hotel[] = [
     id: "mountain-view-hotel-skardu",
     name: "Mountain View Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/83/830/83089/83089a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard", price: 5000 },
     ],
@@ -288,7 +288,7 @@ export const hotels: Hotel[] = [
     id: "dream-land-hotel-skardu",
     name: "Dream Land Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/84/840/84090/84090a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard", price: 5000 },
     ],
@@ -297,7 +297,7 @@ export const hotels: Hotel[] = [
     id: "abbashah-hotel-skardu",
     name: "Abbashah Hotel Skardu",
     city: "Skardu",
-    image: "https://images.booking.com/data2/Hotel/85/850/85091/85091a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard", price: 5000 },
     ],
@@ -318,7 +318,7 @@ export const hotels: Hotel[] = [
     id: "mulberry-hotel-hunza",
     name: "Mulberry Hotel Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/86/860/86002/86002a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Deluxe", price: 16500 },
       { name: "Executive", price: 19500 },
@@ -329,7 +329,7 @@ export const hotels: Hotel[] = [
     id: "hermes-hotel-hunza",
     name: "Hermes Hotel Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/87/870/87003/87003a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard", price: 8500 },
       { name: "Deluxe", price: 13500 },
@@ -339,7 +339,7 @@ export const hotels: Hotel[] = [
     id: "offto-resort-hunza",
     name: "Offto Resort Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/88/880/88004/88004a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     seasons: {
       low: "Jan - May, Oct - Dec",
       high: "June - September",
@@ -377,7 +377,7 @@ export const hotels: Hotel[] = [
     id: "farme-resort-hunza",
     name: "Farme Resort Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/89/890/89005/89005a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard Room (Double)", double: 12000 },
       { name: "Standard Room (Triple)", triple: 14000 },
@@ -400,7 +400,7 @@ export const hotels: Hotel[] = [
     id: "qayam-hotels-hunza",
     name: "Qayam Hotels Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/90/900/90006/90006a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       {
         name: "Standard (Double)",
@@ -433,7 +433,7 @@ export const hotels: Hotel[] = [
     id: "the-consorts-resort-hunza",
     name: "The Consorts Resort Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/91/910/91007/91007a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Deluxe", price: 25000 },
       { name: "Contemporary With Balcony", price: 35000 },
@@ -444,7 +444,7 @@ export const hotels: Hotel[] = [
     id: "al-barakaat-hotel-hunza",
     name: "Al-Barakaat Hotel Hunza",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/92/920/92008/92008a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     seasons: {
       low: "May",
     },
@@ -459,7 +459,7 @@ export const hotels: Hotel[] = [
     id: "hunza-bliss-hunza",
     name: "Hunza Bliss",
     city: "Hunza",
-    image: "https://images.booking.com/data2/Hotel/93/930/93009/93009a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
       { name: "Standard Room (1 Master + 1 Sofa Bed)", price: 8000 },
       { name: "Standard Triple (1 Master + 1 Single Bed)", price: 8500 },
@@ -557,9 +557,9 @@ export const hotels: Hotel[] = [
     id: "sun-rise-hotel-chilas",
     name: "Sun Rise Hotel Chilas",
     city: "Chilas",
-    image: "https://images.booking.com/data2/Hotel/94/940/94010/94010a_z.jpg",
+    image: "/images/editorial/editorial-2.webp",
     rooms: [
-      { name: "Standard Room", price: 5000, image: "https://images.booking.com/data2/Hotel/94/940/94010/94010_431_z.jpg" },
+      { name: "Standard Room", price: 5000, image: "/images/editorial/editorial-2.webp" },
     ],
   },
   {
@@ -1665,6 +1665,15 @@ export const hotels: Hotel[] = [
     ],
   },
 ];
+
+export const hotels: Hotel[] = rawHotels.map((hotel) => ({
+  ...hotel,
+  image: hotel.image?.includes("images.booking.com") ? undefined : hotel.image,
+  rooms: hotel.rooms.map((room) => ({
+    ...room,
+    image: room.image?.includes("images.booking.com") ? undefined : room.image,
+  })),
+}));
 
 const hotelCityAliases: Record<string, string> = {
   "Malam Jabba": "Swat",

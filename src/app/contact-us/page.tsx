@@ -89,7 +89,7 @@ export default async function ContactUsPage({ searchParams }: ContactUsPageProps
               href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
               className="group rounded-2xl border border-white/10 bg-black/20 p-4 transition hover:border-[#FCC000]/45 hover:bg-black/30 sm:p-5"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Call us</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Primary phone</span>
               <span className="mt-1 block break-words text-base font-semibold text-white transition group-hover:text-[#FCC000]">{siteConfig.phone}</span>
             </a>
             <a

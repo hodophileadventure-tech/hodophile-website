@@ -74,7 +74,7 @@ export default function AboutUsPage() {
             "name": "How much advance payment is normal for a tour in Pakistan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Advance amounts vary by operator, season and package. Many companies take a partial payment to confirm hotels and transport. Always ask for the payment schedule in writing, pay to a business account where possible and keep every receipt.",
+              "text":               "For Hodophile private trips, 100% advance confirms the booking. For group trips, 50% advance confirms the booking. Always review the written quotation, pay to the company account, and keep every receipt.",
             },
           },
           {
@@ -225,7 +225,7 @@ export default function AboutUsPage() {
                   From transportation and accommodation to itinerary planning and on-ground support, we manage every aspect of your trip so you can travel with complete peace of mind. Whether you are traveling solo, with family, on your honeymoon, as part of a corporate group, or with friends, our experienced team provides personalized solutions tailored to your needs.
                 </p>
                 <p>
-                  Driven by professionalism, transparency, and 24/7 customer support, Hodophile Adventures has earned the trust of travelers seeking reliable and affordable travel experiences.
+                  Driven by professionalism, transparency, and responsive planning support, Hodophile Adventures works to keep each journey clear and reliable.
                 </p>
                 <p className="italic text-stone-600">Take memories, leave footprints.</p>
               </div>
@@ -364,7 +364,7 @@ export default function AboutUsPage() {
                   <h4 className="font-semibold text-stone-900">Pakistan&apos;s First Travel Rewards Program</h4>
                 </div>
                 <p className="mb-3">
-                  We are proud to introduce Pakistan&apos;s first-ever Travel Rewards Program, designed to reward our valued travelers for choosing Hodophile Adventures.
+                  We offer a Travel Rewards Program for returning travelers choosing Hodophile Adventures.
                 </p>
                 <p>
                   After completing your first tour, you become eligible for exclusive benefits, exciting gifts, and special discounts on future adventures. The more you travel with us, the more rewards you unlock—making every journey more memorable and rewarding.
