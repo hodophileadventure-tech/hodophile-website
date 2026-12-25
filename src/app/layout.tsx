@@ -7,7 +7,9 @@ import { SitePopups } from "@/components/site-popups";
 import { JsonLd } from "@/components/JsonLd";
 
 const GA_TRACKING_ID =
-  process.env.NEXT_PUBLIC_GA_TRACKING_ID || process.env.NEXT_PUBLIC_GA_ID;
+  process.env.NEXT_PUBLIC_GA_TRACKING_ID ||
+  process.env.NEXT_PUBLIC_GA_ID ||
+  "G-FL45WCJF8L";
 const GOOGLE_TAG_MANAGER_ID =
   process.env.NEXT_PUBLIC_GTM_ID || "GTM-KTZ7XWNS";
 const FACEBOOK_PIXEL_ID =
