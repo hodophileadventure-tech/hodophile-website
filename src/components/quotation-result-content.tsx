@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { routes } from "@/lib/data/routes";
 import { formatPKR } from "@/lib/currency";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 import type { CustomCityHotelStay } from "@/lib/data/custom-city-stays";
-import { decodeBase64Json } from "@/lib/base64-json";
+import { loadQuotationSession } from "@/lib/quotation-session";
 
 interface QuotationDisplayData {
   routeId?: string;
@@ -35,8 +35,8 @@ interface QuotationDisplayData {
   kids?: number;
   perPersonCost?: number;
   totalCost?: number;
-  hotelCost?: number;
-  breakfastCost?: number;
+  hasAccommodation?: boolean;
+  leadSaved?: boolean;
   promotion?: {
     code: string;
     discountPercent: number;
@@ -57,7 +57,6 @@ interface QuotationDisplayData {
 }
 
 export function QuotationResultContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [quotation, setQuotation] = useState<QuotationDisplayData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -68,12 +67,11 @@ export function QuotationResultContent() {
     const loadQuotation = async () => {
       let isAirQuote = false;
       try {
-        const quotationData = searchParams.get("data");
-        if (!quotationData) {
+        const decoded = loadQuotationSession<QuotationDisplayData>();
+        if (!decoded) {
           router.push("/make-my-trip");
           return;
         }
-        const decoded = decodeBase64Json(quotationData) as QuotationDisplayData;
         const quoteNumber = decoded.quoteNumber || `Q${Date.now().toString().slice(-6)}`;
         isAirQuote = decoded.travelMode === "air";
         const requiresServerCalculation =
@@ -142,7 +140,7 @@ export function QuotationResultContent() {
     return () => {
       isCurrent = false;
     };
-  }, [searchParams, router]);
+  }, [router]);
 
   if (loading) {
     return (
@@ -212,7 +210,7 @@ export function QuotationResultContent() {
     ...(jeepRideNames.length > 0
       ? [`Jeep ride${jeepRideNames.length === 1 ? "" : "s"}: ${jeepRideNames.join(", ")}`]
       : []),
-    ...(quotation.hotelCost && quotation.hotelCost > 0 ? ["Hotel accommodation"] : []),
+    ...(quotation.hasAccommodation ? ["Hotel accommodation"] : []),
   ];
 
   const handleWhatsApp = () => {
@@ -277,7 +275,7 @@ export function QuotationResultContent() {
                   <strong>{routeName}</strong>
                   <div className="quotation-notes">
                     <strong>NOTES:</strong>
-                    {quotation.hotelCost && quotation.hotelCost > 0 ? (
+                    {quotation.hasAccommodation ? (
                       <p>Accommodation Type: {quotation.details?.accommodationType || quotation.details?.roomType || quotation.roomType || "To be confirmed"}</p>
                     ) : null}
                     <p>Transportation Type: {quotation.details?.vehicle || quotation.vehicleName || "To be confirmed"}</p>
@@ -325,6 +323,11 @@ export function QuotationResultContent() {
           <span>{siteConfig.location}</span>
         </footer>
 
+        {quotation.leadSaved === false ? (
+          <p role="status" className="quotation-notice">
+            We could not send this request to our team automatically. Please tap &ldquo;Share on WhatsApp&rdquo; so we can follow up.
+          </p>
+        ) : null}
         <div className="quotation-actions">
           <button
             onClick={() => window.print()}

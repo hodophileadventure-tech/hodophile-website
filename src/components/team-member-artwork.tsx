@@ -172,7 +172,7 @@ export function TeamMemberArtwork({
 
         p {
           margin: 0.55rem 0 0;
-          color: #fcc000;
+          color: #7a5a00;
           font-size: 0.66rem;
           font-weight: 800;
           letter-spacing: 0.13em;

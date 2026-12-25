@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
+import { deliverLead } from "@/lib/lead-delivery";
 
 const GOOGLE_MIQAT_LEADS_SCRIPT_URL =
   process.env.GOOGLE_MIQAT_LEADS_SCRIPT_URL ||
@@ -30,14 +31,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please provide a valid name and phone number." }, { status: 400 });
     }
 
-    if (!GOOGLE_MIQAT_LEADS_SCRIPT_URL) {
-      console.error("MIQAT lead script URL is not configured on the server");
-      return NextResponse.json(
-        { error: "MIQAT lead script URL is not configured on the server" },
-        { status: 500 }
-      );
-    }
-
     const payload = {
       action: "addLead",
       data: {
@@ -47,27 +40,17 @@ export async function POST(request: NextRequest) {
       },
     };
 
-    const response = await fetch(GOOGLE_MIQAT_LEADS_SCRIPT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
+    const received = await deliverLead(GOOGLE_MIQAT_LEADS_SCRIPT_URL, payload, {
+      name: String(body.name),
+      phone: body.phone,
+      adultsCount: Number(body.adults) || undefined,
+      kidsCount: (Number(body.children) || 0) + (Number(body.infants) || 0),
+      message: typeof body.message === "string" ? body.message.slice(0, 3000) : undefined,
+      source: "miqat-booking",
+      details: payload.data,
     });
-
-    const responseText = await response.text();
-    if (!response.ok) {
-      console.error("MIQAT lead service failed:", response.status);
-      return NextResponse.json({ error: "Unable to submit the MIQAT request." }, { status: 500 });
-    }
-
-    try {
-      const result = JSON.parse(responseText);
-      if (result?.success === false) {
-        return NextResponse.json({ error: "Unable to submit the MIQAT request." }, { status: 502 });
-      }
-    } catch {
-      // Some Apps Script deployments return an empty or non-JSON success body.
+    if (!received) {
+      return NextResponse.json({ error: "Unable to submit the MIQAT request. Please try again or contact us on WhatsApp." }, { status: 502 });
     }
 
     return NextResponse.json({ success: true, message: "MIQAT lead submitted successfully" }, { status: 201 });

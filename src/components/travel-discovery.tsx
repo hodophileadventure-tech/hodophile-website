@@ -274,22 +274,21 @@ function RouteCard({
       imageAlt={packageItem.title}
       imageSizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
       imageHeight="aspect-[16/10]"
-      badge="Departure city"
       counter={matchScore !== undefined ? `${matchScore}% match` : undefined}
       eyebrow={`${packageItem.duration}${packageItem.pace ? ` · ${packageItem.pace} pace` : ""}`}
       title={packageItem.title}
       bodyClassName="p-4 sm:p-5"
     >
         <div className="mt-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Why you’ll love it</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">Why you’ll love it</p>
           <p className="mt-1 line-clamp-2 text-sm leading-6 text-stone-600">{packageItem.summary}</p>
         </div>
         {packageItem.routeHighlights.length ? (
           <div className="mt-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">Trip highlights</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">Trip highlights</p>
             <ul className="mt-1 flex flex-wrap gap-1.5">
               {packageItem.routeHighlights.slice(0, 3).map((highlight) => (
-                <li key={`${packageItem.id}-${highlight}`} className="rounded-full border border-stone-300 bg-[#fffaf0] px-2.5 py-1 text-[11px] font-medium text-stone-700">
+                <li key={`${packageItem.id}-${highlight}`} className="rounded-full border border-stone-300 bg-[#fffaf0] px-2.5 py-1 text-xs font-medium text-stone-700">
                   <span aria-hidden="true" className="mr-1 text-[#806000]">✦</span>{highlight}
                 </li>
               ))}
@@ -298,7 +297,7 @@ function RouteCard({
         ) : null}
         {relatedContext ? (
           <div className="mt-3 border-l border-[#fcc000] pl-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">Related to {relatedContext.savedTripTitle}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Related to {relatedContext.savedTripTitle}</p>
             {relatedContext.reasons.length ? (
               <ul className="mt-1 space-y-0.5 text-xs leading-5 text-stone-600">
                 {relatedContext.reasons.map((reason) => <li key={`${packageItem.id}-${reason}`}>{reason}</li>)}
@@ -309,7 +308,7 @@ function RouteCard({
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-stone-300 pt-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
+            <p className="text-xs uppercase tracking-[0.18em] text-stone-500">
               {packageItem.listedPriceNote ?? packageItem.packagePrice?.label ?? (packageItem.pricePerPerson === undefined && packageItem.listedPricePerPerson === undefined ? "Pricing" : "From")}
             </p>
             <p className="mt-1 text-xl font-semibold text-[#806000]">{priceText}</p>
@@ -318,7 +317,7 @@ function RouteCard({
             ) : null}
           </div>
           <span className="max-w-[48%] text-right text-xs leading-5 text-stone-600">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500">Best for</span>
+            <span className="block text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Best for</span>
             <span className="font-semibold text-stone-800">{packageItem.bestFor ?? "Not specified"}</span>
           </span>
         </div>
@@ -394,7 +393,7 @@ function TripMatchPanel({
     <section className="theme-preserve-dark mt-8 overflow-hidden rounded-[2rem] border border-[#e5d8b8] bg-[#fff8e8] p-5 text-stone-900 shadow-[0_24px_70px_rgba(50,40,10,0.12)] sm:p-7 lg:p-8" aria-labelledby="trip-match-heading">
       <div className="flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#d8b84b] bg-[#fff0bf] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#654d00]">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#d8b84b] bg-[#fff0bf] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#654d00]">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#a17b00]" />
             Five-step guide
           </p>
@@ -440,7 +439,7 @@ function TripMatchPanel({
                     <button key={option.value} type="button" aria-pressed={selected} onClick={() => toggleMood(option.value)} className={`min-h-[4.5rem] rounded-2xl border p-3 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a17b00] ${selected ? "border-[#b78f08] bg-[#fff1bd] text-stone-950 shadow-[0_4px_14px_rgba(161,123,0,0.12)]" : "border-stone-200 bg-[#fffdf8] text-stone-800 hover:border-[#c4a43a] hover:bg-[#fff8e5]"}`}>
                       <span className="flex items-center justify-between gap-2 text-sm font-semibold">
                         <span className="flex items-center gap-2"><span aria-hidden="true" className="text-base text-[#806000]">{option.icon}</span>{option.label}</span>
-                        <span aria-hidden="true" className={`flex h-5 w-5 items-center justify-center rounded-full border text-[10px] ${selected ? "border-[#a17b00] bg-[#fcc000] text-stone-950" : "border-stone-300 text-transparent"}`}>✓</span>
+                        <span aria-hidden="true" className={`flex h-5 w-5 items-center justify-center rounded-full border text-xs ${selected ? "border-[#a17b00] bg-[#fcc000] text-stone-950" : "border-stone-300 text-transparent"}`}>✓</span>
                       </span>
                       <span className="mt-1 block text-xs text-stone-600">{option.description}</span>
                     </button>
@@ -719,17 +718,17 @@ export function TravelDiscoveryCatalog() {
     <section id="tour-discovery" className="relative isolate scroll-mt-20 overflow-hidden bg-[#0b0b0b] text-white">
       <div className="pointer-events-none absolute -left-48 top-12 h-[34rem] w-[34rem] rounded-full bg-[#FCC000]/[0.07] blur-3xl" />
       <div className="pointer-events-none absolute -right-48 top-[38%] h-[38rem] w-[38rem] rounded-full bg-[#b47b12]/[0.09] blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-      <div className="relative flex flex-wrap items-end justify-between gap-4 border-y border-[#FCC000]/25 py-8 sm:py-10">
+      <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-14 lg:py-12">
+      <div className="relative flex flex-wrap items-end justify-between gap-4 border-y border-[#FCC000]/25 py-5 sm:py-7">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FCC000]/65 to-transparent" />
         <div>
-          <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
             <span className="h-px w-8 bg-[#FCC000]" />
-            TRIP MATCH
+            All journeys
           </p>
-          <h2 className="mt-5 max-w-3xl font-[var(--font-display)] text-5xl leading-[0.98] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">Not sure where to go?</h2>
+          <h2 className="mt-3 max-w-3xl font-[var(--font-display)] text-3xl leading-tight tracking-[-0.025em] text-white sm:text-4xl">Choose your journey</h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-white/65">
-            Tell us how you want to travel. We&apos;ll find the journeys that fit you.
+            Search by place, or open “Help me choose” for a few quick suggestions.
           </p>
         </div>
         <div className="flex items-center gap-3 text-sm font-medium text-white/75">
@@ -740,17 +739,9 @@ export function TravelDiscoveryCatalog() {
         </div>
       </div>
 
-        <TripMatchPanel
-          journeys={packageList}
-          answers={tripMatchAnswers}
-          onAnswersChange={setTripMatchAnswers}
-          isComplete={tripMatchComplete}
-          onComplete={setTripMatchComplete}
-        />
-
       <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px_220px]">
         <label className="rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-3 transition focus-within:border-[#FCC000]/55">
-          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Where do you want to go?</span>
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-white/55">Where do you want to go?</span>
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -760,7 +751,7 @@ export function TravelDiscoveryCatalog() {
         </label>
 
         <label className="rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-3 transition focus-within:border-[#FCC000]/55">
-          <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Duration</span>
+          <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-white/55">Duration</span>
           <select
             value={duration}
             onChange={(event) => setDuration(event.target.value as DurationFilter)}
@@ -775,7 +766,7 @@ export function TravelDiscoveryCatalog() {
         </label>
 
         <label className="rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-3 transition focus-within:border-[#FCC000]/55">
-          <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Sort journeys</span>
+          <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-white/55">Sort journeys</span>
           <select value={sort} onChange={(event) => setSort(event.target.value as SortOption)} className="w-full border-0 bg-transparent px-1 py-2 text-sm text-white focus:outline-none">
             <option value="recommended">Catalog order</option>
             <option value="price-low">Price: low to high</option>
@@ -784,9 +775,12 @@ export function TravelDiscoveryCatalog() {
         </label>
       </div>
 
+      <div className="mt-4 grid gap-3">
+        <details className="rounded-[1.4rem] border border-white/15 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold text-white">More filters: style, region and budget</summary>
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr_1fr]">
         <div id="adventure-tours">
-          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Travel style</span>
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-white/55">Travel style</span>
           <div className="flex flex-wrap gap-2">
             {([
               ["all", "All styles"],
@@ -803,7 +797,7 @@ export function TravelDiscoveryCatalog() {
         </div>
 
         <div>
-          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Region</span>
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-white/55">Region</span>
           <div className="flex flex-wrap gap-2">
             {(["all", "northern", "southern"] as const).map((option) => (
               <button key={option} type="button" onClick={() => setRegion(option)} aria-pressed={region === option} className={`rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.15em] transition ${region === option ? "bg-[#FCC000] text-stone-950" : "border border-white/15 bg-white/[0.04] text-white/75 hover:border-[#FCC000]/60 hover:text-white"}`}>
@@ -814,24 +808,36 @@ export function TravelDiscoveryCatalog() {
         </div>
 
         <fieldset>
-          <legend className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Budget · PKR</legend>
+          <legend className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/55">Budget · PKR</legend>
           <div className="grid grid-cols-2 gap-2">
-            <label className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] uppercase tracking-[0.12em] text-white/55">
+            <label className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs uppercase tracking-[0.12em] text-white/55">
               Min
               <input type="number" min="0" step="5000" value={minimumBudget} onChange={(event) => setMinimumBudget(event.target.value)} placeholder="Any" className="mt-1 block w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35" />
             </label>
-            <label className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] uppercase tracking-[0.12em] text-white/55">
+            <label className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs uppercase tracking-[0.12em] text-white/55">
               Max
               <input type="number" min="0" step="5000" value={maximumBudget} onChange={(event) => setMaximumBudget(event.target.value)} placeholder="Any" className="mt-1 block w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35" />
             </label>
           </div>
         </fieldset>
       </div>
-
+        </details>
+        <details className="rounded-[1.4rem] border border-white/15 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold text-white">Help me choose a journey</summary>
+        <TripMatchPanel
+          journeys={packageList}
+          answers={tripMatchAnswers}
+          onAnswersChange={setTripMatchAnswers}
+          isComplete={tripMatchComplete}
+          onComplete={setTripMatchComplete}
+        />
+        </details>
+        <details className="rounded-[1.4rem] border border-white/15 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold text-white">Compare journeys side by side</summary>
       <div className="mt-7 rounded-[1.8rem] border border-[#28251c] bg-[radial-gradient(circle_at_top_right,_rgba(252,192,0,0.2),_transparent_32%),linear-gradient(135deg,_#171714,_#29271f)] p-5 text-white shadow-[0_24px_55px_rgba(20,18,12,0.18)] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#ffd84d]">Quick compare</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#ffd84d]">Quick compare</p>
             <h3 className="mt-1 font-serif text-2xl text-white">Build your side-by-side shortlist</h3>
             <p className="mt-1 text-sm text-white/65">Select up to four journeys to compare the details that matter.</p>
           </div>
@@ -847,7 +853,7 @@ export function TravelDiscoveryCatalog() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {quickCompareSelection.map((selectedId, index) => (
             <label key={`quick-compare-${index}`} className="rounded-2xl border border-white/15 bg-white/[0.07] p-3">
-              <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#ffd84d]">Journey {index + 1}</span>
+              <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-[#ffd84d]">Journey {index + 1}</span>
               <select
                 value={selectedId}
                 onChange={(event) => {
@@ -881,12 +887,14 @@ export function TravelDiscoveryCatalog() {
           </Link>
         </div>
       </div>
+        </details>
+      </div>
 
       {comparePackages.length > 0 && (
         <div className="mt-7 rounded-[1.6rem] border border-white/10 bg-[linear-gradient(130deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)_55%,rgba(252,192,0,0.06))] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FCC000]">Comparison tray</p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FCC000]">Comparison tray</p>
               <h3 className="mt-1 text-lg font-semibold text-white">Selected for side-by-side comparison</h3>
               <p className="mt-1 text-xs text-white/55">Up to four journeys. Remove one to make room for another.</p>
             </div>
@@ -965,7 +973,7 @@ export function TravelDiscoveryCatalog() {
     {savedPackages.length >= 2 ? (
       <div className="fixed inset-x-3 bottom-24 z-40 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FCC000]/30 bg-stone-950/95 px-4 py-3 text-white shadow-[0_14px_50px_rgba(0,0,0,0.45)] backdrop-blur sm:inset-x-6 sm:px-5" role="region" aria-label="Saved trip shortlist">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FCC000]">Your shortlist</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FCC000]">Your shortlist</p>
           <p className="mt-1 text-xs text-white/70">{savedPackages.length} journeys saved · compare up to {MAX_COMPARE_ITEMS}</p>
         </div>
         <div className="flex items-center gap-3">
@@ -1070,7 +1078,7 @@ export function AdventureToursCatalog() {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="rounded-2xl border border-stone-200 bg-white p-3 lg:col-span-2">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Search tours</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Search tours</span>
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -1079,7 +1087,7 @@ export function AdventureToursCatalog() {
             />
           </label>
           <label className="rounded-2xl border border-stone-200 bg-white p-3">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Duration</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Duration</span>
             <select value={duration} onChange={(event) => setDuration(event.target.value as DurationFilter)} className="w-full bg-transparent text-sm text-stone-900 outline-none">
               <option value="all">Any duration</option>
               <option value="weekend">Weekend</option>
@@ -1089,7 +1097,7 @@ export function AdventureToursCatalog() {
             </select>
           </label>
           <label className="rounded-2xl border border-stone-200 bg-white p-3">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Region</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Region</span>
             <select value={region} onChange={(event) => setRegion(event.target.value as RegionFilter)} className="w-full bg-transparent text-sm text-stone-900 outline-none">
               <option value="all">All regions</option>
               <option value="northern">Northern</option>
@@ -1097,7 +1105,7 @@ export function AdventureToursCatalog() {
             </select>
           </label>
           <label className="rounded-2xl border border-stone-200 bg-white p-3">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Sort tours</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Sort tours</span>
             <select value={sort} onChange={(event) => setSort(event.target.value as SortOption)} className="w-full bg-transparent text-sm text-stone-900 outline-none">
               <option value="recommended">Catalog order</option>
               <option value="price-low">Price: low to high</option>
@@ -1105,11 +1113,11 @@ export function AdventureToursCatalog() {
             </select>
           </label>
           <label className="rounded-2xl border border-stone-200 bg-white p-3">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Min. price · PKR</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Min. price · PKR</span>
             <input type="number" min="0" step="5000" value={minimumBudget} onChange={(event) => setMinimumBudget(event.target.value)} placeholder="Any" className="w-full bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400" />
           </label>
           <label className="rounded-2xl border border-stone-200 bg-white p-3">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Max. price · PKR</span>
+            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Max. price · PKR</span>
             <input type="number" min="0" step="5000" value={maximumBudget} onChange={(event) => setMaximumBudget(event.target.value)} placeholder="Any" className="w-full bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400" />
           </label>
         </div>
@@ -1219,7 +1227,7 @@ export function CompareTripsClient() {
   if (comparePackages.length === 0) {
     return (
       <div className="relative overflow-hidden rounded-[2rem] border border-stone-800 bg-[radial-gradient(circle_at_top_right,_rgba(252,192,0,0.23),_transparent_36%),linear-gradient(135deg,_#11110f,_#29271f)] p-8 text-center shadow-[0_24px_60px_rgba(20,18,12,0.2)]">
-        <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#ffd84d]">Your shortlist, side by side</p>
+        <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#ffd84d]">Your shortlist, side by side</p>
         <p className="mt-3 font-serif text-3xl text-white">Choose the journey that feels right.</p>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/70">Choose up to four trips to compare their stops, time away, starting price, and travel style side by side.</p>
         <Link href="/tours" className="mt-6 inline-flex items-center justify-center rounded-full bg-[#fcc000] px-5 py-3 text-sm font-bold text-stone-950 transition hover:bg-[#ffd84d]">
@@ -1233,7 +1241,7 @@ export function CompareTripsClient() {
     <div className="overflow-hidden rounded-[2rem] border border-[#e4d6a8] bg-[linear-gradient(180deg,_#fffdf7,_#f5f1e7)] p-4 shadow-[0_28px_70px_rgba(45,36,12,0.12)] sm:p-6 md:p-8">
       <div className="relative -mx-4 -mt-4 flex flex-wrap items-end justify-between gap-4 overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_right,_rgba(252,192,0,0.25),_transparent_32%),linear-gradient(120deg,_#11110f,_#28261f)] px-5 py-7 sm:-mx-6 sm:-mt-6 sm:px-7 md:-mx-8 md:-mt-8 md:px-9 md:py-9">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#ffd84d]">The journey edit</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#ffd84d]">The journey edit</p>
           <h1 className="mt-3 font-serif text-4xl text-white sm:text-5xl">Compare journeys</h1>
           <p className="mt-2 text-sm text-white/70">Compare {comparePackages.length} selected {comparePackages.length === 1 ? "journey" : "journeys"} on the details that shape your trip.</p>
         </div>
@@ -1245,7 +1253,7 @@ export function CompareTripsClient() {
       <section className="mt-7 rounded-[1.7rem] border border-[#e8d99f] bg-[radial-gradient(circle_at_top_right,_rgba(252,192,0,0.12),_transparent_35%),#fffdf7] p-5 sm:p-6" aria-labelledby="compare-fit-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#806000]">Made for your plans</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#806000]">Made for your plans</p>
             <h2 id="compare-fit-heading" className="mt-2 font-serif text-3xl text-stone-950">Your trip fit</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
               Fit uses only preferences you select here. Preferences are not saved, and listed package prices may differ from a custom quotation.
@@ -1336,7 +1344,7 @@ export function CompareTripsClient() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {fitResults.map(({ packageItem, result }) => (
               <article key={packageItem.id} className="border-l-2 border-[#fcc000] bg-white p-4">
-                <h3 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6b00]">{packageItem.title}</h3>
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#8b6b00]">{packageItem.title}</h3>
                 <p className="mt-2 text-2xl font-semibold text-stone-950">{result.score}% match</p>
                 <p className="mt-1 text-sm text-stone-600">{result.summary}</p>
                 <ul className="mt-4 space-y-3">
@@ -1359,7 +1367,7 @@ export function CompareTripsClient() {
       <section className="mt-8 overflow-hidden rounded-[1.7rem] border border-stone-200 bg-white/80 p-4 sm:p-6" aria-labelledby="objective-comparison-heading">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5">
           <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#806000]">The details, side by side</p>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#806000]">The details, side by side</p>
           <h2 id="objective-comparison-heading" className="mt-2 font-serif text-3xl text-stone-950">Compare the journey details</h2>
           <p className="mt-2 text-sm leading-6 text-stone-600">
             Listed per-person package prices are shown here. A custom quotation is calculated separately and may vary with dates, group size, transport, and accommodation.
@@ -1374,18 +1382,18 @@ export function CompareTripsClient() {
           <caption className="sr-only">Objective package details for the selected journeys</caption>
           <thead>
             <tr>
-              <th className="sticky left-0 z-20 min-w-[145px] bg-white pr-3 text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 sm:min-w-[180px] sm:pr-4">Journey</th>
+              <th className="sticky left-0 z-20 min-w-[145px] bg-white pr-3 text-xs font-bold uppercase tracking-[0.2em] text-stone-500 sm:min-w-[180px] sm:pr-4">Journey</th>
               {comparePackages.map((packageItem) => (
                 <th key={packageItem.id} className="min-w-[220px] pr-4 align-top">
                   <div className="overflow-hidden rounded-[1.3rem] border border-[#e8dbb6] bg-[linear-gradient(155deg,_#fffdf7,_#f5f0e1)] p-3 shadow-[0_12px_28px_rgba(50,40,10,0.08)] sm:p-4">
                     <div className="relative mb-2 h-24 overflow-hidden rounded-xl bg-stone-200">
                       <Image src={packageItem.image ?? "/images/package-cards/images__destinations__swat-hd.webp"} alt="" fill sizes="(max-width: 768px) 70vw, 220px" className="object-cover" />
                     </div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500">Journey {comparePackages.indexOf(packageItem) + 1}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-stone-500">Journey {comparePackages.indexOf(packageItem) + 1}</p>
                     <p className="font-serif text-lg leading-tight text-stone-950">{packageItem.title}</p>
                     <p className="mt-2 text-xs uppercase tracking-[0.18em] text-stone-500">{packageItem.duration} · {packageItem.pace ?? "Pace to confirm"}</p>
                     <p className="mt-3 text-xl font-bold text-[#806000]">{listedPrice(packageItem)}</p>
-                    <button type="button" onClick={() => removeComparedPackage(packageItem.id)} className="mt-3 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-stone-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700">Remove journey</button>
+                    <button type="button" onClick={() => removeComparedPackage(packageItem.id)} className="mt-3 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-stone-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700">Remove journey</button>
                   </div>
                 </th>
               ))}
@@ -1452,7 +1460,7 @@ export function CompareTripsClient() {
 
       <section className="mt-6 rounded-[1.5rem] border border-[#e8d99f] bg-[linear-gradient(135deg,_#fffdf7,_#f8f3e4)] p-4 sm:p-6" aria-labelledby="compare-itineraries-heading">
         <div className="border-b border-[#e8d99f] pb-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#806000]">Plan each day</p>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#806000]">Plan each day</p>
           <h2 id="compare-itineraries-heading" className="mt-2 font-serif text-3xl text-stone-950">Day-by-day itineraries</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
             Open any journey to see its daily plan. Itineraries that have not been published yet are marked clearly.
@@ -1484,7 +1492,7 @@ export function CompareTripsClient() {
                   <ol className="grid gap-4 sm:grid-cols-2">
                     {packageItem.itinerary.map((day) => (
                       <li key={`${packageItem.id}-${day.day}`} className="relative border-l-2 border-[#fcc000] pl-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#806000]">{day.day}</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#806000]">{day.day}</p>
                         <p className="mt-1 text-sm font-semibold text-stone-900">{day.title}</p>
                         <p className="mt-1 text-xs leading-5 text-stone-600">{day.description}</p>
                       </li>
@@ -1498,7 +1506,7 @@ export function CompareTripsClient() {
                       <ol className="mt-3 flex flex-wrap gap-2">
                         {packageItem.routeStops.map((stop, stopIndex) => (
                           <li key={`${packageItem.id}-${stop}`} className="inline-flex items-center gap-2 rounded-full border border-[#e8dbb6] bg-white px-3 py-1.5 text-xs font-medium text-stone-700">
-                            <span className="text-[10px] font-bold text-[#806000]">{stopIndex + 1}</span>
+                            <span className="text-xs font-bold text-[#806000]">{stopIndex + 1}</span>
                             {stop}
                           </li>
                         ))}
@@ -1514,7 +1522,7 @@ export function CompareTripsClient() {
 
       {comparisonTakeaways.length ? (
       <section className="mt-5 rounded-[1.5rem] border border-[#e8d99f] bg-[linear-gradient(135deg,_#fffdf7,_#f7f2e3)] p-4 sm:p-5" aria-labelledby="comparison-takeaways-heading">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#806000]">Our take</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#806000]">Our take</p>
         <h2 id="comparison-takeaways-heading" className="mt-1 font-serif text-2xl text-stone-950">A quick way to choose</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {comparisonTakeaways.map((takeaway) => (
@@ -1526,7 +1534,7 @@ export function CompareTripsClient() {
 
       <section className="mt-5 grid gap-3 rounded-[1.5rem] border border-[#e8d99f] bg-[linear-gradient(135deg,_#fffdf7,_#f7f2e3)] p-4 sm:grid-cols-2 sm:p-5" aria-label="Comparison takeaway">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#806000]">Lowest listed starting price</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#806000]">Lowest listed starting price</p>
           <p className="mt-1 text-sm leading-6 text-stone-800">
             {lowestPricedPackage
               ? `${lowestPricedPackage.title} · ${listedPrice(lowestPricedPackage)} per person`
@@ -1535,14 +1543,14 @@ export function CompareTripsClient() {
         </div>
         {shortestPackage ? (
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#806000]">Shortest listed duration</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#806000]">Shortest listed duration</p>
             <p className="mt-1 text-sm leading-6 text-stone-800">{shortestPackage.title} · {shortestPackage.duration}</p>
           </div>
         ) : null}
       </section>
 
       <section className="mt-8 rounded-[1.6rem] bg-[linear-gradient(145deg,_#f5f0df,_#fffdf7)] p-5 sm:p-6" aria-labelledby="fit-explanation-heading">
-        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#806000]">The short version</p>
+        <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#806000]">The short version</p>
         <h2 id="fit-explanation-heading" className="mt-2 font-serif text-3xl text-stone-950">What’s different?</h2>
         {comparePackages.length > 1 ? (
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -1579,7 +1587,7 @@ export function CompareTripsClient() {
                 : `Trip 1 sets the reference: ${packageItem.duration.toLowerCase()} across ${packageItem.routeStops.join(" and ")}, priced ${listedPrice(packageItem)}.`;
               return (
                 <article key={`${packageItem.id}-fit`} className="rounded-[1.35rem] border border-[#e6d8aa] bg-white p-5 shadow-[0_10px_25px_rgba(50,40,10,0.06)]">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#806000]">Journey {index + 1}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#806000]">Journey {index + 1}</p>
                   <h3 className="mt-1 font-serif text-lg text-stone-950">{packageItem.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-stone-600">{description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -1645,7 +1653,7 @@ export function WishlistTripsClient() {
   if (wishlistPackages.length === 0) {
     return (
       <div className="rounded-[2rem] border border-dashed border-stone-300 bg-[radial-gradient(circle_at_top,_rgba(252,192,0,0.08),_rgba(255,255,255,1)_62%)] p-8 text-center shadow-[0_20px_50px_rgba(55,55,48,0.04)]">
-        <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#8b6b00]">Saved</p>
+        <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#8b6b00]">Saved</p>
         <p className="mt-3 text-2xl font-semibold text-stone-950">Your saved trips are empty.</p>
         <p className="mt-3 text-sm text-stone-600">Save routes from the catalog to build a polished shortlist for your next Pakistan adventure.</p>
         <Link href="/tours" className="mt-6 inline-flex items-center justify-center rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black">
@@ -1659,7 +1667,7 @@ export function WishlistTripsClient() {
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8b6b00]">Your shortlist</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8b6b00]">Your shortlist</p>
           <h1 className="mt-2 font-serif text-3xl text-stone-950">My Shortlist</h1>
           <p className="mt-1 text-sm text-stone-600">{wishlistPackages.length} saved {wishlistPackages.length === 1 ? "journey" : "journeys"}</p>
         </div>
@@ -1694,7 +1702,7 @@ export function WishlistTripsClient() {
             </button>
           </div>
           <div className="p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9a7600]">{packageItem.region}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a7600]">{packageItem.region}</p>
             <h2 className="mt-2 font-serif text-2xl text-stone-950">{packageItem.title}</h2>
             <p className="mt-3 text-sm leading-6 text-stone-600">{packageItem.summary}</p>
             <div className="mt-4 flex items-center justify-between border-t border-stone-200 pt-4">
@@ -1711,7 +1719,7 @@ export function WishlistTripsClient() {
       {relatedTrips.length ? (
         <section className="mt-12 border-t border-stone-200 pt-8" aria-labelledby="related-journeys-heading">
           <div className="mb-5 max-w-2xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8b6b00]">Continue exploring</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8b6b00]">Continue exploring</p>
             <h2 id="related-journeys-heading" className="mt-2 font-serif text-3xl text-stone-950">Similar journeys</h2>
             <p className="mt-2 text-sm leading-6 text-stone-600">Related to your saved trips, using shared route details.</p>
           </div>

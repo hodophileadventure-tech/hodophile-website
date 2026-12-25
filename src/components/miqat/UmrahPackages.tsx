@@ -16,7 +16,7 @@ function quoteUrl(pkg: UmrahPackageSummary) {
 function HotelBlock({ city, hotel, distance }: { city: string; hotel: string; distance: string }) {
   return (
     <div className="border-l-2 border-[#FCC000] pl-4">
-      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#777]">{city}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#777]">{city}</p>
       <p className="mt-2 font-medium text-[#111]">{hotel}</p>
       <p className="mt-1 text-sm text-[#666]">{distance === "Shuttle" ? "Shuttle transfer" : distance}</p>
     </div>
@@ -35,7 +35,7 @@ function PackageCard({ pkg }: { pkg: UmrahPackageSummary }) {
       <div className="border-b border-[#ebe8e0] px-5 py-5 sm:px-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#777]">{pkg.originalTier} tier</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#777]">{pkg.originalTier} tier</p>
             <h3 className="miqat-package-name mt-2 font-[var(--font-display)] text-3xl font-bold text-[#FCC000]">{pkg.name}</h3>
           </div>
           <p className="whitespace-nowrap border border-[#d7b200] px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5d4b00]">{pkg.duration} days</p>
@@ -49,14 +49,8 @@ function PackageCard({ pkg }: { pkg: UmrahPackageSummary }) {
       </div>
 
       <div className="mt-auto border-t border-[#ebe8e0] bg-[#f4f1eb] px-5 py-5 sm:px-6">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#777]">Package quote</p>
-            <p className="mt-1 text-xl font-semibold text-[#111]">On request</p>
-          </div>
-          <p className="text-right text-xs leading-5 text-[#666]">5-person to double<br />room options</p>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <p className="text-sm text-[#666]">5-person to double room options</p>
+        <div className="mt-4 flex flex-wrap gap-2">
           <Link href={quoteUrl(pkg)} className="inline-flex items-center justify-center bg-[#FCC000] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100]">
             Quote on request
           </Link>

@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import { QuotationResultContent } from "@/components/quotation-result-content";
 
 export const metadata: Metadata = {
-  title: "Quotation Result",
+  title: brandedTitle("Quotation Result"),
   robots: { index: false, follow: false },
 };
 

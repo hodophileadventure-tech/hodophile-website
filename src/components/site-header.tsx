@@ -148,7 +148,7 @@ export function SiteHeader() {
           <Link
             href={item.href}
             onFocus={openAboutUsMenu}
-            className={`relative inline-flex items-center justify-center gap-1 whitespace-nowrap px-2 py-3 text-[11px] font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
+            className={`relative inline-flex items-center justify-center gap-1 whitespace-nowrap px-2 py-3 text-xs font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
               pathname === item.href
                 ? "text-white"
                 : "text-white/80 hover:text-white"
@@ -198,7 +198,7 @@ export function SiteHeader() {
           <Link
             href={item.href}
             onFocus={openDesktopToursMenu}
-            className={`relative inline-flex items-center justify-center gap-1 whitespace-nowrap px-2 py-3 text-[11px] font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
+            className={`relative inline-flex items-center justify-center gap-1 whitespace-nowrap px-2 py-3 text-xs font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
               pathname === item.href || isToursActive
                 ? "text-white"
                 : "text-white/80 hover:text-white"
@@ -219,7 +219,7 @@ export function SiteHeader() {
           >
             <div className="grid h-[26rem] max-h-[calc(100vh-7rem)] overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_24px_70px_rgba(20,18,12,0.16)] md:grid-cols-[16rem_minmax(0,1fr)]">
               <div className="min-h-0 overflow-y-auto overscroll-contain border-r border-stone-200 bg-stone-50/70 p-4">
-                <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Explore by region</p>
+                <p className="mb-4 px-3 text-xs font-bold uppercase tracking-[0.2em] text-stone-500">Explore by region</p>
                 <div className="grid gap-2">
                   {tourMenu.map((group) => {
                     const isActive = activeTourGroup === group.href;
@@ -249,7 +249,7 @@ export function SiteHeader() {
                     <div key={group.href}>
                       <Link
                         href={group.href}
-                        className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8b6b00] transition hover:text-stone-950"
+                        className="text-xs font-bold uppercase tracking-[0.2em] text-[#8b6b00] transition hover:text-stone-950"
                       >
                         {group.label}
                       </Link>
@@ -313,7 +313,7 @@ export function SiteHeader() {
       <Link
         key={item.href}
         href={item.href}
-        className={`relative inline-flex items-center justify-center whitespace-nowrap px-2 py-3 text-[11px] font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
+        className={`relative inline-flex items-center justify-center whitespace-nowrap px-2 py-3 text-xs font-semibold tracking-wide transition duration-300 xl:px-3 xl:text-xs ${
           pathname === item.href
             ? "text-white"
             : "text-white/80 hover:text-white"
@@ -357,7 +357,7 @@ export function SiteHeader() {
               </div>
             ))}
             <details className="group relative shrink-0">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1 px-2 py-3 text-[11px] font-semibold tracking-wide text-white/80 transition hover:text-white xl:px-3 xl:text-xs [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1 px-2 py-3 text-xs font-semibold tracking-wide text-white/80 transition hover:text-white xl:px-3 xl:text-xs [&::-webkit-details-marker]:hidden">
                 More
                 <svg viewBox="0 0 20 20" className="h-3 w-3 fill-current transition-transform group-open:rotate-180" aria-hidden="true">
                   <path d="M5.8 7.5 10 11.7l4.2-4.2 1.4 1.4L10 14.5 4.4 8.9z" />
@@ -405,7 +405,7 @@ export function SiteHeader() {
                 setToursOpen(false);
                 setMobileOpen((prev) => !prev);
               }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition duration-300 hover:border-[#fcc000] hover:text-[#fcc000] xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-900/25 bg-white text-stone-950 transition duration-300 hover:border-stone-950 xl:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label="Toggle navigation menu"

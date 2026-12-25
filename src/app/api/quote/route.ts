@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { calculateQuotation, type QuotationInput } from "@/lib/pricingEngine";
+import { toCustomerQuotation } from "@/lib/customer-quotation";
+import { saveLeadToDatabase } from "@/lib/lead-delivery";
 import { getVehicleRate } from "@/lib/data/vehicleRates";
 import { sendWhatsAppNotification, logQuotationNotification } from "@/lib/whatsapp";
 import { saveQuotationToSheet } from "@/lib/googleSheets";
@@ -426,7 +428,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Save the quotation and notify the team independently.
-    const [sheetSaveResult, whatsappResult] = await Promise.all([
+    const [sheetSaveResult, whatsappResult, leadStored] = await Promise.all([
       saveQuotationToSheet({
         customerName: body.customerName,
         customerPhone: body.customerPhone,
@@ -476,7 +478,27 @@ export async function POST(request: NextRequest) {
         promotion: quotation.promotion,
         travelMode: body.travelMode,
       }),
+      saveLeadToDatabase({
+        name: body.customerName,
+        phone: body.customerPhone,
+        route: quotation.details.route,
+        vehicle: quotation.details.vehicle,
+        hotel: quotation.details.hotel,
+        rooms: body.numberOfRooms,
+        adultsCount: body.adults,
+        kidsCount: body.kids || 0,
+        totalPrice: Math.round(quotation.totalCost),
+        source: "make-my-trip",
+        details: {
+          tripDate: body.tripDate,
+          startingPoint: body.startingPoint,
+          travelMode: body.travelMode || "road",
+          roomType: quotation.details.roomType,
+          jeepAddons: body.jeepAddons,
+        },
+      }),
     ]);
+    const leadSaved = sheetSaveResult.success || whatsappResult.success || leadStored;
 
     if (!sheetSaveResult.success) {
       console.warn("Unable to save lead in Google Sheets.", sheetSaveResult.error);
@@ -484,22 +506,8 @@ export async function POST(request: NextRequest) {
       // This is especially important when production env vars are not configured.
     }
 
-    // TODO: Save lead to database (once Prisma is set up)
-    // const lead = await db.lead.create({
-    //   data: {
-    //     name: body.customerName,
-    //     phone: body.customerPhone,
-    //     route: quotation.details.route,
-    //     vehicle: quotation.details.vehicle,
-    //     hotel: quotation.details.hotel,
-    //     rooms: body.numberOfRooms,
-    //     jeep_addons: body.jeepAddons ? JSON.stringify(body.jeepAddons) : null,
-    //     total_price: quotation.totalCost,
-    //   },
-    // });
-
-    // Fallback: log if WhatsApp not configured
-    if (!whatsappResult.success) {
+    // Last resort: keep the request in the server log only when every other copy failed.
+    if (!leadSaved) {
       logQuotationNotification({
         customerName: body.customerName,
         customerPhone: body.customerPhone,
@@ -509,12 +517,13 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const customerQuotation = { ...quotation };
-    delete customerQuotation.transportBreakdown;
     return NextResponse.json({
       success: true,
-      quotation: customerQuotation,
-      message: "Quotation calculated successfully. Our team will contact you soon.",
+      quotation: toCustomerQuotation(quotation),
+      leadSaved,
+      message: leadSaved
+        ? "Quotation calculated successfully. Our team will contact you soon."
+        : "Quotation calculated. Please send it to us on WhatsApp so our team can follow up.",
     });
   } catch (error) {
     console.error("Quote calculation error:", error);

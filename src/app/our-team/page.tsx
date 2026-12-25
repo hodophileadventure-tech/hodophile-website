@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { AboutTeamShowcase } from "@/components/about-team-showcase";
 import { PageHeroImage } from "@/components/page-hero-image";
@@ -6,7 +7,7 @@ import { PageShell } from "@/components/page-shell";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Team",
+  title: brandedTitle("Our Team"),
   description:
     "Meet the leadership, travel specialists, operations team, and creative professionals behind Hodophile Adventures.",
   alternates: {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description:
       "Meet the people behind Hodophile Adventures and the domestic Pakistan travel experiences we plan and deliver.",
     url: absoluteUrl("/our-team"),
+    images: [defaultSocialImage],
   },
 };
 

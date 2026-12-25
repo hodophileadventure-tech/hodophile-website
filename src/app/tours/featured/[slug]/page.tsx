@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
+import { breadcrumbData, tripSchema } from "@/lib/seo/breadcrumbs";
 import { absoluteUrl } from "@/lib/site";
 import { featuredTourRoutePaths, getFeaturedTourBySlug } from "@/lib/data/featured-tour-cards";
 
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: FeaturedTourPageProps): Promi
   }
 
   return {
-    title: tour.title,
+    title: brandedTitle(tour.title),
     description: tour.summary,
     alternates: {
       canonical: `/tours/featured/${tour.slug}`,
@@ -35,6 +38,7 @@ export async function generateMetadata({ params }: FeaturedTourPageProps): Promi
       title: tour.title,
       description: tour.summary,
       url: absoluteUrl(`/tours/featured/${tour.slug}`),
+      images: [{ url: tour.homeImage, alt: tour.title }],
     },
   };
 }
@@ -49,6 +53,12 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
 
   return (
     <PageShell wide noTopPadding>
+      <JsonLd
+        data={[
+          breadcrumbData([["Tours", "/tours"], [tour.title, `/tours/featured/${tour.slug}`]]),
+          tripSchema({ name: tour.title, description: tour.summary, path: `/tours/featured/${tour.slug}`, image: tour.homeImage }),
+        ]}
+      />
       <section className="site-full-bleed overflow-hidden">
         <div className="site-detail-hero-height relative">
           <Image
@@ -102,7 +112,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/contact-us"
+                href={`/contact-us?package=${encodeURIComponent(tour.title)}&duration=${encodeURIComponent(tour.duration)}`}
                 className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
               >
                 Request This Tour
@@ -225,7 +235,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
                 <div className="mt-5 space-y-5 text-sm leading-7 text-stone-600">
                   {tour.itinerary.map((item) => (
                     <div key={`${tour.slug}-${item.day}`}>
-                      <p className="text-[11px] uppercase tracking-[0.34em] text-[#a37a00]">{item.day}</p>
+                      <p className="text-xs uppercase tracking-[0.34em] text-[#a37a00]">{item.day}</p>
                       <h3 className="mt-2 text-xl font-semibold text-stone-900">{item.title}</h3>
                       <p className="mt-2 text-sm leading-7 text-stone-600">{item.description}</p>
                     </div>

@@ -154,6 +154,41 @@ const nextConfig: NextConfig = {
         destination: "/blogs/:slug",
         permanent: true,
       },
+      {
+        source: "/skardu-tour-packages",
+        destination: "/tours/northern-tours/skardu-valley-tour-packages",
+        permanent: true,
+      },
+      {
+        source: "/quetta-and-ziarat",
+        destination: "/tours/southern-tours",
+        permanent: true,
+      },
+      {
+        source: "/packages/skardu-and-hunza",
+        destination: "/packages/hunza-and-skardu",
+        permanent: true,
+      },
+      {
+        source: "/packages/seasonal-4",
+        destination: "/tours/featured/hunza-naltar",
+        permanent: true,
+      },
+      {
+        source: "/tours/northern-tours/by-air-or-road",
+        destination: "/tours/northern-tours",
+        permanent: true,
+      },
+      {
+        source: "/10-best-places-to-visit-in-swat-in-winter",
+        destination: "/blogs/snowfall-in-swat-2026-2027",
+        permanent: true,
+      },
+      {
+        source: "/packages/3-days-kashmir-ready-to-book",
+        destination: "/packages/3-days-kashmir",
+        permanent: true,
+      },
       ...packageRouteRedirects,
     ];
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -227,7 +228,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
       </motion.button>
 
       <p className="mt-6 text-center text-xs text-white/40">
-        We respect your privacy. Your information will never be shared.
+        We use your details only to answer your inquiry. Read our <Link href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link>.
       </p>
     </motion.form>
   );

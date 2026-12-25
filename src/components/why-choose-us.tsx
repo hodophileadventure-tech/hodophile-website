@@ -33,7 +33,7 @@ const pillars: WhyChoosePillar[] = [
     eyebrow: "SEAMLESS TRAVEL\nEXPERIENCE",
     title: "",
     description:
-      "We take care of flights, accommodation, visas, transportation, and logistics. Relax and enjoy your journey while we handle every detail from start to finish.",
+      "We arrange flights, accommodation, transportation, and logistics, and guide you on visa requirements. Relax and enjoy your journey while we handle every detail from start to finish.",
     image: "/images/package-cards/images__editorial__hodophile_cutout_1.webp",
   },
   {
@@ -198,7 +198,7 @@ export function WhyChooseUs() {
                   variants={pillarItemVariants}
                   className="mb-2 inline-flex items-center gap-3 self-center"
                 >
-                  <span className="text-3xl lg:text-4xl font-serif font-bold text-yellow-400">
+                  <span className="text-3xl lg:text-4xl font-serif font-bold text-[#7a5a00]">
                     {pillar.number}
                   </span>
                   <div className="h-0.5 w-8 bg-gradient-to-r from-yellow-400 to-transparent rounded-full" />

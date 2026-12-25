@@ -19,7 +19,7 @@ const socialLinks = [
     icon: (
       <span className="inline-flex h-8 w-8 items-center justify-center">
         <Image
-          src="/images/footer/facebook-logo.png?v=20261124"
+          src="/images/footer/facebook-logo.webp?v=20261124"
           alt=""
           width={32}
           height={32}
@@ -31,11 +31,11 @@ const socialLinks = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/hodophile.adventure?igsh=MTk5aHN6aW53b2R5Mw==",
+    href: "https://www.instagram.com/hodophile.adventure",
     icon: (
       <span className="inline-flex h-8 w-8 items-center justify-center overflow-visible">
         <Image
-          src="/images/footer/instagram-logo.png?v=20261130"
+          src="/images/footer/instagram-logo.webp?v=20261130"
           alt=""
           width={32}
           height={32}
@@ -51,7 +51,7 @@ const socialLinks = [
     icon: (
       <span className="inline-flex h-8 w-8 items-center justify-center">
         <Image
-          src="/images/footer/youtube-logo.png?v=20261124"
+          src="/images/footer/youtube-logo.webp?v=20261124"
           alt=""
           width={32}
           height={32}
@@ -63,11 +63,11 @@ const socialLinks = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@hodophile_adventures?_r=1&_t=ZS-95lv9tuUjnJ",
+    href: "https://www.tiktok.com/@hodophile_adventures",
     icon: (
       <span className="inline-flex h-8 w-8 items-center justify-center">
         <Image
-          src="/images/footer/tiktok-logo.png?v=20261124"
+          src="/images/footer/tiktok-logo.webp?v=20261124"
           alt=""
           width={32}
           height={32}
@@ -83,7 +83,7 @@ const socialLinks = [
     icon: (
       <span className="inline-flex h-8 w-8 items-center justify-center">
         <Image
-          src="/images/footer/linkedin-logo.png?v=20261124"
+          src="/images/footer/linkedin-logo.webp?v=20261124"
           alt=""
           width={32}
           height={32}
@@ -155,6 +155,7 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                 <div className="premium-footer-contact">
                   <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}>{siteConfig.phone}</a>
                   <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                  <a href="https://www.messenger.com/t/hodophileadventure" target="_blank" rel="noopener noreferrer">Message us on Messenger</a>
                   <p>{siteConfig.location}</p>
                 </div>
               </div>
@@ -224,7 +225,7 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                       { src: "/images/destinations/naran-unsplash.webp", alt: "Naran Valley", href: "/destinations/naran" },
                       { src: "/images/destinations/swat-hd.webp", alt: "Swat Valley", href: "/destinations/swat" },
                       { src: "/images/destinations/kashmir.webp", alt: "Kashmir", href: "/destinations/kashmir" },
-                      { src: "/images/destinations/shogran-siri-paye.png", alt: "Shogran and Siri Paye", href: "/destinations/shogran" },
+                      { src: "/images/destinations/shogran-siri-paye.webp", alt: "Shogran and Siri Paye", href: "/destinations/shogran" },
                     ].map((item) => (
                       <Link key={item.src} href={item.href} className="group relative aspect-square overflow-hidden rounded-lg border border-black/10 bg-stone-100" aria-label={`View ${item.alt}`}>
                         <Image

@@ -126,7 +126,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
 
                 <div className="p-4 sm:p-5">
                   <div className="max-w-2xl">
-                    <p className="text-[0.65rem] uppercase tracking-[0.24em] text-stone-500">
+                    <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
                       0{index + 1} / {String(tours.length).padStart(2, "0")}
                     </p>
                     <h3 className="mt-2 line-clamp-2 text-xl font-semibold leading-tight text-stone-950 sm:text-2xl">

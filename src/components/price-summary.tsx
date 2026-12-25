@@ -1,10 +1,10 @@
 "use client";
 
-import type { QuotationBreakdown } from "@/lib/pricingEngine";
+import type { CustomerQuotation } from "@/lib/customer-quotation";
 import { formatPKR } from "@/lib/currency";
 
 interface PriceSummaryProps {
-  quotation: QuotationBreakdown | null;
+  quotation: CustomerQuotation | null;
   isLoading?: boolean;
 }
 

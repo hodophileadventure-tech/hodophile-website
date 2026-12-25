@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
+import { deliverLead } from "@/lib/lead-delivery";
 
 const GOOGLE_SHEET_URL =
   process.env.GOOGLE_APPS_SCRIPT_URL ||
@@ -48,20 +49,17 @@ export async function POST(request: NextRequest) {
       },
     };
 
-    // Send to Google Apps Script
-    const response = await fetch(GOOGLE_SHEET_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(leadData),
+    const received = await deliverLead(GOOGLE_SHEET_URL, leadData, {
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      message: data.message,
+      source: "contact-form",
     });
-
-    if (!response.ok) {
-      console.error("Google Sheet contact submission failed:", response.status);
+    if (!received) {
       return NextResponse.json(
-        { error: `Google Sheet returned ${response.status}` },
-        { status: response.status }
+        { error: "We could not send your message. Please try again or contact us on WhatsApp." },
+        { status: 502 }
       );
     }
 

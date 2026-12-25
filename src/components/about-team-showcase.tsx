@@ -88,7 +88,7 @@ export function AboutTeamShowcase() {
 
         .eyebrow {
           margin: 0 0 0.85rem;
-          color: #fcc000;
+          color: #7a5a00;
           font-size: 0.72rem;
           font-weight: 800;
           letter-spacing: 0.3em;
@@ -102,7 +102,7 @@ export function AboutTeamShowcase() {
           letter-spacing: -0.055em;
         }
 
-        h2 span { color: #fcc000; }
+        h2 span { color: #7a5a00; }
 
         .team-showcase-heading > p:last-child {
           margin: 1.1rem auto 0;
@@ -122,7 +122,7 @@ export function AboutTeamShowcase() {
 
         .team-group-label {
           margin: clamp(2rem, 4vw, 3.25rem) 0 1.25rem;
-          color: #fcc000;
+          color: #7a5a00;
           font-size: 0.72rem;
           font-weight: 800;
           letter-spacing: 0.2em;

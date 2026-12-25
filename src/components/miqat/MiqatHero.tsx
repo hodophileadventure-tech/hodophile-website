@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { HeroVideo } from "@/components/hero-video";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { whatsappUrl } from "@/lib/site";
@@ -16,22 +17,11 @@ export function MiqatHero() {
         sizes="100vw"
         className="absolute inset-0 -z-20 object-cover"
       />
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
+      <HeroVideo
+        src="/videos/qasim-opt.mp4"
         poster="/images/package-cards/images__umrah__kabah.webp"
-        aria-hidden="true"
-        className="site-hero-video absolute inset-0 -z-20 h-full w-full object-cover"
-      >
-        <source
-          src="/videos/qasim-opt.mp4"
-          type="video/mp4"
-          media="(prefers-reduced-motion: no-preference)"
-        />
-      </video>
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
       <div className="site-hero-overlay site-hero-overlay-video -z-10" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-start">

@@ -706,6 +706,11 @@
   color: var(--text-primary);
 }
 
+.theme-preserve-dark .site-button-secondary {
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
 .site-button-secondary:hover {
   border-color: var(--brand-gold);
   background-color: rgba(252, 192, 0, 0.1);
@@ -729,7 +734,16 @@
 }
 
 .site-hero-overlay-video {
-  background: none;
+  background:
+    linear-gradient(90deg, rgba(9, 9, 9, 0.6), rgba(9, 9, 9, 0.36) 60%, rgba(9, 9, 9, 0.16)),
+    linear-gradient(0deg, rgba(9, 9, 9, 0.3), transparent 60%);
+}
+
+@media (max-width: 640px) {
+  .site-hero-overlay,
+  .site-hero-overlay-video {
+    background: rgba(9, 9, 9, 0.55);
+  }
 }
 
 .site-hero-copy-shadow {
@@ -2475,7 +2489,7 @@ html[data-theme="light"] .site-theme .blog-article-no-image [class*="text-[#fcc0
 }
 
 .premium-footer-heading {
-  color: #fcc000 !important;
+  color: #7a5a00 !important;
   font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 700;
@@ -2572,4 +2586,67 @@ html[data-theme="light"] .site-theme .blog-article-no-image [class*="text-[#fcc0
 .premium-footer li,
 .premium-footer span {
   color: inherit;
+}
+
+.site-hero-video-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
+.site-hero-video-toggle:focus-visible {
+  outline: 3px solid #fcc000;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-hero-video-toggle {
+    display: none;
+  }
+}
+
+/* Keep header text clear of the fixed site header on phones. */
+@media (max-width: 640px) {
+  .tours-page-hero {
+    height: auto;
+    min-height: 30rem;
+    padding-top: calc(var(--site-header-height) + 1.5rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .home-page-hero .site-hero-video-toggle {
+    right: 5.75rem;
+  }
+}
+
+.quotation-notice {
+  margin: 1.5rem 0 0;
+  border: 1px solid #b45309;
+  border-radius: 0.75rem;
+  background: #fffbeb;
+  color: #78350f;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media print {
+  .quotation-notice {
+    display: none;
+  }
+}
+
+/* Brand yellow is only 1.7:1 on light surfaces, so text there uses dark gold instead. */
+html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [class~="text-[#fcc000]"], [class~="text-[#FCC000]"], [class~="text-[#ffd84d]"], [class*=" text-[#fcc000]/"], [class*=" text-[#FCC000]/"]):not(.theme-preserve-dark):not(.theme-preserve-dark *):not([class*="bg-black"]):not([class*="bg-[#0"]):not([class*="bg-[#1"]):not([class*="bg-stone-9"]) {
+  color: #7a5a00;
 }

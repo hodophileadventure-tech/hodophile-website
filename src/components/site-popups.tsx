@@ -7,7 +7,7 @@ import { DealsPopup } from "@/components/deals-popup";
 export function SitePopups() {
   const pathname = usePathname();
 
-  if (pathname === "/make-my-trip" || pathname.startsWith("/umrah-packages")) {
+  if (pathname === "/make-my-trip" || pathname.startsWith("/quotation-") || pathname.startsWith("/umrah-packages") || pathname === "/beyond-pakistan") {
     return null;
   }
 

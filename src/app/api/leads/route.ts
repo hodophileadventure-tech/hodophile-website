@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { allowPublicFormRequest, getRequestIdentifier, isValidPhone } from "@/lib/public-form-security";
+import { deliverLead } from "@/lib/lead-delivery";
 
 // Use the configured Google Apps Script URL for all lead submissions
 const GOOGLE_LEADS_SCRIPT_URL =
@@ -53,60 +54,34 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if URL is configured
-    if (!GOOGLE_LEADS_SCRIPT_URL) {
-      console.error('Lead script URL is not configured on the server');
-      return NextResponse.json(
-        { error: 'Lead script URL is not configured on the server' },
-        { status: 500 }
-      );
-    }
-
-    // Send to Google Apps Script with proper format
-    const response = await fetch(GOOGLE_LEADS_SCRIPT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    const source = body.source || 'lead-capture-popup';
+    const received = await deliverLead(
+      GOOGLE_LEADS_SCRIPT_URL,
+      {
         action: 'addLead',
         data: {
           name: body.name,
           email: body.email,
           whatsapp: body.whatsapp,
           timestamp: body.timestamp,
-          source: body.source || 'lead-capture-popup',
+          source,
           tripType: body.tripType || '',
           destination: body.destination || '',
           travelMonth: body.travelMonth || '',
           travelers: body.travelers || '',
         },
-      }),
-    });
-
-    const responseText = await response.text();
-    if (!response.ok) {
-      // Try to parse error details from Google Apps Script
-      let errorDetails = responseText;
-      try {
-        const errorJson = JSON.parse(responseText);
-        errorDetails = errorJson.error || errorJson.message || responseText;
-      } catch {
-        errorDetails = responseText || `HTTP ${response.status}`;
-      }
-      throw new Error(`Google Apps Script error: ${errorDetails}`);
-    }
-
-    // Parse the successful response (body already read as text)
-    let result;
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      result = { success: true, message: 'Lead processed' };
-    }
-    if (result && result.success === false) {
-      throw new Error('Lead service rejected the submission');
-    }
+      },
+      {
+        name: body.name,
+        phone: body.whatsapp,
+        email: body.email || undefined,
+        route: body.destination || undefined,
+        adultsCount: body.travelers,
+        source,
+        details: { tripType: body.tripType, travelMonth: body.travelMonth },
+      },
+    );
+    if (!received) throw new Error('Lead could not be stored');
 
     return NextResponse.json(
       {

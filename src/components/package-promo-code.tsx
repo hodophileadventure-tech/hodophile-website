@@ -119,7 +119,7 @@ export function PackagePromoCode({ tourId, initialCode }: { tourId: string; init
           <div className="flex justify-between gap-3"><span className="text-stone-600">Original price per person</span><span className="text-stone-600 line-through">{formatPKR(promotion.originalPrice)}</span></div>
           <div className="flex justify-between gap-3"><span className="text-stone-600">Promo discount</span><span className="font-semibold text-[#32633e]">−{formatPKR(promotion.discountAmount)}</span></div>
           <div className="flex justify-between gap-3 border-t border-stone-200 pt-2"><span className="font-semibold text-stone-900">Final price per person</span><span className="font-bold text-stone-950">{formatPKR(promotion.finalPrice)}</span></div>
-          <p className="text-[10px] leading-4 text-stone-500">Price is per person. Final itinerary and availability are confirmed by the travel team.</p>
+          <p className="text-xs leading-4 text-stone-500">Price is per person. Final itinerary and availability are confirmed by the travel team.</p>
           <button
             type="button"
             onClick={requestTour}

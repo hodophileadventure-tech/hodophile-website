@@ -10,17 +10,17 @@ export function LoyaltyCardBanner() {
     <Link href="/about-us#loyalty-rewards" className={cardClassName}>
       <div className="relative overflow-hidden bg-[linear-gradient(145deg,#2c230b,#11100c_68%,#302308)] p-4 text-white">
         <div aria-hidden="true" className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#FCC000]/20 blur-2xl" />
-        <p className="relative text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FCC000]">
+        <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-[#FCC000]">
           Hodophile Adventures
         </p>
         <div className="relative mt-6 flex items-end justify-between gap-2">
           <div>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/65">Travel rewards</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/65">Travel rewards</p>
             <p className="mt-1 font-serif text-xl leading-tight">Loyalty card</p>
           </div>
           <Award aria-hidden="true" className="mb-1 h-8 w-8 shrink-0 text-[#FCC000]" strokeWidth={1.5} />
         </div>
-        <p className="relative mt-5 border-t border-white/15 pt-2 text-[8px] uppercase tracking-[0.18em] text-white/55">
+        <p className="relative mt-5 border-t border-white/15 pt-2 text-xs uppercase tracking-[0.18em] text-white/55">
           Member benefits · Pakistan
         </p>
       </div>
@@ -47,7 +47,7 @@ export function StudentCardBanner() {
         <span className="student-card-inner">
           <span aria-hidden="true" className="student-card-face">
             <Image
-              src="/images/student-card-front.png"
+              src="/images/student-card-front.webp"
               alt=""
               fill
               sizes="(min-width: 1536px) 240px, (min-width: 1280px) 160px, (min-width: 640px) 45vw, 100vw"
@@ -55,7 +55,7 @@ export function StudentCardBanner() {
           </span>
           <span aria-hidden="true" className="student-card-face student-card-back">
             <Image
-              src="/images/student-card-back.png"
+              src="/images/student-card-back.webp"
               alt=""
               fill
               sizes="(min-width: 1536px) 240px, (min-width: 1280px) 160px, (min-width: 640px) 45vw, 100vw"

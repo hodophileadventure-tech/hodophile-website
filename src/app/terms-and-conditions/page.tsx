@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
@@ -36,7 +37,7 @@ const terms = [
 ];
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
+  title: brandedTitle("Terms & Conditions"),
   description:
     "Booking, payment, change, cancellation, and traveler terms for Hodophile Pakistan tours.",
   alternates: {
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
     title: "Terms & Conditions",
     description: "Booking, payment, change, cancellation, and traveler terms for Hodophile Pakistan tours.",
     url: absoluteUrl("/terms-and-conditions"),
+    images: [defaultSocialImage],
   },
 };
 

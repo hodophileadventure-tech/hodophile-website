@@ -42,7 +42,7 @@ export const readyToBookDestinations = [
     title: '3 Days Kashmir',
     description: 'Haji Peer, alpine lakes, and premium mountain pacing.',
     image: '/images/package-cards/images__kashmir-ready-16487392183_705815274f_k-e1542188621179.webp',
-    href: '/packages/3-days-kashmir-ready-to-book',
+    href: '/packages/3-days-kashmir',
   },
   {
     id: 'ready-skardu',

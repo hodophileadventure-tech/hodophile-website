@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { absoluteUrl } from "@/lib/site";
 import { MakeMyTripForm } from "@/components/make-my-trip-form";
 
 export const metadata: Metadata = {
-  title: "Make My Trip",
+  title: brandedTitle("Make My Trip"),
   description:
     "A trip request page for domestic Pakistan itineraries, route selection, and travel planning.",
   alternates: {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     title: "Make My Trip",
     description: "Submit your travel details and request a custom domestic Pakistan plan.",
     url: absoluteUrl("/make-my-trip"),
+    images: [defaultSocialImage],
   },
 };
 

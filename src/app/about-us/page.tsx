@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import { AboutTeamTabDropdown } from "@/components/about-team-tab-dropdown";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,9 +8,9 @@ import { absoluteUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = {
-  title: "Best Travel Agency in Pakistan",
+  title: brandedTitle("Best Travel Agency in Pakistan"),
   description:
-    "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
+    "Meet Hodophile Adventures, a licensed Karachi travel company founded in 2021, planning private, family and group tours across Pakistan and abroad.",
   keywords: [
     "best travel agency in Pakistan",
     "best tour operator in Pakistan",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     "how to choose a travel agency",
     "travel agency fraud Pakistan",
     "affordable tour company Pakistan",
-    "DTS licensed tour operator",
+    "licensed tour operator Pakistan",
     "TAAP PATO tour operator",
   ],
   alternates: {
@@ -31,8 +32,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Best Travel Agency in Pakistan",
     description:
-      "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
+      "Meet Hodophile Adventures, a licensed Karachi travel company founded in 2021, planning private, family and group tours across Pakistan and abroad.",
     url: absoluteUrl("/about-us"),
+    images: [defaultSocialImage],
   },
 };
 
@@ -42,7 +44,7 @@ export default function AboutUsPage() {
       <JsonLd data={buildPageSchema({
         title: "Best Travel Agency in Pakistan",
         description:
-          "Looking for the best travel agency in Pakistan? Check licence, pricing, reviews, safety, support and inclusions with this 10 point guide before you book.",
+          "Meet Hodophile Adventures, a licensed Karachi travel company founded in 2021, planning private, family and group tours across Pakistan and abroad.",
         url: "/about-us",
         breadcrumbs: [
           { name: "Home", url: "/" },
@@ -128,7 +130,8 @@ export default function AboutUsPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[96rem] px-6 py-16 lg:px-8 lg:py-20 xl:px-10">
+        <div className="site-hero-overlay" aria-hidden="true" />
+        <div className="theme-preserve-dark relative z-10 mx-auto max-w-[96rem] px-6 py-16 lg:px-8 lg:py-20 xl:px-10">
           <div className="max-w-3xl">
             <div className="mb-4 inline-block rounded-full border border-[#fcc000]/80 bg-[#fcc000]/20 px-4 py-2 backdrop-blur-sm">
               <span className="text-sm font-semibold uppercase tracking-wide text-[#fcc000]">Our Story</span>
@@ -282,7 +285,7 @@ export default function AboutUsPage() {
 
               <div className="overflow-hidden rounded-[2rem] border border-[#fcc000]/30 bg-[#fff8e3] p-2 sm:p-3 shadow-[0_22px_50px_-28px_rgba(252,192,0,0.28)]">
                 <Image
-                  src="/images/package-cards/images__editorial__local-expertise-global-standards.jpg"
+                  src="/images/package-cards/images__editorial__local-expertise-global-standards-photo.webp"
                   alt="Local expertise with global standards"
                   width={1200}
                   height={800}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeroImage } from "@/components/page-hero-image";
@@ -8,7 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 import { additionalHoneymoonPackages } from "@/lib/data/additional-honeymoon-packages";
 
 export const metadata: Metadata = {
-  title: "Best Tour Company for Couples in Pakistan: Plans and Prices",
+  title: brandedTitle("Best Tour Company for Couples in Pakistan: Plans and Prices"),
   description:
     "Find the best tour company for couples in Pakistan. Explore romantic itineraries, price factors, best places, safety tips and how to book a private trip.",
   alternates: {
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "Explore romantic Pakistan itineraries, honeymoon destinations, price factors and private couples trips with Hodophile Adventures.",
     url: absoluteUrl("/honeymoon-packages"),
+    images: [defaultSocialImage],
   },
   twitter: {
     card: "summary_large_image",
@@ -110,7 +112,7 @@ export default function HoneymoonPackagesPage() {
             ) : null}
             <div className="mt-5 flex items-end justify-between gap-4 border-t border-stone-300 pt-5">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">From</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-stone-500">From</p>
                 <p className="mt-1 text-xl font-semibold text-[#806000]">{item.price ?? "Contact us"}</p>
               </div>
               <span className="text-sm font-bold uppercase tracking-[0.12em] text-stone-900 transition group-hover:text-[#806000]">

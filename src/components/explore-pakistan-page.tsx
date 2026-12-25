@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { JourneyCard } from "@/components/journey-card";
+import { HeroVideo } from "@/components/hero-video";
 import { whatsappUrl } from "@/lib/site";
 
 const destinationTiles = [
   {
     name: "Hunza",
     description: "Towering peaks, apricot valleys, and storied mountain roads.",
-    image: "/images/explore-cards/hunza-unsplash.jpg",
+    image: "/images/explore-cards/hunza-unsplash.webp",
     href: "/destinations/hunza",
     span: "md:col-span-7",
     height: "min-h-[26rem]",
@@ -17,7 +18,7 @@ const destinationTiles = [
   {
     name: "Skardu",
     description: "Lakes, forts, and dramatic glacial scenery in Baltistan.",
-    image: "/images/explore-cards/skardu-unsplash.jpg",
+    image: "/images/explore-cards/skardu-unsplash.webp",
     href: "/destinations/skardu",
     span: "md:col-span-5",
     height: "min-h-[22rem]",
@@ -26,7 +27,7 @@ const destinationTiles = [
   {
     name: "Fairy Meadows",
     description: "Remote alpine meadows framed by iconic mountain views.",
-    image: "/images/explore-cards/fairy-meadows-unsplash.jpg",
+    image: "/images/explore-cards/fairy-meadows-unsplash.webp",
     href: "/destinations/fairy-meadows",
     span: "md:col-span-5",
     height: "min-h-[20rem]",
@@ -35,7 +36,7 @@ const destinationTiles = [
   {
     name: "Kashmir",
     description: "Soft valleys, heritage, and slow days designed for couples and families.",
-    image: "/images/explore-cards/kashmir.png",
+    image: "/images/explore-cards/kashmir.webp",
     href: "/destinations/kashmir",
     span: "md:col-span-7",
     height: "min-h-[22rem]",
@@ -44,7 +45,7 @@ const destinationTiles = [
   {
     name: "Swat & Kalam",
     description: "Green valleys, pine-lined routes, and restorative mountain air.",
-    image: "/images/explore-cards/swat-kalam.png",
+    image: "/images/explore-cards/swat-kalam.webp",
     href: "/destinations/swat",
     span: "md:col-span-6",
     height: "min-h-[21rem]",
@@ -53,7 +54,7 @@ const destinationTiles = [
   {
     name: "Deosai & Gilgit",
     description: "Plateaus, glacier roads, and unforgettable high-country journeys.",
-    image: "/images/explore-cards/deosai-gilgit.png",
+    image: "/images/explore-cards/deosai-gilgit.webp",
     href: "/destinations",
     span: "md:col-span-6",
     height: "min-h-[21rem]",
@@ -65,12 +66,12 @@ const experienceCards = [
   {
     title: "Mountain Escapes",
     description: "Wake up surrounded by some of the world’s most dramatic landscapes.",
-    image: "/images/explore-cards/mountain-escapes.png",
+    image: "/images/explore-cards/mountain-escapes.webp",
   },
   {
     title: "Adventure & Trekking",
     description: "Go beyond the usual routes and experience Pakistan on foot.",
-    image: "/images/explore-cards/adventure-trekking.png",
+    image: "/images/explore-cards/adventure-trekking.webp",
   },
   {
     title: "Cultural Journeys",
@@ -90,7 +91,7 @@ const experienceCards = [
   {
     title: "Honeymoon & Romantic Escapes",
     description: "Private moments in some of Pakistan’s most breathtaking destinations.",
-    image: "/images/explore-cards/honeymoon-romantic-escapes.png",
+    image: "/images/explore-cards/honeymoon-romantic-escapes.webp",
   },
 ];
 
@@ -99,7 +100,7 @@ const journeyCards = [
     duration: "8 days",
     route: "Hunza & Skardu",
     description: "An eight-day northern Pakistan journey bringing Hunza and Skardu together.",
-    image: "/images/pakistan-journeys/hunza-skardu.png",
+    image: "/images/pakistan-journeys/hunza-skardu.webp",
   },
   {
     duration: "6 days",
@@ -111,37 +112,37 @@ const journeyCards = [
     duration: "6 days",
     route: "Skardu & Khaplu",
     description: "Discover Skardu and Khaplu together on a six-day Baltistan journey.",
-    image: "/images/pakistan-journeys/skardu-khaplu.png",
+    image: "/images/pakistan-journeys/skardu-khaplu.webp",
   },
   {
     duration: "7 days",
     route: "Kashmir & Shogran",
     description: "A seven-day mountain getaway combining Kashmir and Shogran.",
-    image: "/images/pakistan-journeys/kashmir-shogran.png",
+    image: "/images/pakistan-journeys/kashmir-shogran.webp",
   },
   {
     duration: "7 days",
     route: "Kashmir & Swat",
     description: "A seven-day journey connecting the valleys of Kashmir and Swat.",
-    image: "/images/pakistan-journeys/kashmir-swat.png",
+    image: "/images/pakistan-journeys/kashmir-swat.webp",
   },
   {
     duration: "6 days",
     route: "Swat & Shogran",
     description: "A six-day northern escape across Swat and Shogran.",
-    image: "/images/pakistan-journeys/swat-shogran.png",
+    image: "/images/pakistan-journeys/swat-shogran.webp",
   },
   {
     duration: "3 days",
     route: "Swat, Kalam & Malam Jabba",
     description: "A three-day short break through Swat, Kalam, and Malam Jabba.",
-    image: "/images/pakistan-journeys/swat-kalam-malam-jabba.png",
+    image: "/images/pakistan-journeys/swat-kalam-malam-jabba.webp",
   },
   {
     duration: "3 days",
     route: "Kashmir",
     description: "A three-day getaway to enjoy the landscapes and relaxed pace of Kashmir.",
-    image: "/images/pakistan-journeys/kashmir.png",
+    image: "/images/pakistan-journeys/kashmir.webp",
   },
 ];
 
@@ -271,18 +272,11 @@ export function ExplorePakistanPageContent() {
             sizes="100vw"
             className="object-cover"
           />
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
+          <HeroVideo
+            src="/videos/explore-pakistan-hero.mp4"
             poster="/images/package-cards/hero-images__kamran-ch-unsplash.webp"
-            aria-hidden="true"
-            className="site-hero-video absolute inset-0 h-full w-full object-cover"
-          >
-            <source src="/videos/explore-pakistan-hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-          </video>
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="site-hero-overlay" aria-hidden="true" />
         </div>
 
@@ -379,7 +373,7 @@ export function ExplorePakistanPageContent() {
                 </div>
                 <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6">
                   <div className="rounded-[1.1rem] bg-black/20 p-3 backdrop-blur-[2px]">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#fcc000]">{tile.accent}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#fcc000]">{tile.accent}</p>
                     <h3 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-white">{tile.name}</h3>
                     <p className="mt-2 max-w-md text-sm leading-6 text-white/80">{tile.description}</p>
                     <div className="mt-5">
@@ -434,7 +428,7 @@ export function ExplorePakistanPageContent() {
           <div className="relative grid gap-8 border-y border-[#FCC000]/25 py-6 sm:py-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:py-10">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FCC000]/65 to-transparent" />
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+              <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
                 <span className="h-px w-10 bg-[#FCC000]" />
                 Curated Pakistan journeys
                 <span className="h-px w-10 bg-[#FCC000]/45" />
@@ -450,7 +444,7 @@ export function ExplorePakistanPageContent() {
               </p>
               <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border border-[#FCC000]/45 bg-[#FCC000]/[0.06] shadow-[0_0_42px_rgba(252,192,0,0.08)] sm:h-24 sm:w-24">
                 <span className="font-[var(--font-display)] text-3xl leading-none text-[#FCC000] sm:text-4xl">08</span>
-                <span className="mt-1 text-[0.52rem] font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
+                <span className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
               </div>
             </div>
           </div>
@@ -552,7 +546,7 @@ export function ExplorePakistanPageContent() {
             </div>
 
             <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-              <p className="eyebrow !text-[#fcc000]">Custom Travel</p>
+              <p className="eyebrow text-[#7a5a00]">Custom Travel</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl">
                 Your Pakistan. Your Way.
               </h2>
@@ -636,7 +630,7 @@ export function ExplorePakistanPageContent() {
       </section>
 
       <section className="px-4 pb-12 pt-8 sm:px-6 lg:px-10 xl:px-14">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border border-stone-200 bg-stone-900">
+        <div className="theme-preserve-dark relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border border-stone-200 bg-stone-900">
           <div className="absolute inset-0">
             <Image
               src="/images/package-cards/hero-images__hussain-ahmed-unsplash.webp"

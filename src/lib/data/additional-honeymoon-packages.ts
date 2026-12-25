@@ -425,7 +425,7 @@ const honeymoonPackages: Array<
     duration: "2 Days / 1 Night",
     detail: "A quick 2-day Shogran honeymoon retreat for couples who want misty meadows and a peaceful overnight escape.",
     price: "PKR 65,000 / couple",
-    image: "/images/destinations/shogran-siri-paye.png",
+    image: "/images/destinations/shogran-siri-paye.webp",
     standard: "PKR 65,000",
     deluxe: "PKR 90,000",
     executive: "PKR 120,000",

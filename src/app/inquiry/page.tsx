@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Trip Inquiry",
+  title: brandedTitle("Trip Inquiry"),
   description:
     "A dedicated inquiry page for domestic Pakistan tour requests, itinerary planning, and lead generation.",
   alternates: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "A dedicated inquiry form for Pakistan travel leads and future booking workflows.",
     url: absoluteUrl("/inquiry"),
+    images: [defaultSocialImage],
   },
 };
 

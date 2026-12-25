@@ -268,7 +268,7 @@ export const tourPackages: TourPackage[] = [
     description: "Spend the night on the Makran coast with a beachside camp and a weekend rhythm away from the city.",
     region: "southern",
     destinationSlugs: ["ormara"],
-    image: "/images/package-cards/images__tour-packages__ormara-beach-camping.png",
+    image: "/images/package-cards/images__tour-packages__ormara-beach-camping.webp",
     routeStops: ["Ormara Coast"],
     routeHighlights: ["Beachside overnight camp"],
     bestFor: "Coastal camping",
@@ -535,7 +535,7 @@ export const tourPackages: TourPackage[] = [
     scheduleNote: "Eight-day private tour from Islamabad; Basho requires suitable 4x4 access and local road confirmation.",
     departureAvailability: "on-request",
     departures: [],
-    transport: ["Road transport from Islamabad", "Local 4x4 jeep for Basho Meadows", "Local transport for Upper Hunza sightseeing"],
+    transport: ["Road transport from Islamabad", "Local 4x4 jeep for Basho Meadows (paid separately)", "Local transport for Upper Hunza sightseeing"],
     includes: ["Hotel accommodation", "Luxury transport", "Breakfast", "Dinner", "Tolls and taxes", "Tour guide", "Bonfire"],
     excludes: ["Attabad Lake boating and jet ski", "Hussaini bridge or local activity charges", "Basho jeep, entry fees and optional activities", "Personal expenses"],
     itinerary: [

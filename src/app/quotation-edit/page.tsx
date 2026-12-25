@@ -1,9 +1,9 @@
 "use client";
 
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Suspense } from "react";
-import type { QuotationBreakdown } from "@/lib/pricingEngine";
+import type { CustomerQuotation } from "@/lib/customer-quotation";
 import { getHotelById, getHotelsByCity } from "@/lib/data/hotels";
 import {
   getKashmirStayLocations,
@@ -18,10 +18,9 @@ import { PageShell } from "@/components/page-shell";
 import { ItineraryViewer } from "@/components/make-my-trip/itinerary-viewer";
 import { LoyaltyCardBanner, StudentCardBanner } from "@/components/quotation-edit-side-cards";
 import { generateItinerary, type ItineraryGeneratorInput } from "@/lib/itinerary-generator";
-import { decodeBase64Json, encodeBase64Json } from "@/lib/base64-json";
+import { loadQuotationSession, saveQuotationSession } from "@/lib/quotation-session";
 
 function QuotationEditContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   
   const [quotationData, setQuotationData] = useState<any>(null);
@@ -31,7 +30,7 @@ function QuotationEditContent() {
   const [customCityHotelStays, setCustomCityHotelStays] = useState<CustomCityHotelStay[]>([]);
   const [shogranStayLocation, setShogranStayLocation] = useState<ShogranStayLocation | null>(null);
   const [vehicleName, setVehicleName] = useState("");
-  const [quotation, setQuotation] = useState<QuotationBreakdown | null>(null);
+  const [quotation, setQuotation] = useState<CustomerQuotation | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [quoteError, setQuoteError] = useState("");
 
@@ -68,12 +67,13 @@ function QuotationEditContent() {
     return `${capacity.seats} seats`;
   };
 
-  // Decode quotation data from URL
+  // Load the quotation saved in this tab by the trip form
   useEffect(() => {
-    const data = searchParams.get("data");
-    if (data) {
+    const decoded = loadQuotationSession<typeof quotationData>();
+    if (!decoded) {
+      router.replace("/make-my-trip");
+    } else {
       try {
-        const decoded = decodeBase64Json(data) as typeof quotationData;
         setQuotationData(decoded);
         const decodedNights = decoded.multiCityNights || {};
         setCustomCityNights(
@@ -92,10 +92,10 @@ function QuotationEditContent() {
         }
         setVehicleName(decoded.vehicleName || "");
       } catch (error) {
-        console.error("Failed to decode quotation data:", error);
+        console.error("Failed to load quotation data:", error);
       }
     }
-  }, [searchParams]);
+  }, [router]);
 
   const overnightMultiCityHotels = useMemo(
     () => Object.fromEntries(
@@ -190,7 +190,7 @@ function QuotationEditContent() {
             setQuoteError(data.error || "Unable to calculate the quotation.");
             return;
           }
-          setQuotation(data.quotation as QuotationBreakdown);
+          setQuotation(data.quotation as CustomerQuotation);
           setQuoteError("");
         })
         .catch(() => {
@@ -243,19 +243,14 @@ function QuotationEditContent() {
       if (!response.ok || !responseData.success) {
         throw new Error(responseData.error || "Unable to revalidate this quotation.");
       }
-      const authoritativeQuotation = responseData.quotation as QuotationBreakdown;
+      const authoritativeQuotation = responseData.quotation as CustomerQuotation;
 
       const updatedData = {
         ...quotationData,
         multiCityNights: customCityNights,
         multiCityHotels: overnightMultiCityHotels,
         vehicleName,
-        transportCost: authoritativeQuotation?.transportCost,
-        hotelCost: authoritativeQuotation?.hotelCost,
-        breakfastCost: authoritativeQuotation?.breakfastCost,
-        jeepAddonsCost: authoritativeQuotation?.jeepAddonsCost,
-        subtotal: authoritativeQuotation?.subtotal,
-        markupAmount: authoritativeQuotation?.markupAmount,
+        hasAccommodation: authoritativeQuotation?.hasAccommodation,
         totalCost: authoritativeQuotation?.totalCost,
         perPersonCost: authoritativeQuotation?.perPersonCost,
         promotion: authoritativeQuotation?.promotion,
@@ -265,8 +260,8 @@ function QuotationEditContent() {
         itineraryConfiguration: itineraryConfiguration ?? quotationData.itineraryConfiguration,
       };
 
-      const encoded = encodeBase64Json(updatedData);
-      router.push(`/quotation-result?data=${encoded}`);
+      saveQuotationSession(updatedData);
+      router.push("/quotation-result");
     } catch (error) {
       console.error("Error proceeding:", error);
       setQuoteError(error instanceof Error ? error.message : "Unable to validate this quotation.");
@@ -295,7 +290,7 @@ function QuotationEditContent() {
       <div className="mx-auto w-full max-w-4xl px-4 xl:mx-0">
         <div className="rounded-[15px] border border-white/20 bg-white/94 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.28)] backdrop-blur-sm">
           <div className="mb-8 text-center md:text-left">
-            <p className="text-[11px] uppercase tracking-[0.38em] text-[#8a6a00]">Review & Edit</p>
+            <p className="text-xs uppercase tracking-[0.38em] text-[#8a6a00]">Review & Edit</p>
             <h1 className="mt-3 font-serif text-3xl leading-tight sm:text-[2.6rem] font-bold">
               <span className="text-black">Review / Change your</span> <span className="text-[#FCC000]">choices</span>
             </h1>

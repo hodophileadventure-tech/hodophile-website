@@ -210,7 +210,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           </ol>
         </nav>
 
-        <section className="overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
+        <section className="theme-preserve-dark overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-64 sm:min-h-80 lg:min-h-[32rem]">
               <Image src={heroImage} alt={heroImageAlt} fill sizes="(max-width: 1024px) 100vw, 45vw" fetchPriority="high" className="object-cover" />
@@ -228,7 +228,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
-                <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Kashmir Valley tour packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10">WhatsApp an expert</a>
+                <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Kashmir Valley tour packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/25 bg-white px-5 py-3 text-sm font-semibold text-stone-950 transition hover:border-[#fcc000] hover:bg-stone-100">WhatsApp an expert</a>
                 <Link href="/tours" className="site-button-secondary border-white/25 text-white">Back to Tours</Link>
               </div>
             </div>
@@ -279,7 +279,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
         </section>
 
         <section id="available-departures" className="mt-12 scroll-mt-24">
-          <SectionHeading label="Canonical journeys">Kashmir Tour Packages: 4 Matching Journeys</SectionHeading>
+          <SectionHeading label="Available tours">Kashmir Tour Packages: 4 Matching Journeys</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">Compare our Kashmir tour packages in one place. Prices are listed per person. This destination page does not have one approved day by day plan for every departure, so open a package to review its itinerary and confirm the final schedule with our team.</p>
           <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {cards.map(({ spec, tourPackage }) => {

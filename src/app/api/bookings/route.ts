@@ -1,6 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createBooking, getBookingById, getBookingsByClient } from '@/lib/db';
+import { isTransportAdminAuthorized } from '@/lib/transport/admin-auth';
+
+// Bookings hold customer details and prices, so only staff tools with the admin key may use this.
+function rejectUnauthorized(request: NextRequest) {
+  return isTransportAdminAuthorized(request.headers.get('authorization'))
+    ? null
+    : NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+}
+
 export async function POST(request: NextRequest) {
+  const rejected = rejectUnauthorized(request);
+  if (rejected) return rejected;
+
   try {
     const body = await request.json();
 
@@ -59,6 +71,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  const rejected = rejectUnauthorized(request);
+  if (rejected) return rejected;
+
   try {
     const bookingId = request.nextUrl.searchParams.get('id');
     const clientPhone = request.nextUrl.searchParams.get('phone');

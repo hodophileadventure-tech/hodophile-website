@@ -1,4 +1,5 @@
 import { JourneyCard } from "@/components/journey-card";
+import { HeroVideo } from "@/components/hero-video";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -25,7 +26,7 @@ const summitExpeditions: AdventureTour[] = [
       "A high-altitude expedition in Nagar Valley, approaching Rakaposhi via Minapin and Tagafari, with a prolonged acclimatisation and climbing period.",
     duration: "40 days",
     price: "$3,800",
-    image: "/images/adventure/rakaposhi-expedition.jpg",
+    image: "/images/adventure/rakaposhi-expedition.webp",
     altitude: "7,788m",
     grade: "Strenuous",
     itinerary: [
@@ -48,7 +49,7 @@ const summitExpeditions: AdventureTour[] = [
       "A Karakoram climbing expedition to Broad Peak (8,051m), reached via Skardu, Askoli, the Baltoro Glacier, and Concordia.",
     duration: "40–45 days (itinerary: 45 days)",
     price: "$5,500",
-    image: "/images/adventure/broad-peak-expedition.jpg",
+    image: "/images/adventure/broad-peak-expedition.webp",
     altitude: "8,051m",
     grade: "High-altitude mountaineering",
     itinerary: [
@@ -83,7 +84,7 @@ const summitExpeditions: AdventureTour[] = [
       "A Karakoram climbing journey through Skardu and Hushe Valley, followed by a trek to Laila Peak Base Camp and a climbing period.",
     duration: "25–35 days (itinerary: 23 days)",
     price: "$2,290",
-    image: "/images/adventure/laila-peak-expedition.png",
+    image: "/images/adventure/laila-peak-expedition.webp",
     altitude: "6,096m",
     grade: "Climbing and mountaineering",
     itinerary: [
@@ -108,7 +109,7 @@ const summitExpeditions: AdventureTour[] = [
       "An expedition to Gasherbrum I (8,080m), crossing the Baltoro Glacier to Concordia and onward to base camp in the central Karakoram.",
     duration: "62 days stated (itinerary: 45 days)",
     price: "$5,500",
-    image: "/images/adventure/gasherbrum-i-expedition.png",
+    image: "/images/adventure/gasherbrum-i-expedition.webp",
     altitude: "8,080m",
     grade: "Challenging technical climb",
     itinerary: [
@@ -142,7 +143,7 @@ const summitExpeditions: AdventureTour[] = [
       "A Karakoram expedition to Gasherbrum II (8,035m), following the Baltoro Glacier route from Askoli through Concordia to base camp.",
     duration: "45–50 days (itinerary: 45 days)",
     price: "$5,500",
-    image: "/images/adventure/gasherbrum-ii-expedition.png",
+    image: "/images/adventure/gasherbrum-ii-expedition.webp",
     altitude: "8,035m",
     grade: "High-altitude mountaineering",
     itinerary: [
@@ -178,7 +179,7 @@ const trekkingTours: AdventureTour[] = [
       "A 12-day Karakoram trek from Skardu through Khaplu and Kanday to Nangma Valley, Mingulu Broq, and Amin Brakk Base Camp.",
     duration: "12 days",
     price: "$2,000",
-    image: "/images/adventure/nangma-valley.png",
+    image: "/images/adventure/nangma-valley.webp",
     altitude: "3,170m at Kanday",
     grade: "Easy",
     itinerary: [
@@ -202,7 +203,7 @@ const trekkingTours: AdventureTour[] = [
       "A 20-day Karakoram trek from Islamabad and Skardu across the Baltoro Glacier to Concordia, Broad Peak Base Camp, and K2 Base Camp.",
     duration: "20 days",
     price: "$1,190",
-    image: "/images/adventure/k2-base-camp-trek.jpg",
+    image: "/images/adventure/k2-base-camp-trek.webp",
     altitude: "5,150m",
     grade: "Challenging",
     itinerary: [
@@ -234,7 +235,7 @@ const trekkingTours: AdventureTour[] = [
       "A nine-day trek from Islamabad via the Karakoram Highway to Fairy Meadows and the Nanga Parbat Base Camp, returning through Chilas.",
     duration: "9 days",
     price: "$1,690",
-    image: "/images/adventure/nanga-parbat-base-camp.jpg",
+    image: "/images/adventure/nanga-parbat-base-camp.webp",
     altitude: "3,500m at base camp",
     grade: "Trekking",
     itinerary: [
@@ -255,7 +256,7 @@ const trekkingTours: AdventureTour[] = [
       "A five-day journey from Islamabad to Fairy Meadows, with a 4x4 jeep ride to Tattu Village and a hike to Beyal Camp beneath Nanga Parbat.",
     duration: "5 days",
     price: "$1,000",
-    image: "/images/adventure/fairy-meadows.png",
+    image: "/images/adventure/fairy-meadows.webp",
     grade: "Trekking",
     itinerary: [
       { day: "Day 1", plan: "Travel from Islamabad to Chilas, stopping at Balakot, Lulusar Lake, and Babusar Top. Dinner and overnight stay in Chilas." },
@@ -271,7 +272,7 @@ const trekkingTours: AdventureTour[] = [
       "A day trip from Karimabad through Nagar and Minapin to Miacher, followed by a local 4x4 ride to alpine meadows with views of Rakaposhi and Diran Peak.",
     duration: "Day trip",
     price: "$400",
-    image: "/images/adventure/miachar-kho-meadows.png?v=20261125",
+    image: "/images/adventure/miachar-kho-meadows.webp?v=20261125",
     grade: "Day outing",
     itinerary: [
       { day: "Morning", plan: "Depart Karimabad and drive through Nagar and Minapin to Miacher." },
@@ -285,7 +286,7 @@ const trekkingTours: AdventureTour[] = [
       "A two-day trek from Skardu to Kharfaq Valley, climbing to the alpine lake for an overnight camp before returning through Ghanche District.",
     duration: "2 days",
     price: "$400",
-    image: "/images/adventure/kharfaq-lake.png",
+    image: "/images/adventure/kharfaq-lake.webp",
     grade: "Trekking",
     itinerary: [
       { day: "Day 1", plan: "Drive from Skardu along the Khaplu road to Kharfaq Valley. Trek about 2 km uphill (around 3 hours) through rocky hills and alpine terrain to Kharfaq Lake; camp overnight beside the lake." },
@@ -298,7 +299,7 @@ const trekkingTours: AdventureTour[] = [
       "A dramatic exposed mountain route to the Sarfalang/Death Trek in Thagas Valley, combining Skardu acclimatization, Khaplu heritage, and a guided trek along the Sarfa Lam.",
     duration: "Day trip",
     price: "$400",
-    image: "/images/adventure/bayes-water-channel.png",
+    image: "/images/adventure/bayes-water-channel.webp",
     grade: "Exposed mountain route",
     itinerary: [
       { day: "Day 1", plan: "Arrive in Skardu, acclimatize, and explore local markets." },
@@ -435,18 +436,11 @@ export function AdventureToursContent() {
             sizes="100vw"
             className="object-cover"
           />
-          <video
+          <HeroVideo
+            src="/videos/adventure-hero.mp4"
             poster="/images/editorial/adventure-routes.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            controls={false}
-            className="site-hero-video absolute inset-0 h-full w-full object-cover"
-          >
-            <source src="/videos/adventure-hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-          </video>
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="site-hero-overlay" aria-hidden="true" />
           <div className="site-hero-height relative z-10 flex w-full items-end px-6 pb-14 pt-40 lg:px-16 lg:pb-20">
             <div className="max-w-5xl text-white">

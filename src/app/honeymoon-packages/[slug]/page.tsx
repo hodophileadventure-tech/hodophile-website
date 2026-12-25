@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
+import { breadcrumbData, tripSchema } from "@/lib/seo/breadcrumbs";
 import { absoluteUrl } from "@/lib/site";
 import { additionalHoneymoonPackages } from "@/lib/data/additional-honeymoon-packages";
 import { featuredTourTermsAndConditions } from "@/lib/data/featured-tour-cards";
@@ -21,13 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = packages[slug];
   if (!pkg) return {};
   return {
-    title: pkg.title,
+    title: brandedTitle(pkg.title),
     description: pkg.description,
     alternates: { canonical: `/honeymoon-packages/${slug}` },
     openGraph: {
       title: pkg.title,
       description: pkg.description,
       url: absoluteUrl(`/honeymoon-packages/${slug}`),
+      images: [{ url: pkg.image, alt: pkg.title }],
     },
   };
 }
@@ -41,6 +45,12 @@ export default async function PackagePage({ params }: Props) {
 
   return (
     <PageShell wide noTopPadding>
+      <JsonLd
+        data={[
+          breadcrumbData([["Honeymoon Packages", "/honeymoon-packages"], [pkg.title, `/honeymoon-packages/${slug}`]]),
+          tripSchema({ name: pkg.title, description: pkg.description, path: `/honeymoon-packages/${slug}`, image: pkg.image }),
+        ]}
+      />
       {/* Hero Section */}
       <section className="site-full-bleed overflow-hidden">
         <div className="site-detail-hero-height relative">
@@ -98,7 +108,7 @@ export default async function PackagePage({ params }: Props) {
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/make-my-trip"
+                href={`/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}`}
                 className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
               >
                 Get a quote

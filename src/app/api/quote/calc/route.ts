@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { calculateQuotation, type QuotationInput } from "@/lib/pricingEngine";
+import { toCustomerQuotation } from "@/lib/customer-quotation";
 import { getCustomItineraryTransportOptions } from "@/lib/transport/quotation";
 import { allowRouteCalculation } from "@/lib/transport/rate-limit";
 import { applyPromotionToQuotation, validatePromoCode } from "@/lib/promotions/promotion-service";
@@ -192,9 +193,7 @@ export async function POST(request: NextRequest) {
       quotation = applyPromotionToQuotation(quotation, promotion, quotationInput.adults + quotationInput.kids);
     }
 
-    const customerQuotation = { ...quotation };
-    delete customerQuotation.transportBreakdown;
-    return NextResponse.json({ success: true, quotation: customerQuotation });
+    return NextResponse.json({ success: true, quotation: toCustomerQuotation(quotation) });
   } catch (error) {
     console.error("Quotation calc error:", error);
     if (error instanceof AirDestinationValidationError) {

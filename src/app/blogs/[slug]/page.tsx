@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, metaDescription, pageTitle as brandedTitle, shortTitle } from "@/lib/seo/page-metadata";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -184,11 +185,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = post.metaTitle ?? post.title;
-  const description = post.metaDescription ?? post.excerpt;
+  const title = shortTitle(post.metaTitle ?? post.title);
+  const description = metaDescription(post.metaDescription ?? post.excerpt);
 
   return {
-    title,
+    title: brandedTitle(title),
     description,
     ...(post.keywords ? { keywords: post.keywords } : {}),
     alternates: {
@@ -198,6 +199,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       url: absoluteUrl(`/blogs/${post.slug}`),
+      images: post.hero ? [{ url: post.hero, alt: post.heroAlt ?? title }] : [defaultSocialImage],
     },
   };
 }
@@ -275,7 +277,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <span className="max-w-[14rem] truncate text-white/80 sm:max-w-none">{post.category}</span>
           </nav>
           <div className="max-w-4xl">
-            <p className="inline-flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-[#fcc000]">
+            <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fcc000]">
               <span className="h-px w-8 bg-[#fcc000]" aria-hidden="true" />
               {post.category}
             </p>
@@ -326,7 +328,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
             <aside className="space-y-5 lg:sticky lg:top-8 lg:self-start">
               <section className="blog-article-card rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,192,0,0.09),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-7">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-[#fcc000]">At a glance</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#fcc000]">At a glance</p>
                 <h2 className="mt-3 font-[var(--font-display)] text-2xl text-white">The essentials</h2>
                 <div className="mt-6 border-t border-white/10 pt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Destinations</p>
@@ -348,7 +350,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               {!post.contentMarkdown && (
                 <>
                   <section className="blog-article-card rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.26em] text-[#fcc000]">A thoughtful trip starts here</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#fcc000]">A thoughtful trip starts here</p>
                     <h2 className="mt-3 font-[var(--font-display)] text-2xl leading-tight text-white">Make the journey your own.</h2>
                     <p className="mt-3 text-sm leading-7 text-white/60">
                       Use this guide to set your pace, then explore a route that fits your travel style.

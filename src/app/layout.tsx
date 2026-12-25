@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { StaticBreadcrumbSchema } from "@/components/breadcrumb-schema";
 import { siteConfig } from "@/lib/site";
+import { defaultSocialImage } from "@/lib/seo/page-metadata";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { SitePopups } from "@/components/site-popups";
 import { JsonLd } from "@/components/JsonLd";
@@ -38,13 +40,11 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: "/",
     siteName: siteConfig.name,
-    images: [{ url: "/images/package-cards/hero-images__hunza.avif", alt: "Hodophile Adventures Pakistan tours" }],
+    images: [defaultSocialImage],
   },
   twitter: {
+    // Title, description and image follow each page's openGraph values.
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: ["/images/package-cards/hero-images__hunza.avif"],
   },
   alternates: {
     canonical: "/",
@@ -109,6 +109,7 @@ export default function RootLayout({
             />
           </noscript>
         ) : null}
+        <StaticBreadcrumbSchema />
         <SitePopups />
         {children}
       </body>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageShell } from "@/components/page-shell";
 import { CompareTripsClient } from "@/components/travel-discovery";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Compare Pakistan Tour Routes",
+  title: brandedTitle("Compare Pakistan Tour Routes"),
   description: "Compare domestic Pakistan tour packages by listed price, duration, route, and optional fit to your explicit preferences.",
   alternates: {
     canonical: "/compare",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     title: "Compare Pakistan Tour Routes",
     description: "Review objective route details and see how selected journeys fit the preferences you choose.",
     url: absoluteUrl("/compare"),
+    images: [defaultSocialImage],
   },
 };
 

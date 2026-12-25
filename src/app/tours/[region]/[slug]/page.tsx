@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage } from "@/lib/seo/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -122,6 +123,7 @@ export async function generateMetadata({ params }: TourPackagePageProps): Promis
       title: item.label,
       description,
       url: absoluteUrl(item.href),
+      images: item.image ? [{ url: item.image, alt: item.label }] : [defaultSocialImage],
     },
   };
 }
@@ -279,7 +281,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
         <section id="available-departures" className="mt-10 rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:p-8">
           <div className="flex items-end justify-between gap-4 border-b border-stone-200 pb-5">
             <div>
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Canonical journeys</p>
+              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Available tours</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">{matchingPackages.length} matching {matchingPackages.length === 1 ? "journey" : "journeys"}</h2>
             </div>
             <Link href="/tours" className="text-sm font-medium text-stone-600 transition hover:text-[#8b6b00]">View all tours</Link>
@@ -288,7 +290,7 @@ export default async function TourPackagePage({ params }: TourPackagePageProps) 
             <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {matchingPackages.map((pkg) => (
                 <article key={pkg.id} className="group rounded-[1.5rem] border border-stone-200 bg-stone-50 p-5 transition hover:-translate-y-1 hover:border-[#fcc000] hover:bg-[#fff8df]">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#9a7600]">{pkg.duration}</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#9a7600]">{pkg.duration}</p>
                   <Link href={getPackagePath(pkg.id)} className="block">
                     <h3 className="mt-3 font-serif text-2xl leading-tight text-stone-900">{pkg.title}</h3>
                   </Link>

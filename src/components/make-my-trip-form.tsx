@@ -25,7 +25,8 @@ import {
   Users,
   TriangleAlert,
 } from "lucide-react";
-import type { QuotationBreakdown, QuotationInput } from "@/lib/pricingEngine";
+import type { CustomerQuotation } from "@/lib/customer-quotation";
+import type { QuotationInput } from "@/lib/pricingEngine";
 import { formatPKR } from "@/lib/currency";
 import {
   getHotelById,
@@ -89,7 +90,7 @@ import {
   type ItineraryGeneratorInput,
   type ItineraryPace,
 } from "@/lib/itinerary-generator";
-import { encodeBase64Json } from "@/lib/base64-json";
+import { saveQuotationSession } from "@/lib/quotation-session";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -238,7 +239,7 @@ const destinationCardDetails: Record<string, { image?: string; description: stri
   "Malam Jabba": { image: "/images/custom-malam-jabba.jpg", description: "Ski resort and mountain views" },
   "Fairy Meadows": { image: "/images/package-cards/destination-fairy-meadows-planner.webp", description: "Alpine meadow journeys" },
   Shogran: { image: "/images/custom-shogran.jpg", description: "Meadows and mountain views" },
-  "Nathia Gali": { image: "/images/custom-nathia-gali.png", description: "Forest-covered hills" },
+  "Nathia Gali": { image: "/images/custom-nathia-gali.webp", description: "Forest-covered hills" },
   Murree: { image: "/images/package-cards/images__honeymoon__murree-tour.webp", description: "Hill-station escapes" },
 };
 
@@ -273,7 +274,7 @@ function RouteItineraryPreview({ days, pricing }: { days?: RouteItineraryDay[]; 
       {days?.length ? <div className="mt-3 space-y-3 border-l border-[#fcc000] pl-3">
         {days.map((day) => (
           <div key={day.day}>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b6b00]">{day.day}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b6b00]">{day.day}</p>
             <p className="mt-1 text-sm font-semibold text-stone-900">{day.title}</p>
             <p className="mt-1 text-xs leading-5 text-stone-600">{day.description}</p>
           </div>
@@ -343,7 +344,7 @@ export function MakeMyTripForm() {
   };
 
   // UI state
-  const [quotation, setQuotation] = useState<QuotationBreakdown | null>(null);
+  const [quotation, setQuotation] = useState<CustomerQuotation | null>(null);
   const [quoteError, setQuoteError] = useState("");
   const [roadRouteResult, setRoadRouteResult] = useState<{
     itineraryKey: string;
@@ -376,7 +377,7 @@ export function MakeMyTripForm() {
   const [showCelebration, setShowCelebration] = useState(false);
   const [isInvalidCombination, setIsInvalidCombination] = useState(false);
   const [offRouteChargePKR, setOffRouteChargePKR] = useState(0);
-  const previousQuotationRef = useRef<QuotationBreakdown | null>(null);
+  const previousQuotationRef = useRef<CustomerQuotation | null>(null);
   const luxuryDropdownRef = useRef<HTMLDivElement | null>(null);
   const honeymoonDropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -928,7 +929,7 @@ export function MakeMyTripForm() {
           return;
         }
         setPromoValidation(data.quotation.promotion as PromotionSummary);
-        setQuotation(data.quotation as QuotationBreakdown);
+        setQuotation(data.quotation as CustomerQuotation);
         setPromoError("");
       })
       .catch(() => {
@@ -961,7 +962,7 @@ export function MakeMyTripForm() {
       })
         .then(async (response) => ({
           response,
-          body: await response.json() as { success?: boolean; quotation?: QuotationBreakdown; error?: string },
+          body: await response.json() as { success?: boolean; quotation?: CustomerQuotation; error?: string },
         }))
         .then(({ response, body }) => {
           if (customQuoteRequestRef.current !== requestId) return;
@@ -1990,13 +1991,7 @@ export function MakeMyTripForm() {
         tourType,
         jeepAddons: selectedPackageJeepAddons,
         jeepRideNames: selectedPackageJeepRides.map((ride) => ride.name),
-        // Include full breakdown
-        transportCost: quotation.transportCost,
-        hotelCost: quotation.hotelCost,
-        breakfastCost: quotation.breakfastCost,
-        jeepAddonsCost: quotation.jeepAddonsCost,
-        subtotal: quotation.subtotal,
-        markupAmount: quotation.markupAmount,
+        hasAccommodation: quotation.hasAccommodation,
         totalCost: quotation.totalCost + offRouteChargePKR,
         perPersonCost: quotation.perPersonCost + (offRouteChargePKR / (adults + kids)),
         offRouteChargePKR: offRouteChargePKR,
@@ -2118,22 +2113,17 @@ export function MakeMyTripForm() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        const serverQuotation = data.quotation as QuotationBreakdown;
-        quotationData.transportCost = serverQuotation.transportCost;
-        quotationData.hotelCost = serverQuotation.hotelCost;
-        quotationData.breakfastCost = serverQuotation.breakfastCost;
-        quotationData.jeepAddonsCost = serverQuotation.jeepAddonsCost;
-        quotationData.subtotal = serverQuotation.subtotal;
-        quotationData.markupAmount = serverQuotation.markupAmount;
+        const serverQuotation = data.quotation as CustomerQuotation;
+        quotationData.hasAccommodation = serverQuotation.hasAccommodation;
         quotationData.totalCost = serverQuotation.totalCost + offRouteChargePKR;
         quotationData.perPersonCost = serverQuotation.perPersonCost + offRouteChargePKR / Math.max(1, adults + kids);
         quotationData.promoCode = serverQuotation.promotion?.code;
         quotationData.promotion = serverQuotation.promotion;
         const serverPricesText = `Total: ${fmt(quotationData.totalCost)} | Per person: ${fmt(quotationData.perPersonCost)}`;
         (quotationData as any).description = `${packageText} | Vehicle: ${vehicleText}${hotelsSummary ? ` | Hotels: ${hotelsSummary}` : ""} | ${serverPricesText}`;
-        const encoded = encodeBase64Json(quotationData);
+        saveQuotationSession({ ...quotationData, leadSaved: data.leadSaved !== false });
         // Redirect to quotation edit page
-        router.push(`/quotation-edit?data=${encoded}`);
+        router.push("/quotation-edit");
       } else {
         // Handle API errors gracefully
         if (response.status === 403) {
@@ -2662,11 +2652,11 @@ export function MakeMyTripForm() {
   return (
     <div className="relative isolate flex min-h-screen items-center justify-center overflow-x-hidden bg-[radial-gradient(ellipse_at_12%_8%,rgba(252,192,0,0.38),transparent_28%),radial-gradient(ellipse_at_88%_18%,rgba(190,128,0,0.3),transparent_30%),radial-gradient(ellipse_at_72%_82%,rgba(252,192,0,0.22),transparent_32%),radial-gradient(ellipse_at_8%_78%,rgba(112,76,0,0.28),transparent_30%),linear-gradient(135deg,#080808_0%,#211906_38%,#100f0b_68%,#080808_100%)] px-4 pb-28 pt-8 sm:px-6 lg:px-0">
       <div className="make-my-trip-form relative z-10 mx-auto w-full max-w-7xl">
-        <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-black/30 px-4 py-3 backdrop-blur">
+        <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-stone-900/10 bg-white/80 px-4 py-3 backdrop-blur">
           <Link href="/" aria-label="Hodophile Adventures home" className="inline-flex items-center">
             <Image src="/images/package-cards/logo-transparent.webp" alt="Hodophile Adventures" width={180} height={52} className="h-10 w-auto" />
           </Link>
-          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fcc000] hover:text-white">
+          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-950 underline underline-offset-4 hover:no-underline">
             Back to home
           </Link>
         </div>
@@ -2766,7 +2756,7 @@ export function MakeMyTripForm() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
             <div className="relative z-10 flex min-h-[30rem] flex-col justify-between p-6 sm:min-h-[34rem] sm:p-10 lg:p-12">
               <div className="max-w-2xl">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffd84d] backdrop-blur-sm">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#ffd84d] backdrop-blur-sm">
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   Hodophile · Journey builder
                 </p>
@@ -2804,7 +2794,7 @@ export function MakeMyTripForm() {
                 <button
                   type="button"
                   onClick={() => setShowHoneymoonDropdown(!showHoneymoonDropdown)}
-                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
+                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
                 >
                   <Heart className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
                   Honeymoon Gateway
@@ -2834,7 +2824,7 @@ export function MakeMyTripForm() {
                 <button
                   type="button"
                   onClick={() => setShowLuxuryDropdown(!showLuxuryDropdown)}
-                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
+                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
                 >
                   <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" />Luxury Planning</span>
                 </button>
@@ -3080,7 +3070,7 @@ export function MakeMyTripForm() {
                     }`}
                   >
                     <span className="block text-xs font-semibold text-stone-950">{label}</span>
-                    <span className="mt-1 block text-[10px] leading-4 text-stone-600">{description}</span>
+                    <span className="mt-1 block text-xs leading-4 text-stone-600">{description}</span>
                   </button>
                 ))}
               </div>
@@ -3135,7 +3125,7 @@ export function MakeMyTripForm() {
                       />
                       <span className="relative z-10 min-w-0 flex-1 pb-2 pr-2 text-white">
                         <span className="block text-xs font-semibold leading-tight !text-white sm:text-sm">{city}</span>
-                        <span className="mt-1 block text-[9px] leading-tight !text-white/95 sm:text-[10px]">{cardDetails.description}</span>
+                        <span className="mt-1 block text-xs leading-tight !text-white/95 sm:text-xs">{cardDetails.description}</span>
                       </span>
                     </label>
                   );
@@ -3179,12 +3169,12 @@ export function MakeMyTripForm() {
                       return (
                         <div key={city} className="flex min-h-16 items-center justify-between gap-3 border border-stone-200 bg-[#fffdf8] px-3 py-2 text-stone-950">
                           <span className="min-w-0">
-                            <span className="block truncate text-[11px] font-semibold uppercase tracking-wide text-stone-800">{city === "Swat" ? "Kalam" : city}</span>
-                            <span className="mt-0.5 block text-[10px] text-stone-500">
+                            <span className="block truncate text-xs font-semibold uppercase tracking-wide text-stone-800">{city === "Swat" ? "Kalam" : city}</span>
+                            <span className="mt-0.5 block text-xs text-stone-500">
                               {nights === 0 ? "Day trip · transport only" : `${nights} night${nights === 1 ? "" : "s"}`}
                             </span>
                             {city === "Malam Jabba" ? (
-                              <span className="mt-0.5 block text-[10px] font-medium text-[#8b6b00]">
+                              <span className="mt-0.5 block text-xs font-medium text-[#8b6b00]">
                                 At least 1 night is required.
                               </span>
                             ) : null}
@@ -3239,7 +3229,7 @@ export function MakeMyTripForm() {
                   </div>
                   {!isInvalidCombination ? (
                     <div className="mt-4 border-t border-stone-200 pt-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Why this route works</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Why this route works</p>
                       <ul className="mt-2 grid gap-2 text-xs text-stone-700 sm:grid-cols-2">
                         <li className="flex items-start gap-2"><Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8b6b00]" /><span>Selected sequence passes route validation.</span></li>
                         {usesSeasonalRoadStopovers ? <li className="flex items-start gap-2"><Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8b6b00]" /><span>{seasonalRoadStopoverDescription.replace(/^By road, /, "")}</span></li> : null}
@@ -3332,7 +3322,7 @@ export function MakeMyTripForm() {
                     >
                       <span>
                         <span className="block text-xs font-semibold text-stone-950">{title}</span>
-                        <span className="mt-0.5 block text-[10px] text-stone-600">{detail}</span>
+                        <span className="mt-0.5 block text-xs text-stone-600">{detail}</span>
                       </span>
                       {isSelected ? <Check className="h-4 w-4 shrink-0 text-[#8b6b00]" aria-hidden="true" /> : null}
                     </button>
@@ -4215,8 +4205,8 @@ export function MakeMyTripForm() {
                         className={`flex min-h-20 flex-col items-start justify-between border p-3 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00] disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-stone-400 ${isSelected ? "border-[#b98d00] bg-[#fff9e8] ring-1 ring-[#fcc000]/50" : isSuitable ? "border-stone-300 bg-white hover:border-[#b98d00]" : "border-stone-200"}`}
                       >
                         <span className="text-xs font-semibold leading-4">{vehicle.name}</span>
-                        {capacityInfo ? <span className="mt-2 text-[10px] text-stone-500">{capacityInfo}</span> : null}
-                        {!isSuitable ? <span className="mt-2 text-[10px] leading-4 text-stone-500">Not suitable for {totalGuests} travellers</span> : null}
+                        {capacityInfo ? <span className="mt-2 text-xs text-stone-500">{capacityInfo}</span> : null}
+                        {!isSuitable ? <span className="mt-2 text-xs leading-4 text-stone-500">Not suitable for {totalGuests} travellers</span> : null}
                       </button>
                     );
                   })}
@@ -4353,9 +4343,9 @@ export function MakeMyTripForm() {
                   <div className="mt-4 border-t border-stone-200 pt-3" aria-live="polite">
                     <p className="text-xs font-semibold text-[#32633e]">Promo code {promoCode} applied - {promoValidation.discountPercent}% off</p>
                     <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-                      <div><dt className="text-[10px] uppercase tracking-[0.12em] text-stone-500">Original price</dt><dd className="mt-1 font-medium text-stone-700 line-through">{formatPKR(quotation?.promotion?.originalPrice ?? promoValidation.originalPrice)}</dd></div>
-                      <div><dt className="text-[10px] uppercase tracking-[0.12em] text-stone-500">20% discount</dt><dd className="mt-1 font-semibold text-[#32633e]">-{formatPKR(quotation?.promotion?.discountAmount ?? promoValidation.discountAmount)}</dd></div>
-                      <div><dt className="text-[10px] uppercase tracking-[0.12em] text-stone-500">Final price</dt><dd className="mt-1 font-bold text-stone-950">{formatPKR(quotation?.promotion?.finalPrice ?? promoValidation.finalPrice)}</dd></div>
+                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">Original price</dt><dd className="mt-1 font-medium text-stone-700 line-through">{formatPKR(quotation?.promotion?.originalPrice ?? promoValidation.originalPrice)}</dd></div>
+                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">20% discount</dt><dd className="mt-1 font-semibold text-[#32633e]">-{formatPKR(quotation?.promotion?.discountAmount ?? promoValidation.discountAmount)}</dd></div>
+                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">Final price</dt><dd className="mt-1 font-bold text-stone-950">{formatPKR(quotation?.promotion?.finalPrice ?? promoValidation.finalPrice)}</dd></div>
                     </dl>
                   </div>
                 ) : null}
@@ -4380,11 +4370,11 @@ export function MakeMyTripForm() {
                 </div>
                 <div className="mt-5 grid gap-5 border-y border-stone-200 py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                   <div>
-                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Your route</p>
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Your route</p>
                     <RouteVisualizer stops={configuredSummaryStops} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Journey notes</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Journey notes</p>
                     <p className="mt-2 text-sm leading-6 text-stone-700">
                       {selectedRoute?.itinerary || "A route summary is shown above. Detailed day-by-day information is not listed for this custom selection."}
                     </p>
@@ -4456,6 +4446,9 @@ export function MakeMyTripForm() {
                 </span>
               )}
             </button>
+            <p className="mt-3 text-center text-xs text-stone-600">
+              We use your details only to prepare and follow up on your trip. Read our <Link href="/privacy-policy" className="font-semibold underline underline-offset-2">Privacy Policy</Link>.
+            </p>
             </div>
 
             {plannerStep < 5 && (

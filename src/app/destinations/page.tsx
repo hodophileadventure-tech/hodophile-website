@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { JourneyCard } from "@/components/journey-card";
 import { PageHeroImage } from "@/components/page-hero-image";
@@ -7,7 +8,7 @@ import { absoluteUrl, destinations } from "@/lib/site";
 import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
 
 export const metadata: Metadata = {
-  title: "Pakistan Travel Destinations",
+  title: brandedTitle("Pakistan Travel Destinations"),
   description:
     "Explore popular domestic destinations in Pakistan including Hunza, Skardu, Murree, Swat, and Naran Kaghan.",
   alternates: {
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pakistan Travel Destinations",
     description:
-      "Destination pages for Pakistan travel SEO, family trips, and custom domestic tours.",
+      "Explore Hunza, Skardu, Swat, Naran and more, and plan a family or custom tour across Pakistan.",
     url: absoluteUrl("/destinations"),
+    images: [defaultSocialImage],
   },
 };
 
@@ -30,8 +32,8 @@ export default function DestinationsPage() {
         videoSrc="/videos/destinations-hero-upload.mp4"
         videoOverlay="subtle"
         eyebrow="Destinations"
-        title="The routes travelers search most when planning domestic Pakistan journeys."
-        description="Explore destination-led pages designed for discovery, route comparison, and premium itinerary planning."
+        title="Find your next destination in Pakistan."
+        description="Explore Pakistan's finest places, compare routes, and find the right season for your trip."
       />
 
       <section className="site-section-gap mx-auto grid max-w-[96rem] gap-6 md:grid-cols-2 xl:grid-cols-3">

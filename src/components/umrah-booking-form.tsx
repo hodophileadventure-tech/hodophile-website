@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import Link from "next/link";
+import React, { useState, useSyncExternalStore } from "react";
 import { whatsappUrl } from "@/lib/site";
 
 const hotelDistances = [100, 300, 500, 700, 900, 1100, 1400, 1600];
@@ -40,6 +41,9 @@ const indirectAirlines = [
 
 /* Selective route removed per spec - replaced by Ziyarat selectors */
 
+const subscribeToNothing = () => () => undefined;
+const readSelectedPackage = () => (new URLSearchParams(window.location.search).get("package") ?? "").slice(0, 120);
+
 export function UmrahBookingForm() {
   const initialTransportSelections = transportOptions.reduce((acc, option) => {
     acc[option.name] = option.choices[0].toLowerCase();
@@ -62,11 +66,8 @@ export function UmrahBookingForm() {
   const [makkahHotelDistance, setMakkahHotelDistance] = useState<number>(100);
   const [medinaHotelDistance, setMedinaHotelDistance] = useState<number>(100);
   const [transportSelections, setTransportSelections] = useState<Record<string, string>>(initialTransportSelections);
-  const [message, setMessage] = useState<string>(() => {
-    if (typeof window === "undefined") return "";
-    const packageName = new URLSearchParams(window.location.search).get("package");
-    return packageName ? `Selected package: ${packageName}` : "";
-  });
+  const [message, setMessage] = useState<string>("");
+  const selectedPackage = useSyncExternalStore(subscribeToNothing, readSelectedPackage, () => "");
   const [submissionStatus, setSubmissionStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -111,7 +112,7 @@ export function UmrahBookingForm() {
       selectedAirline,
       transportFlow,
       transportSelections,
-      message,
+      message: [selectedPackage && `Selected package: ${selectedPackage}`, message].filter(Boolean).join("\n"),
       source: "miqat-booking",
       website: "",
     };
@@ -165,7 +166,7 @@ export function UmrahBookingForm() {
   // routeLabel and routeChoices were removed per spec; no memoization needed
 
   return (
-    <section className="mt-12 rounded-[1.5rem] bg-gradient-to-br from-[#090909] to-[#0b0b0b] p-8 ring-1 ring-white/10 lg:p-12">
+    <section className="theme-preserve-dark mt-12 rounded-[1.5rem] text-white [color-scheme:dark] bg-gradient-to-br from-[#090909] to-[#0b0b0b] p-5 ring-1 sm:p-8 ring-white/10 lg:p-12">
       <div className="grid gap-6 lg:grid-cols-[1fr_420px] lg:items-start">
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-widest text-[#FCC000]">MIQAT Package Inquiry</p>
@@ -182,25 +183,31 @@ export function UmrahBookingForm() {
           <p className="mt-3 text-sm leading-6 text-stone-200">
             Send your details and our team will follow up with a tailored package proposal for Umrah travel, hotel distances and transfers.
           </p>
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex flex-wrap gap-3">
             <a
               href="/contact-us"
               className="inline-flex items-center gap-2 rounded-full bg-[#FCC000] px-4 py-2 text-sm font-semibold text-black shadow-sm"
             >
               Contact Us
             </a>
-            <a href={whatsappUrl("Hi Hodophile, I need help choosing a MIQAT Umrah package.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/80">
+            <a href={whatsappUrl("Hi Hodophile, I need help choosing a MIQAT Umrah package.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#FCC000] px-4 py-2 text-sm font-semibold text-black">
               WhatsApp MIQAT
             </a>
           </div>
         </aside>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 grid gap-6">
+      {selectedPackage ? (
+        <p className="mt-8 rounded-[1rem] border border-[#FCC000]/50 bg-[#FCC000]/10 px-5 py-4 text-sm text-white">
+          Your package: <strong className="text-[#FCC000]">{selectedPackage}</strong>
+        </p>
+      ) : null}
+
+      <form onSubmit={handleSubmit} className="mt-8 grid min-w-0 grid-cols-1 gap-6">
         <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
         <div className="grid gap-4 lg:grid-cols-2">
-          <label className="grid gap-2 text-sm text-stone-100">
-            Client Name *
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
+            Your name *
               <input
               type="text"
               required
@@ -214,7 +221,7 @@ export function UmrahBookingForm() {
             />
             {errors.name && <p className="text-red-400 text-sm">{errors.name}</p>}
           </label>
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Number *
               <input
               type="tel"
@@ -232,10 +239,10 @@ export function UmrahBookingForm() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Travel dates
             <div className="flex w-full gap-2">
-              <div className="flex-1 grid gap-1">
+              <div className="min-w-0 flex-1 grid gap-1">
                 <span className="text-xs text-stone-300">Start date *</span>
                 <input
                   type="date"
@@ -247,7 +254,7 @@ export function UmrahBookingForm() {
                   aria-label="Start date"
                 />
               </div>
-              <div className="flex-1 grid gap-1">
+              <div className="min-w-0 flex-1 grid gap-1">
                 <span className="text-xs text-stone-300">End date *</span>
                 <input
                   type="date"
@@ -264,7 +271,7 @@ export function UmrahBookingForm() {
               <p className="text-red-400 text-sm">{errors.startDate ?? errors.endDate}</p>
             )}
           </label>
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Adults *
             <input
               type="number"
@@ -280,7 +287,7 @@ export function UmrahBookingForm() {
             />
             {errors.adults && <p className="text-red-400 text-sm">{errors.adults}</p>}
           </label>
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Children
             <input
               type="number"
@@ -294,7 +301,7 @@ export function UmrahBookingForm() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Infants
             <input
               type="number"
@@ -311,7 +318,7 @@ export function UmrahBookingForm() {
                 Ziyarat
               </legend>
               <div className="grid gap-3">
-                <label className="grid gap-2 text-sm text-stone-100">
+                <label className="grid min-w-0 gap-2 text-sm text-stone-100">
                   Makkah ziyarat
                   <select
                     value={makkahZiyarat}
@@ -327,7 +334,7 @@ export function UmrahBookingForm() {
                   </select>
                 </label>
 
-                <label className="grid gap-2 text-sm text-stone-100">
+                <label className="grid min-w-0 gap-2 text-sm text-stone-100">
                   Medina ziyarat
                   <select
                     value={medinaZiyarat}
@@ -348,7 +355,7 @@ export function UmrahBookingForm() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Makkah hotel distance
             <select
               value={makkahHotelDistance}
@@ -363,7 +370,7 @@ export function UmrahBookingForm() {
             </select>
           </label>
 
-              <label className="grid gap-2 text-sm text-stone-100">
+              <label className="grid min-w-0 gap-2 text-sm text-stone-100">
                 Medina hotel distance
                 <select
                   value={medinaHotelDistance}
@@ -378,7 +385,7 @@ export function UmrahBookingForm() {
                 </select>
               </label>
 
-          <label className="grid gap-2 text-sm text-stone-100">
+          <label className="grid min-w-0 gap-2 text-sm text-stone-100">
             Hotel star category
             <select
               value={selectedStar}
@@ -533,7 +540,7 @@ export function UmrahBookingForm() {
           </div>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <label className="grid gap-2 text-sm text-stone-100">
+            <label className="grid min-w-0 gap-2 text-sm text-stone-100">
               {airlineType === "direct" ? "Direct airline" : "Indirect airline"}
               <select
                 value={selectedAirline}
@@ -566,7 +573,7 @@ export function UmrahBookingForm() {
           </div>
         )}
 
-        <label className="grid gap-2 text-sm text-stone-100 lg:col-span-1">
+        <label className="grid min-w-0 gap-2 text-sm text-stone-100 lg:col-span-1">
           Message for the team
           <textarea
             value={message}
@@ -583,6 +590,9 @@ export function UmrahBookingForm() {
         >
           {isSubmitting ? "Submitting request..." : "Submit booking request"}
         </button>
+        <p className="text-xs text-stone-300">
+          We use your details only to prepare your Umrah quote. Read our <Link href="/privacy-policy" className="font-semibold text-[#FCC000] underline underline-offset-2">Privacy Policy</Link>.
+        </p>
       </form>
     </section>
   );

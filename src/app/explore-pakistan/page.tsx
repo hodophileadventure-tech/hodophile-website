@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageShell } from "@/components/page-shell";
 import { ExplorePakistanPageContent } from "@/components/explore-pakistan-page";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Explore Pakistan | Private & Custom Pakistan Tours | Hodophile",
+  title: brandedTitle("Explore Pakistan | Private & Custom Pakistan Tours | Hodophile"),
   description:
     "Discover Pakistan with Hodophile. Explore private, customized and expertly planned journeys across Hunza, Skardu, the Karakoram and beyond.",
   alternates: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "Discover Pakistan with Hodophile. Explore private, customized and expertly planned journeys across Hunza, Skardu, the Karakoram and beyond.",
     url: absoluteUrl("/explore-pakistan"),
+    images: [defaultSocialImage],
   },
 };
 

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 
 import { PageShell } from "@/components/page-shell";
+import { HeroVideo } from "@/components/hero-video";
 import { TravelDiscoveryCatalog } from "@/components/travel-discovery";
 import { tourDiscoveryIdeas } from "@/lib/data/tour-discovery-ideas";
 import { tourPackages } from "@/lib/data/tour-packages";
@@ -10,7 +12,7 @@ import { getPackagePath } from "@/lib/data/package-routes";
 import { absoluteUrl, tourMenu } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pakistan Tours, Made Easy",
+  title: brandedTitle("Pakistan Tours, Made Easy"),
   description:
     "Browse domestic Pakistan tour packages for Hunza, Skardu, Murree, and more with clear, easy planning.",
   alternates: {
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
     description:
       "Domestic packages for families, couples, and groups traveling across Pakistan.",
     url: absoluteUrl("/tours"),
+    images: [defaultSocialImage],
   },
 };
 
@@ -35,7 +38,7 @@ export default function ToursPage() {
   return (
     <PageShell wide noTopPadding>
       <div className="site-full-bleed overflow-hidden">
-        <section className="theme-preserve-dark relative isolate flex min-h-[24rem] items-center overflow-hidden bg-[#090909] px-5 py-8 text-white sm:min-h-[28rem] sm:px-8 sm:py-10 lg:min-h-[32rem] lg:px-14">
+        <section className="tours-page-hero theme-preserve-dark relative isolate flex min-h-[24rem] items-center overflow-hidden bg-[#090909] px-5 py-8 text-white sm:min-h-[28rem] sm:px-8 sm:py-10 lg:min-h-[32rem] lg:px-14">
           <Image
             src="/images/package-cards/images__editorial__editorial-8.webp"
             alt="Scenic Pakistan mountain journey"
@@ -44,17 +47,11 @@ export default function ToursPage() {
             sizes="100vw"
             className="absolute inset-0 -z-20 object-cover"
           />
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            className="site-hero-video absolute inset-0 -z-20 h-full w-full object-cover"
-          >
-            <source src="/videos/tours-hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-          </video>
+          <HeroVideo
+            src="/videos/tours-hero.mp4"
+            poster="/images/video-posters/tours-hero.webp"
+            className="max-sm:origin-bottom max-sm:scale-[1.2] absolute inset-0 -z-20 h-full w-full object-cover"
+          />
           <div className="site-hero-overlay site-hero-overlay-video -z-10" aria-hidden="true" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
             <div className="flex flex-col justify-center py-3 lg:py-10">
@@ -88,15 +85,15 @@ export default function ToursPage() {
             <div className="grid max-w-md grid-cols-3 gap-x-4 border-t border-white/20 pt-5 sm:gap-x-6 lg:mb-2 lg:max-w-none lg:grid-cols-1 lg:gap-y-5 lg:border-l lg:border-t-0 lg:border-[#FCC000]/60 lg:pl-6 lg:pt-0">
               <div>
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">{String(journeyCount).padStart(2, "0")}</p>
-                <p className="mt-1 text-[0.58rem] uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-[0.65rem]">Curated journeys</p>
+                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">Curated journeys</p>
               </div>
               <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">{String(new Set(tourPackages.map((tourPackage) => tourPackage.region)).size).padStart(2, "0")}</p>
-                <p className="mt-1 text-[0.58rem] uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-[0.65rem]">Regions to explore</p>
+                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">Regions to explore</p>
               </div>
               <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">One team</p>
-                <p className="mt-1 text-[0.58rem] uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-[0.65rem]">From planning to return</p>
+                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">From planning to return</p>
               </div>
             </div>
           </div>

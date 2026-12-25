@@ -125,3 +125,8 @@ export const packageRouteRedirects = [
     permanent: true,
   },
 ];
+
+/** "6 Days Skardu" -> 6. Used to hide pages whose day-by-day plan is not ready. */
+export function getTitleDayCount(title: string): number {
+  return Number(title.match(/^(\d+)\s*Days\b/i)?.[1] ?? 0);
+}

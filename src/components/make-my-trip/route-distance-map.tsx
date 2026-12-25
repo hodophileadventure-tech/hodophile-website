@@ -127,7 +127,7 @@ export default function RouteDistanceMap({
     <section className="overflow-hidden rounded-[18px] border border-[#e8d7a3] bg-white shadow-sm" aria-label="Road route map">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-200 px-4 py-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Road route</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Road route</p>
           <p className="mt-1 text-sm font-semibold text-stone-950">Your stops, in selected order</p>
         </div>
         {loading ? <span role="status" className="text-xs text-stone-600">Calculating road route…</span> : null}
@@ -136,16 +136,16 @@ export default function RouteDistanceMap({
             <p className="text-lg font-bold tabular-nums text-stone-950">
               {route.estimatedDistanceKm.toLocaleString("en-PK", { maximumFractionDigits: 1 })} km
             </p>
-            <p className="text-[10px] text-stone-600">
+            <p className="text-xs text-stone-600">
               Estimated driving distance · {formatDuration(route.durationSeconds)}
             </p>
             {route.allowanceKm > 0 ? (
-              <p className="text-[10px] text-stone-500">
+              <p className="text-xs text-stone-500">
                 Includes {route.allowanceKm.toLocaleString("en-PK", { maximumFractionDigits: 1 })} km allowance
               </p>
             ) : null}
             {route.source === "MANUAL" ? (
-              <p className="mt-1 text-[10px] font-semibold text-[#8b6b00]">Distance manually adjusted by Hodophile</p>
+              <p className="mt-1 text-xs font-semibold text-[#8b6b00]">Distance manually adjusted by Hodophile</p>
             ) : null}
           </div>
         ) : null}

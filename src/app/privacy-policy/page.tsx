@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageShell } from "@/components/page-shell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: brandedTitle("Privacy Policy"),
   description: "How Hodophile Adventures collects, uses, protects and retains information submitted through our website.",
   alternates: { canonical: "/privacy-policy" },
 };

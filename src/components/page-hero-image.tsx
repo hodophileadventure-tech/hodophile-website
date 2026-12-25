@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroVideo } from "@/components/hero-video";
 
 type PageHeroImageProps = {
   image: string;
@@ -16,18 +17,11 @@ export function PageHeroImage({ image, imageAlt, videoSrc, eyebrow, title, descr
     <section className="site-full-bleed site-hero-height theme-preserve-dark isolate flex overflow-hidden bg-[#090909] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-10">
       <Image src={image} alt={imageAlt} fill preload sizes="100vw" className={`absolute inset-0 -z-20 ${imageClassName ?? "object-cover"}`} />
       {videoSrc && (
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+        <HeroVideo
+          src={videoSrc}
           poster={image}
-          aria-hidden="true"
-          className="site-hero-video absolute inset-0 -z-20 h-full w-full object-cover"
-        >
-          <source src={videoSrc} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-        </video>
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
       )}
       <div className={`site-hero-overlay${videoSrc && videoOverlay === "subtle" ? " site-hero-overlay-video" : ""} -z-10`} aria-hidden="true" />
       <div className="relative mx-auto grid w-full max-w-7xl items-center">

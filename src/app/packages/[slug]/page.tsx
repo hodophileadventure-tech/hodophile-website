@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaDescription, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ import { PageShell } from "@/components/page-shell";
 import { PackagePromoCode } from "@/components/package-promo-code";
 import { absoluteUrl, whatsappUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
-import { getPackageRouteSlug } from "@/lib/data/package-routes";
+import { getPackageRouteSlug, getTitleDayCount } from "@/lib/data/package-routes";
 import { tourPackages } from "@/lib/data/tour-packages";
 import { tourDiscoveryIdeas, type TourDiscoveryPriceGroup } from "@/lib/data/tour-discovery-ideas";
 import { PROMOTIONS } from "@/lib/promotions/promotion-config";
@@ -75,7 +76,8 @@ const allPackages: PackageDetail[] = [
   ...exclusiveOffers,
 ].map((item) => {
   const titleText = item.title;
-  const destinationName = titleText.replace(/^\d+\s*Days\s+/, "").trim();
+  const destinationName = titleText.replace(/^\d+\s*Days\s+/, "").replace(/\s+by Air$/i, "").trim();
+  const dayCount = getTitleDayCount(titleText);
   const base = {
     slug: item.id,
     routeSlug: getPackageRouteSlug(item.id),
@@ -94,13 +96,14 @@ const allPackages: PackageDetail[] = [
       "Custom route planning",
     ],
     attractions: [
-      `${destinationName} Valley`,
+      destinationName,
       "Scenic viewpoints",
       "Local culture and food",
       "Premium stay experience",
       "Photo-friendly stops",
     ],
-    itinerary: [
+    // The shared outline covers three days. Longer trips show the "being confirmed" note instead.
+    itinerary: dayCount > 3 ? [] : [
       {
         day: "Day 1",
         title: "Arrival & scenic setup",
@@ -405,9 +408,9 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
 
   return {
     title: pkg.slug === "swat-kalam-malam-jabba-4-days"
-      ? "4 Days Swat Kalam Malam Jabba Tour Package | Hodophile"
-      : pkg.title,
-    description: pkg.summary,
+      ? brandedTitle("4 Days Swat Kalam Malam Jabba Tour Package")
+      : brandedTitle(pkg.title),
+    description: metaDescription(pkg.summary),
     ...(pkg.itinerary.length === 0 ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/packages/${pkg.routeSlug}`,
@@ -416,6 +419,7 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
       title: pkg.title,
       description: pkg.summary,
       url: absoluteUrl(`/packages/${pkg.routeSlug}`),
+      images: [{ url: pkg.heroImage, alt: pkg.title }],
     },
   };
 }
@@ -621,7 +625,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
             {pkg.scheduleNote ? <p className="mt-4 border-l-2 border-[#fcc000] pl-3 text-sm font-medium leading-6 text-stone-700">Schedule note: {pkg.scheduleNote}</p> : null}
 
             <div className="mt-5 rounded-[1.25rem] border border-[#fcc000]/30 bg-[#fff8df] p-4">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-stone-500">Package Pricing</p>
+              <p className="text-xs uppercase tracking-[0.26em] text-stone-500">Package Pricing</p>
               {pkg.priceDisplay ? (
                 <div className="mt-3 text-sm text-stone-700">
                   <div className="flex items-center justify-between gap-3">
@@ -680,21 +684,21 @@ export default async function PackagePage({ params }: PackagePageProps) {
 
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               <div className="rounded-[1.25rem] border border-stone-200 bg-stone-50 p-4">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-stone-500">Duration</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-stone-500">Duration</p>
                 <p className="mt-2 text-lg font-semibold text-stone-900">{pkg.duration}</p>
               </div>
               <div className="rounded-[1.25rem] border border-stone-200 bg-stone-50 p-4">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-stone-500">Best for</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-stone-500">Best for</p>
                 <p className="mt-2 text-lg font-semibold text-stone-900">{pkg.bestFor ?? "Couples & groups"}</p>
               </div>
               <div className="rounded-[1.25rem] border border-stone-200 bg-stone-50 p-4">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-stone-500">Schedule note</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-stone-500">Schedule note</p>
                 <p className="mt-2 text-lg font-semibold text-stone-900">{pkg.scheduleNote || "Flexible dates"}</p>
               </div>
             </div>
 
             <div className="mt-6 rounded-[1.5rem] border border-[#fcc000]/25 bg-[#fff8df] p-5">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-stone-500">Price transparency</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-stone-500">Price transparency</p>
               {pkg.priceDisplay ? (
                 <div className="mt-4 rounded-[1rem] bg-white p-4 shadow-sm">
                   <p className="text-xs uppercase tracking-[0.2em] text-stone-500">{pkg.priceDisplay.label}</p>
@@ -808,7 +812,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                   <div className="mt-5 space-y-5 text-sm leading-7 text-stone-600">
                     {pkg.itinerary.map((item) => (
                       <div key={`${pkg.slug}-${item.day}`}>
-                        <p className="text-[11px] uppercase tracking-[0.34em] text-[#a37a00]">{item.day}</p>
+                        <p className="text-xs uppercase tracking-[0.34em] text-[#a37a00]">{item.day}</p>
                         <h3 className="mt-2 text-xl font-semibold text-stone-900">{item.title}</h3>
                         <p className="mt-2 text-sm leading-7 text-stone-600">{item.description}</p>
                       </div>
@@ -980,7 +984,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
           </div>
         </div>
       </section>
-      <div className="fixed bottom-3 left-3 right-3 z-40 md:hidden">
+      <div className="theme-preserve-dark fixed bottom-3 left-3 right-3 z-40 md:hidden">
         <div className="grid grid-cols-[1fr_auto] gap-2 rounded-2xl border border-white/20 bg-[#111]/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur">
           <Link
             href={`/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}&source=package`}

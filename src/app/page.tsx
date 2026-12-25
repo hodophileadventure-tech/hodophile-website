@@ -2,8 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageShell } from "@/components/page-shell";
+import { HeroVideo } from "@/components/hero-video";
 import { JourneyCard } from "@/components/journey-card";
 import { HomeQuickLeadForm } from "@/components/home-quick-lead";
 import { HomeFaqSection, HomeKarachiSection, HomeSeoSections } from "@/components/home-seo-content";
@@ -14,9 +16,9 @@ import { featuredTourCards } from "@/lib/data/featured-tour-cards";
 import { absoluteUrl, destinations } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pakistan Tour Packages | Domestic Tours by Hodophile Adventures",
+  title: brandedTitle("Pakistan Tour Packages | Domestic Tours by Hodophile Adventures"),
   description:
-    "Explore Pakistan tour packages for Hunza, Skardu, Swat, Naran, Kashmir and family holidays. Book private and group tours with clear itineraries, hotels and transport.",
+    "Explore Pakistan tour packages for Hunza, Skardu, Swat, Naran and Kashmir. Book private and group tours with clear itineraries, hotels and transport.",
   keywords: [
     "Pakistan tour packages",
     "domestic Pakistan tours",
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
     description:
       "Explore private and group Pakistan tours with clear itineraries, hotel options, transport, and local planning support.",
     url: absoluteUrl("/"),
+    images: [defaultSocialImage],
   },
   verification: {
     google: "1UimvQ9V43uPDIDakWvMPScY-iy3jqyuPl3dX_pUjx8",
@@ -142,22 +145,11 @@ export default function Home() {
             unoptimized
             className="absolute inset-0 object-cover"
           />
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
+          <HeroVideo
+            src="/videos/home-hero.mp4"
             poster={heroImage}
-            className="site-hero-video absolute inset-0 h-full w-full object-cover"
-          >
-            <source
-              src="/videos/home-hero.mp4"
-              type="video/mp4"
-              media="(prefers-reduced-motion: no-preference)"
-            />
-          </video>
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
         <div className="home-page-hero-content relative z-10 flex w-full items-end px-6 pb-10 pt-24 sm:pb-12 sm:pt-28 lg:px-16 lg:pb-14 lg:pt-32">
@@ -218,7 +210,7 @@ export default function Home() {
             <p className="mt-5 max-w-xl text-sm leading-7 text-stone-600">
               We plan the route around those moments. The right pace, the right people, the right amount of room for the unexpected. Because a memorable trip is felt long after the photographs are put away.
             </p>
-            <Link href="/about-us" className="mt-9 inline-flex border-b border-stone-900/40 pb-3 text-sm font-semibold uppercase tracking-[0.25em] text-stone-950 transition hover:border-[#b58900] hover:text-[#b58900]">
+            <Link href="/about-us" className="mt-9 inline-flex border-b border-stone-900/40 pb-3 text-sm font-semibold uppercase tracking-[0.25em] text-stone-950 transition hover:border-[#b58900] hover:text-[#7a5a00]">
               Our way of travelling ↗
             </Link>
           </div>
@@ -232,13 +224,13 @@ export default function Home() {
               <p className="eyebrow text-stone-600">The collection</p>
               <h2 className="display-serif mt-3 text-5xl font-normal leading-tight sm:text-6xl">
                 <span className="text-black">The country,</span>{' '}
-                <span className="text-[#b58900]">beautifully unfiltered.</span>
+                <span className="text-[#7a5a00]">beautifully unfiltered.</span>
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
                 Scenic valleys, alpine lakes, and heritage routes curated for smooth, memorable journeys.
               </p>
             </div>
-          <Link href="/destinations" className="text-sm font-bold uppercase tracking-[0.16em] text-stone-900 transition hover:text-[#b58900]">
+          <Link href="/destinations" className="text-sm font-bold uppercase tracking-[0.16em] text-stone-900 transition hover:text-[#7a5a00]">
             View all destinations ↗
           </Link>
         </div>
@@ -250,7 +242,7 @@ export default function Home() {
               href={destinationPackageLinks[destination.name] ?? "/destinations"}
               image={
                 destination.slug === "hunza"
-                  ? "/images/destinations/hunza-home-lake.png"
+                  ? "/images/destinations/hunza-home-lake.webp"
                   : destination.slug === "skardu"
                     ? "/images/package-cards/skardu-home-card.webp"
                     : destination.image
@@ -260,7 +252,7 @@ export default function Home() {
                 <img
                   src={
                     destination.slug === "hunza"
-                      ? "/images/destinations/hunza-home-lake.png"
+                      ? "/images/destinations/hunza-home-lake.webp"
                       : destination.slug === "skardu"
                         ? "/images/package-cards/skardu-home-card.webp"
                         : destination.image
@@ -358,11 +350,9 @@ export default function Home() {
             <div className="flex max-h-[min(70vh,42rem)] items-center justify-center bg-black">
               <video
                 src="/travel-kit-opt.mp4"
-                autoPlay
-                muted
-                loop
                 playsInline
-                preload="metadata"
+                preload="none"
+                poster="/images/video-posters/travel-kit.webp"
                 controls
                 aria-label="Hodophile travel-kit video"
                 className="max-h-[min(70vh,42rem)] max-w-full w-auto object-contain"
@@ -389,15 +379,6 @@ export default function Home() {
       <HomeFaqSection />
 
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
-        <a
-          href="https://www.messenger.com/t/hodophileadventure"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on Messenger"
-          className="flex h-14 w-14 items-center justify-center transition hover:-translate-y-0.5"
-        >
-          <img src="/images/icons/messenger-cta.png" alt="" width={56} height={56} className="h-14 w-14 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.28)]" />
-        </a>
         <a
           href="https://wa.me/923377777460"
           target="_blank"

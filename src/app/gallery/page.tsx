@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
@@ -16,7 +17,7 @@ const galleryImages = Array.from({ length: 136 }, (_, index) => {
 });
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: brandedTitle("Gallery"),
   description:
     "A visual gallery of the domestic Pakistan destinations featured across the Hodophile site.",
   alternates: {
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     title: "Gallery",
     description: "A gallery of Pakistan travel destinations and scenic route imagery.",
     url: absoluteUrl("/gallery"),
+    images: [defaultSocialImage],
   },
 };
 

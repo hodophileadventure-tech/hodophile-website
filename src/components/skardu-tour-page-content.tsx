@@ -174,7 +174,7 @@ function WhatsAppLink({ message, children }: { message: string; children: React.
       href={`${whatsappNumber}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10"
+      className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/25 bg-white px-5 py-3 text-sm font-semibold text-stone-950 transition hover:border-[#fcc000] hover:bg-stone-100"
     >
       {children}
     </a>
@@ -317,7 +317,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
         </section>
 
         <section id="available-departures" className="mt-12 scroll-mt-24">
-          <SectionHeading label="Canonical journeys">Affordable Skardu Tour Packages: 5 Matching Journeys</SectionHeading>
+          <SectionHeading label="Available tours">Affordable Skardu Tour Packages: 5 Matching Journeys</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">
             Compare every Skardu package in one place. Prices are listed per person. This destination page does not have one approved day by day plan for every departure, so open a package to review its itinerary and confirm the final schedule with our team.
           </p>

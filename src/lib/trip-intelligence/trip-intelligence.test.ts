@@ -29,8 +29,11 @@ const eastCandidateOne = makeSimilarityTrip("east-one", "East Candidate One", ["
 const eastCandidateTwo = makeSimilarityTrip("east-two", "East Candidate Two", ["east"], ["adventure"], "6 Days");
 const multiSeedTrips = [seedOne, seedTwo, seedThree, sharedCandidate, northCandidate, southCandidate, eastCandidateOne, eastCandidateTwo];
 
+// Looked up by id, so reordering the catalogue does not break these tests.
+const skarduDeosaiTrip = tourPackages.find((trip) => trip.id === "skardu-deosai-air-3-days")!;
+
 test("normalizeTrip converts existing package metadata into stable matching inputs", () => {
-  const trip = normalizeTrip(tourPackages[0]);
+  const trip = normalizeTrip(skarduDeosaiTrip);
 
   assert.equal(trip.id, "skardu-deosai-air-3-days");
   assert.deepEqual(trip.destinationSlugs, ["skardu", "naran"]);
@@ -52,7 +55,7 @@ test("calculateTripFit returns a deterministic score and transparent reasons", (
     departureMonth: "april",
   };
 
-  const result = calculateTripFit(preferences, tourPackages[0]);
+  const result = calculateTripFit(preferences, skarduDeosaiTrip);
 
   assert.ok(result.score >= 0);
   assert.ok(result.score <= 100);

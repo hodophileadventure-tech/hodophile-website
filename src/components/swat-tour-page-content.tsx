@@ -180,7 +180,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           </ol>
         </nav>
 
-        <section className="overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
+        <section className="theme-preserve-dark overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-64 sm:min-h-80 lg:min-h-[32rem]">
               <Image src={heroImage} alt={heroImageAlt} fill sizes="(max-width: 1024px) 100vw, 45vw" fetchPriority="high" className="object-cover" />
@@ -198,7 +198,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/make-my-trip" className="site-button-primary !text-black">Get a quote</Link>
-                <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Swat Valley Tour Packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10">WhatsApp an expert</a>
+                <a href={`${whatsappNumber}?text=${encodeURIComponent("Hi Hodophile, I am interested in Swat Valley Tour Packages. Please share availability and current rates.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/25 bg-white px-5 py-3 text-sm font-semibold text-stone-950 transition hover:border-[#fcc000] hover:bg-stone-100">WhatsApp an expert</a>
                 <Link href="/tours" className="site-button-secondary border-white/25 text-white">Back to Tours</Link>
               </div>
             </div>
@@ -249,7 +249,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
         </section>
 
         <section id="available-departures" className="mt-12 scroll-mt-24">
-          <SectionHeading label="Canonical journeys">Affordable Swat Valley Tour Packages: 2 Matching Journeys</SectionHeading>
+          <SectionHeading label="Available tours">Affordable Swat Valley Tour Packages: 2 Matching Journeys</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">Compare our Swat Kalam tour deals in one place. Prices are listed per person. This destination page does not have one approved day by day plan for every departure, so open a package to review its itinerary and confirm the final schedule with our team.</p>
           <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {swatPackages.map((tourPackage) => {
@@ -320,7 +320,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           <p className="mt-5 text-sm leading-7 text-stone-600">Our private road journeys start in Islamabad, close to Rawalpindi, and head north to Swat. Road access has improved with the motorway, which makes the drive smoother. Travelers from Lahore, Karachi, Faisalabad, and Multan can meet us in Islamabad or ask for a custom pickup plan.</p>
           <p className="mt-4 text-sm leading-7 text-stone-600">Browse northern <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">road journeys</Link> or compare <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Skardu Valley Tour Packages</Link> and <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Astore Valley Tour Packages</Link>. Our listed journeys run 4 and 6 days. Short Swat trips and 2, 3, or 5 day plans can be customized, and a weekend trip works for travelers who start in Islamabad. Longer 7, 8, or 10 day holidays can combine Swat with Shogran, Naran, and Kashmir.</p>
           <h3 className="mt-6 font-[var(--font-display)] text-2xl text-stone-950">Best time to visit Swat Valley</h3>
-          <p className="mt-3 text-sm leading-7 text-stone-600">Spring to autumn, roughly March to October, is best for green valleys and lakes, and winter brings snow to Malam Jabba. Read our guide to the <Link href="/10-best-places-to-visit-in-swat-in-winter/" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">best places to visit in Swat in winter</Link>. Road conditions can change, so we check them before each departure and plan realistic driving days.</p>
+          <p className="mt-3 text-sm leading-7 text-stone-600">Spring to autumn, roughly March to October, is best for green valleys and lakes, and winter brings snow to Malam Jabba. Read our guide to the <Link href="/blogs/snowfall-in-swat-2026-2027" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">best places to visit in Swat in winter</Link>. Road conditions can change, so we check them before each departure and plan realistic driving days.</p>
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">

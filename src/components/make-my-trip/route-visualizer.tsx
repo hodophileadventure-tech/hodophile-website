@@ -16,7 +16,7 @@ export function RouteVisualizer({ stops }: { stops: RouteStop[] }) {
           <span aria-hidden="true" className={`relative z-10 mt-1.5 h-3 w-3 shrink-0 border-2 ${index === 0 || index === stops.length - 1 ? "border-[#fcc000] bg-[#fcc000]" : "border-stone-400 bg-white"}`} />
           <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
             <span className="truncate text-sm font-medium text-stone-900">{stop.name}</span>
-            {typeof stop.nights === "number" && stop.nights > 0 ? <span className="shrink-0 text-[10px] text-stone-500">{stop.nights} night{stop.nights === 1 ? "" : "s"}</span> : null}
+            {typeof stop.nights === "number" && stop.nights > 0 ? <span className="shrink-0 text-xs text-stone-500">{stop.nights} night{stop.nights === 1 ? "" : "s"}</span> : null}
           </div>
         </li>
       ))}

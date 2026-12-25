@@ -143,31 +143,38 @@ test("includes the supplied Kashmir-area hotels and rates", () => {
     );
 
   assert.deepEqual(pricesByArea("Keran"), {
-    "Keran Neelum Elites": { Standard: 5000, Deluxe: 12000 },
-    "Keran Luxus": { Standard: 5000 },
-    "Keran Retreat": { Deluxe: 12000 },
+    "Keran Neelum Elites": { Standard: 5000, Deluxe: 15000 },
+    "Keran Luxus": { Standard: 5000, Deluxe: 15000 },
+    "Keran Retreat": { Deluxe: 15000, Executive: 25000 },
     "Keran Resort": { Deluxe: 12000 },
-    "Keran Residency": { Standard: 5000 },
+    "Keran Residency": { Standard: 5000, Deluxe: 15000, Executive: 25000 },
+    "Tember Resort": { "Executive Room": 25000 },
+    "Tourist Huts": { "Executive Room": 25000 },
   });
   assert.deepEqual(pricesByArea("Neelum"), {
     "Green Village": { Standard: 5000 },
-    "Cozy Cottage": { Deluxe: 12000 },
+    "Cozy Cottage": { Deluxe: 15000, Executive: 25000 },
     "Selina Inn": { Standard: 5000 },
     "Swiss Wood Cottage": { Executive: 25000 },
     "Neelum Green Hills": { Standard: 5000 },
     "Gillani Guest House": { Standard: 5000 },
   });
   assert.deepEqual(pricesByArea("Arangkel"), {
-    "State Continental": { Standard: 7000 },
+    "State Continental": { Standard: 7000, Deluxe: 15000, Executive: 25000 },
     "Arangkel Residency": { Standard: 7000 },
     Khanabados: { Executive: 25000 },
     "Gul Palace": { Standard: 7000 },
     "1+ Corridor": { Standard: 7000 },
+    "3 Dot Resort": { "Deluxe Room": 15000 },
+    "Tourist Motel": { "Deluxe Room": 15000 },
+    "Wanderlust Chapter 1": { "Executive Room": 25000 },
+    "Wanderlust Chapter 2": { "Executive Room": 25000 },
+    "Lime Wood Resort": { "Executive Room": 25000 },
   });
   assert.deepEqual(pricesByArea("Taobat"), {
     "Greenland Guest House": { Standard: 7000 },
     "Neelum Resort Taobat": { Deluxe: 15000 },
     "River Chalet by State Continental": { Executive: 27000 },
-    "Cedarwood Hotel": { Deluxe: 15000 },
+    "Cedarwood Hotel": { Deluxe: 15000, Executive: 25000 },
   });
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaDescription, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,8 +30,8 @@ export async function generateMetadata({ params }: NorthernAirTourPageProps): Pr
 
   const url = getNorthernAirTourPath(tour.id);
   return {
-    title: tour.title,
-    description: tour.summary,
+    title: brandedTitle(tour.title),
+    description: metaDescription(tour.summary),
     alternates: { canonical: url },
     openGraph: {
       title: tour.title,
@@ -138,7 +139,7 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
               </div>
               <p className="mt-5 rounded-xl bg-white/80 p-4 text-sm leading-6 text-stone-700">{tour.airfare}</p>
               <p className="mt-3 text-xs leading-5 text-stone-600">
-                Rates are shown as printed on the supplied package information. Confirm current rates, room configuration, and availability before booking.
+                Rates are shown as printed on the supplied package information. Please ask us for the latest rates, room configuration, and availability before booking.
               </p>
             </section>
 

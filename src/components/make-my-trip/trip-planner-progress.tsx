@@ -26,7 +26,7 @@ export function TripPlannerProgress({
     <nav aria-label="Trip designer progress" className="rounded-2xl border border-[#FCC000]/40 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.2),transparent_44%),radial-gradient(ellipse_at_100%_100%,rgba(153,103,0,0.18),transparent_42%),linear-gradient(120deg,#29200c,#15130e_58%,#1e1708)] px-4 py-5 shadow-[0_14px_36px_rgba(0,0,0,0.3)] sm:px-5">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Your journey, step by step</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Your journey, step by step</p>
           <p className="mt-1 text-sm font-semibold text-stone-950">{String(currentStep).padStart(2, "0")} / {String(steps.length).padStart(2, "0")} · {steps[currentStep - 1]?.label}</p>
         </div>
         <span className="text-xs font-semibold tabular-nums text-stone-600">{completion}% complete</span>
@@ -62,10 +62,10 @@ export function TripPlannerProgress({
                       : "border-transparent text-stone-400"
                 }`}
               >
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center text-[10px] font-bold ${isCurrent ? "bg-[#fcc000] text-stone-950" : isComplete ? "bg-stone-950 text-white" : "bg-stone-100 text-stone-500"}`}>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center text-xs font-bold ${isCurrent ? "bg-[#fcc000] text-stone-950" : isComplete ? "bg-stone-950 text-white" : "bg-stone-100 text-stone-500"}`}>
                   {isComplete ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : String(step.number).padStart(2, "0")}
                 </span>
-                <span className="hidden text-left text-[10px] font-semibold uppercase leading-tight tracking-[0.06em] sm:block">{step.label}</span>
+                <span className="hidden text-left text-xs font-semibold uppercase leading-tight tracking-[0.06em] sm:block">{step.label}</span>
                 <span className="sr-only sm:hidden">{step.label}</span>
               </button>
             </li>

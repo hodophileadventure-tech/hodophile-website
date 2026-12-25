@@ -198,7 +198,7 @@ const destinationGalleries = {
   shogran: {
     name: "Shogran",
     description: "A cool forested hill retreat with meadow views and an easy escape into the Kaghan Valley.",
-    images: [{ src: "/images/destinations/shogran-siri-paye.png", alt: "Siri Paye meadows in Shogran" }],
+    images: [{ src: "/images/destinations/shogran-siri-paye.webp", alt: "Siri Paye meadows in Shogran" }],
     highlights: ["Forest trails", "Siri Paye", "Meadow views", "Kaghan Valley"],
     journeyStyle: "Short, comfortable mountain breaks built around nature, rest, and scenic weather.",
     bestSeason: "May to October",
@@ -221,7 +221,7 @@ const destinationGalleries = {
   ormara: {
     name: "Ormara",
     description: "A relaxed Makran coast escape for beachside camping, open sea views, and slow weekend travel.",
-    images: [{ src: "/images/destinations/ormara-beach-camping.png", alt: "Beachside camping under a starry sky in Ormara" }],
+    images: [{ src: "/images/destinations/ormara-beach-camping.webp", alt: "Beachside camping under a starry sky in Ormara" }],
     highlights: ["Beach camping", "Makran coast", "Sea views", "Weekend escape"],
     journeyStyle: "A coastal route designed for relaxed travel, sea air, and simple logistics.",
     bestSeason: "October to March",
@@ -381,7 +381,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
             { label: "Travel style", value: destination.journeyStyle },
           ].map((fact) => (
             <div key={fact.label} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-stone-500">{fact.label}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">{fact.label}</p>
               <p className="mt-3 text-base leading-7 text-stone-800">{fact.value}</p>
             </div>
           ))}
@@ -389,7 +389,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
 
         <section className="site-section-gap grid gap-7 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="rounded-[2rem] border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#b98a00]">Why travelers choose it</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b98a00]">Why travelers choose it</p>
             <h2 className="mt-4 font-serif text-3xl font-semibold text-stone-950">A destination built for memorable route planning.</h2>
             <ul className="mt-6 space-y-4 text-base leading-7 text-stone-600">
               {destination.tripHighlights.map((point) => (
@@ -402,7 +402,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
           </div>
 
           <div className="rounded-[2rem] border border-stone-200 bg-stone-50 p-7">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-stone-500">Quick links</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Quick links</p>
             <div className="mt-5 space-y-3">
               {destination.routeSuggestions.map((route) => {
                 const linkedPackage = "journeyId" in route && route.journeyId ? getTourPackageById(route.journeyId) : undefined;
@@ -449,7 +449,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
                 >
                   <div className="flex items-start justify-between gap-4 border-b border-stone-300 pb-5">
                     <div>
-                      <p className="text-[0.65rem] uppercase tracking-[0.18em] text-stone-500">From</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-stone-500">From</p>
                       <p className="mt-1 text-xl font-semibold text-[#806000]">
                         {tourPackage.priceOnRequest
                           ? `Listed from PKR ${tourPackage.pricePerPerson.toLocaleString()} · confirm current rate`
@@ -466,10 +466,10 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
                     </Link>
                   </div>
                   <div className="mt-5 space-y-3 text-sm leading-6 text-stone-600">
-                    {tourPackage.scheduleNote && <p><span className="mr-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-stone-500">Schedule note</span>{tourPackage.scheduleNote}</p>}
-                    {tourPackage.transport && <p><span className="mr-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-stone-500">Transport</span>{tourPackage.transport.join("; ")}</p>}
-                    {tourPackage.includes && <p><span className="mr-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-stone-500">Includes</span>{tourPackage.includes.join("; ")}</p>}
-                    {tourPackage.excludes && <p><span className="mr-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-stone-500">Excludes</span>{tourPackage.excludes.join("; ")}</p>}
+                    {tourPackage.scheduleNote && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Schedule note</span>{tourPackage.scheduleNote}</p>}
+                    {tourPackage.transport && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Transport</span>{tourPackage.transport.join("; ")}</p>}
+                    {tourPackage.includes && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Includes</span>{tourPackage.includes.join("; ")}</p>}
+                    {tourPackage.excludes && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Excludes</span>{tourPackage.excludes.join("; ")}</p>}
                   </div>
                   {tourPackage.notes?.map((note) => <p key={note} className="mt-5 border-t border-stone-300 pt-4 text-xs leading-6 text-stone-500">{note}</p>)}
                 </JourneyCard>
@@ -479,7 +479,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
         )}
 
         <section className="site-section-gap rounded-[2rem] border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-stone-500">Frequently asked questions</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Frequently asked questions</p>
           <div className="mt-6 space-y-5">
             {destination.faq.map((item) => (
               <div key={item.question} className="rounded-2xl border border-stone-200 bg-stone-50 p-5">

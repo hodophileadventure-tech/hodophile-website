@@ -26,7 +26,7 @@ export const itineraryDestinationImages: Readonly<Record<string, string>> = {
   "Malam Jabba": "/images/custom-malam-jabba.jpg",
   "Fairy Meadows": "/images/package-cards/destination-fairy-meadows-planner.webp",
   Shogran: "/images/custom-shogran.jpg",
-  "Nathia Gali": "/images/custom-nathia-gali.png",
+  "Nathia Gali": "/images/custom-nathia-gali.webp",
   Murree: "/images/package-cards/images__honeymoon__murree-tour.webp",
 };
 

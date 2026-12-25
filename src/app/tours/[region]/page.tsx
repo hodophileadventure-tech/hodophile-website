@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ function findGroupByRegion(region: string) {
 
 function getRegionImage(region: string) {
   if (region === "southern-tours") {
-    return "/images/destinations/ormara-beach-camping.png";
+    return "/images/destinations/ormara-beach-camping.webp";
   }
   return destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif";
 }
@@ -50,6 +51,7 @@ export async function generateMetadata({ params }: RegionPageProps): Promise<Met
       title: group.label,
       description: `${group.label} by Hodophile Adventures with curated route pages and flexible planning.`,
       url: absoluteUrl(group.href),
+      images: [defaultSocialImage],
     },
   };
 }

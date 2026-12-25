@@ -67,7 +67,7 @@ export function MiqatHighlightSection() {
                 className="relative overflow-hidden rounded-[1.5rem] border border-white/10 shadow-[0_18px_55px_rgba(0,0,0,0.35)]"
               >
                 <Image
-                  src="/images/miqat-sunset.png"
+                  src="/images/miqat-sunset.webp"
                   alt="Sunset over the Kaaba and the Prophet's Mosque courtyard."
                   width={1672}
                   height={1024}

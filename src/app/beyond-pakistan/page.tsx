@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { JsonLd } from "@/components/JsonLd";
+import { HeroVideo } from "@/components/hero-video";
 import { JourneyCard } from "@/components/journey-card";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, whatsappUrl } from "@/lib/site";
@@ -40,7 +42,7 @@ const internationalPackages: InternationalPackage[] = [
     duration: "9 days · 8 nights",
     departure: "25 Oct & 15 Nov · year to be confirmed",
     price: "PKR 385,000",
-    image: "/images/international/dubai-thailand.png",
+    image: "/images/international/dubai-thailand.webp",
     imageAlt: "Dubai and Thailand holiday highlights",
     summary:
       "A two-country escape combining Bangkok temples and island time with Dubai city highlights and an evening desert safari.",
@@ -83,7 +85,7 @@ const internationalPackages: InternationalPackage[] = [
     duration: "Duration not specified",
     departure: "30 Oct & 30 Nov · year to be confirmed",
     price: "PKR 595,000",
-    image: "/images/international/china.png",
+    image: "/images/international/china.webp",
     imageAlt: "China holiday highlights",
     summary:
       "A city-led China itinerary spanning Beijing and Shanghai, from the Great Wall and Forbidden City to the Bund and Huangpu River.",
@@ -127,7 +129,7 @@ const internationalPackages: InternationalPackage[] = [
     duration: "11 days",
     departure: "15 Oct & 15 Nov · year to be confirmed",
     price: "PKR 550,000",
-    image: "/images/international/vietnam.png",
+    image: "/images/international/vietnam.webp",
     imageAlt: "Vietnam holiday highlights",
     summary:
       "A multi-stop journey through Hanoi, Ha Long Bay, Da Nang, Hoi An, Phu Quoc, and Saigon, with an overnight cruise and domestic flights.",
@@ -183,7 +185,7 @@ const internationalPackages: InternationalPackage[] = [
     duration: "Duration not specified",
     departure: "26 Oct · year to be confirmed",
     price: "PKR 399,000",
-    image: "/images/international/thailand-malaysia-sri-lanka.png",
+    image: "/images/international/thailand-malaysia-sri-lanka.webp",
     imageAlt: "Thailand, Malaysia, and Sri Lanka holiday highlights",
     summary:
       "A three-country group departure pairing Colombo and Kuala Lumpur with Bangkok, Genting Highlands, and Coral Island.",
@@ -227,7 +229,7 @@ const internationalPackages: InternationalPackage[] = [
     duration: "5 days · 4 nights",
     departure: "Every Sunday from Karachi",
     price: "PKR 170,000",
-    image: "/images/international/uzbekistan.png",
+    image: "/images/international/uzbekistan.webp",
     imageAlt: "Uzbekistan holiday highlights",
     summary:
       "A short Tashkent escape with a city tour, landmark architecture, and a mix of private airport transfers and shared sightseeing.",
@@ -266,7 +268,7 @@ const pageDescription =
   "Explore curated international holiday packages from Pakistan, with departures to Dubai, Thailand, China, Vietnam, Sri Lanka, Türkiye, and Uzbekistan.";
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: brandedTitle(pageTitle),
   description: pageDescription,
   alternates: {
     canonical: "/beyond-pakistan",
@@ -275,7 +277,7 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     url: absoluteUrl("/beyond-pakistan"),
-    images: ["/images/international/dubai-thailand.png"],
+    images: ["/images/international/dubai-thailand.webp"],
   },
   twitter: {
     card: "summary_large_image",
@@ -318,7 +320,7 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
       }
       bodyClassName="bg-[#fffefa] p-6 sm:p-8"
     >
-        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#806700]">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#806700]">
           The journey
         </p>
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-600">{pkg.summary}</p>
@@ -347,13 +349,13 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
           <div className="mt-6 space-y-6">
             <div className="flex items-start justify-between gap-5 border-l-2 border-[#c69a00] bg-[#f8f6f0] px-4 py-3">
               <div>
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-stone-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
                   Departure
                 </p>
                 <p className="mt-1 text-sm font-medium leading-6 text-stone-800">{pkg.departure}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-stone-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
                   Listed from
                 </p>
                 <p className="theme-preserve-dark mt-1 rounded-md bg-[#11110f] px-2 py-1 font-[var(--font-display)] text-xl font-bold text-[#FCC000]">
@@ -365,10 +367,10 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
             {pkg.sections.map((section, sectionIndex) => (
               <section key={section.title}>
                 <div className="flex items-center gap-3">
-                  <span className="font-[var(--font-display)] text-sm text-[#b08b16]">
+                  <span className="font-[var(--font-display)] text-sm text-[#7a5a00]">
                     {String(sectionIndex + 1).padStart(2, "0")}
                   </span>
-                  <h4 className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-stone-800">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-800">
                     {section.title}
                   </h4>
                 </div>
@@ -452,7 +454,7 @@ function JourneyPlanning() {
         <ol className="divide-y divide-stone-300 border-y border-stone-300">
           {steps.map((step) => (
             <li key={step.number} className="grid gap-3 py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-5">
-              <span className="font-[var(--font-display)] text-2xl text-[#b08b16]">{step.number}</span>
+              <span className="font-[var(--font-display)] text-2xl text-[#7a5a00]">{step.number}</span>
               <div>
                 <h3 className="font-[var(--font-display)] text-2xl text-stone-950">{step.title}</h3>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-stone-600">{step.description}</p>
@@ -480,27 +482,20 @@ export default function BeyondPakistanPage() {
         })}
       />
       <div className="site-full-bleed overflow-hidden">
-        <section className="site-hero-height theme-preserve-dark relative isolate flex items-center overflow-hidden bg-[#090909] px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-14 lg:py-10">
+        <section className="tours-page-hero site-hero-height theme-preserve-dark relative isolate flex items-center overflow-hidden bg-[#090909] px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-14 lg:py-10">
           <Image
-            src="/images/international/dubai-thailand.png"
+            src="/images/international/dubai-thailand.webp"
             alt=""
             fill
             priority
             sizes="100vw"
             className="absolute inset-0 -z-20 object-cover"
           />
-          <video
-            className="site-hero-video absolute inset-0 -z-20 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/images/international/dubai-thailand.png"
-            aria-hidden="true"
-          >
-            <source src="/videos/beyond-pakistan.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-          </video>
+          <HeroVideo
+            src="/videos/beyond-pakistan.mp4"
+            poster="/images/international/dubai-thailand.webp"
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+          />
           <div className="site-hero-overlay -z-10" aria-hidden="true" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
             <div className="flex flex-col justify-center py-3 lg:py-10">
@@ -538,19 +533,19 @@ export default function BeyondPakistanPage() {
             <div className="grid max-w-md grid-cols-3 gap-x-4 border-t border-white/20 pt-5 sm:gap-x-6 lg:mb-2 lg:max-w-none lg:grid-cols-1 lg:gap-y-5 lg:border-l lg:border-t-0 lg:border-[#FCC000]/60 lg:pl-6 lg:pt-0">
                 <div>
                   <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">06</p>
-                  <p className="mt-1 text-[0.58rem] uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-[0.65rem]">
+                  <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">
                     Curated journeys
                   </p>
                 </div>
                 <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                   <p className="font-[var(--font-display)] text-2xl font-bold text-[#FCC000] sm:text-3xl">PKR 170K</p>
-                  <p className="mt-1 text-[0.58rem] font-semibold uppercase leading-4 tracking-[0.14em] text-[#FCC000] sm:text-[0.65rem]">
+                  <p className="mt-1 text-xs font-semibold uppercase leading-4 tracking-[0.14em] text-[#FCC000] sm:text-xs">
                     Listed starting fare per person
                   </p>
                 </div>
                 <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                   <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">One team</p>
-                  <p className="mt-1 text-[0.58rem] uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-[0.65rem]">
+                  <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">
                     From planning to return
                   </p>
                 </div>
@@ -562,7 +557,7 @@ export default function BeyondPakistanPage() {
           <div className="absolute -right-24 -top-36 h-72 w-72 rounded-full bg-[#FCC000]/10 blur-3xl" />
           <div className="relative mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="shrink-0">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-[#FCC000]">
+              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#FCC000]">
                 A world of possibility
               </p>
               <p className="mt-1 font-[var(--font-display)] text-2xl text-white">Where will you go?</p>
@@ -587,7 +582,7 @@ export default function BeyondPakistanPage() {
             <div className="relative grid gap-8 border-y border-[#FCC000]/25 py-8 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:py-12">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FCC000]/65 to-transparent" />
               <div className="max-w-3xl">
-                <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+                <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
                   <span className="h-px w-10 bg-[#FCC000]" />
                   The Hodophile collection
                   <span className="h-px w-10 bg-[#FCC000]/45" />
@@ -603,7 +598,7 @@ export default function BeyondPakistanPage() {
                 </p>
                 <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border border-[#FCC000]/45 bg-[#FCC000]/[0.06] shadow-[0_0_42px_rgba(252,192,0,0.08)] sm:h-24 sm:w-24">
                   <span className="font-[var(--font-display)] text-3xl leading-none text-[#FCC000] sm:text-4xl">06</span>
-                  <span className="mt-1 text-[0.52rem] font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
+                  <span className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
                 </div>
               </div>
             </div>
@@ -658,7 +653,7 @@ export default function BeyondPakistanPage() {
                 <span aria-hidden="true" className="text-lg">↗</span>
               </Link>
             </div>
-            <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/35">
+            <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5 text-xs font-medium uppercase tracking-[0.2em] text-white/35">
               <span>Hodophile Adventures</span>
               <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
               <span>Go beyond</span>

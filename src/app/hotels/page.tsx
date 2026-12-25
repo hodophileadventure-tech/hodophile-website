@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 
 import { PageHeroImage } from "@/components/page-hero-image";
@@ -11,7 +12,7 @@ const fallbackImage = "/images/package-cards/images__editorial__editorial-3.webp
 const hotelCities = Array.from(new Set(hotels.map((hotel) => hotel.city))).sort();
 
 export const metadata: Metadata = {
-  title: "Hotel Gallery",
+  title: brandedTitle("Hotel Gallery"),
   description: "Browse Hodophile's hotel gallery organized by city, hotel, and room type.",
   alternates: {
     canonical: "/hotels",
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     title: "Hotel Gallery",
     description: "Browse Hodophile's hotel gallery organized by city, hotel, and room type.",
     url: absoluteUrl("/hotels"),
+    images: [defaultSocialImage],
   },
 };
 

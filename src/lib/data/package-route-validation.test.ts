@@ -388,7 +388,7 @@ test("Ormara Beach Night Camping uses its dedicated beach-camping image", () => 
   const journey = tourPackages.find((tourPackage) => tourPackage.id === "ormara-beach-camping");
 
   assert.ok(journey);
-  assert.equal(journey.image, "/images/package-cards/images__tour-packages__ormara-beach-camping.png");
+  assert.equal(journey.image, "/images/package-cards/images__tour-packages__ormara-beach-camping.webp");
 });
 
 test("provided Ormara and Skardu-Deosai-Naran itineraries match their listed trip durations", () => {

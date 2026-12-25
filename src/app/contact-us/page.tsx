@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 
 import { ContactForm } from "@/components/contact-form";
@@ -6,7 +7,7 @@ import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, siteConfig, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: brandedTitle("Contact Us"),
   description:
     "Talk with Hodophile Adventures about Pakistan destinations, custom routes, and planning your next trip.",
   alternates: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     title: "Contact Us",
     description: "Talk with our travel specialists about destinations, routes, and tailor-made Pakistan trips.",
     url: absoluteUrl("/contact-us"),
+    images: [defaultSocialImage],
   },
 };
 
@@ -44,6 +46,7 @@ export default async function ContactUsPage({ searchParams }: ContactUsPageProps
           sizes="(max-width: 1536px) 100vw, 1536px"
           className="absolute inset-0 -z-20 object-cover"
         />
+        <div className="site-hero-overlay -z-10" aria-hidden="true" />
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-[#FCC000]">
             <span className="h-px w-9 bg-[#FCC000]" aria-hidden="true" />

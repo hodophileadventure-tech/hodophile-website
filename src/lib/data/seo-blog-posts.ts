@@ -1628,7 +1628,7 @@ The exact route should depend on your arrival point, travel dates, road conditio
 
 Choosing the right travel dates is only one part of a successful Hunza holiday. You also need suitable transport, comfortable accommodation, a realistic route, and enough time for the main attractions.
 
-Explore our [Hunza destination guide](/destinations/hunza) to understand the main attractions, recommended trip duration, and available travel options. If you want to explore Hunza with another northern destination, check the [Skardu and Hunza tour package](/packages/skardu-and-hunza). For a seasonal trip focused on Hunza and Naltar, review our [10 days Hunza and Naltar tour](/packages/seasonal-4).
+Explore our [Hunza destination guide](/destinations/hunza) to understand the main attractions, recommended trip duration, and available travel options. If you want to explore Hunza with another northern destination, check the [Skardu and Hunza tour package](/packages/hunza-and-skardu). For a seasonal trip focused on Hunza and Naltar, review our [10 days Hunza and Naltar tour](/tours/featured/hunza-naltar).
 
 Before booking, share your travel dates, group size, preferred hotel category, and transport requirements. Ask for the current itinerary, inclusions, exclusions, and final price. Package details and availability can change by departure date.
 

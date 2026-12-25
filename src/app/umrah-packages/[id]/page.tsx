@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
+import { breadcrumbData, tripSchema } from "@/lib/seo/breadcrumbs";
 import { getUmrahPackage, umrahPackages } from "@/lib/data/umrah-packages";
 import { whatsappUrl } from "@/lib/site";
 
@@ -21,10 +24,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${pkg.name} ${pkg.duration}-Day Umrah Package | MIQAT by Hodophile`;
   const description = `${pkg.name} ${pkg.duration}-day Umrah package with Makkah and Madinah hotel options and room occupancy choices. Request a quote for your travel dates.`;
   return {
-    title,
+    title: brandedTitle(title),
     description,
     alternates: { canonical: `${miqatSiteUrl}/umrah-packages/${pkg.id}` },
-    openGraph: { title, description, url: `${miqatSiteUrl}/umrah-packages/${pkg.id}`, type: "website" },
+    openGraph: { title, description, url: `${miqatSiteUrl}/umrah-packages/${pkg.id}`, type: "website", images: [defaultSocialImage] },
   };
 }
 
@@ -34,10 +37,17 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
   if (!pkg) notFound();
 
   const inquiry = `Hi Hodophile, I'm interested in the ${pkg.name} ${pkg.duration}-day Umrah package. Please share availability and booking details.`;
-  const quoteUrl = `/umrah-packages/book?package=${encodeURIComponent(`${pkg.name} ${pkg.duration}-Day Umrah Package`)}`;
+  const packageName = `${pkg.name} ${pkg.duration}-Day Umrah Package`;
+  const quoteUrl = `/umrah-packages/book?package=${encodeURIComponent(packageName)}`;
 
   return (
     <PageShell wide>
+      <JsonLd
+        data={[
+          breadcrumbData([["Umrah Packages", "/umrah-packages"], [`${pkg.name} ${pkg.duration} Days`, `/umrah-packages/${pkg.id}`]]),
+          tripSchema({ name: `${pkg.name} ${pkg.duration}-Day Umrah Package`, description: pkg.tagline ?? `${pkg.duration}-day Umrah package with hotels in Makkah and Madinah.`, path: `/umrah-packages/${pkg.id}` }),
+        ]}
+      />
       <div className="text-[var(--text-primary)]">
         <section className="border-b border-[#d6d1c5] px-4 site-section-space sm:px-8 lg:px-14">
           <div className="mx-auto max-w-5xl">
@@ -70,7 +80,18 @@ export default async function UmrahPackageDetailPage({ params }: PageProps) {
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b7000]">Room options</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {(["quint", "quad", "triple", "double"] as const).map((room) => <div key={room} className="border border-[#dedbd2] bg-[#f7f5ef] p-5"><p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#777]">{room === "quint" ? "5-Person" : room === "quad" ? "4-Person" : room}</p><p className="mt-3 text-base font-semibold">Quote on request</p></div>)}
+              {["5-Person", "4-Person", "Triple", "Double"].map((room) => (
+                <div key={room} className="border border-[#dedbd2] bg-[#f7f5ef] p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#666]">{room} room</p>
+                  <Link
+                    href={`/umrah-packages/book?package=${encodeURIComponent(`${packageName} (${room} room)`)}`}
+                    aria-label={`Quote on request for a ${room} room`}
+                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center bg-[#FCC000] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100]"
+                  >
+                    Quote on request
+                  </Link>
+                </div>
+              ))}
             </div>
             <p className="mt-6 text-sm leading-7 text-[#666]">Availability, airline routing, and final hotel confirmation are reviewed with the MIQAT team for your travel dates.</p>
           </div>

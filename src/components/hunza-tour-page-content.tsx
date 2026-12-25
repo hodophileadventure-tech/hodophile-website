@@ -143,7 +143,7 @@ function WhatsAppLink({ message, children }: { message: string; children: React.
       href={`${whatsappNumber}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:bg-white/10"
+      className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone-900/25 bg-white px-5 py-3 text-sm font-semibold text-stone-950 transition hover:border-[#fcc000] hover:bg-stone-100"
     >
       {children}
     </a>
@@ -273,7 +273,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
         </section>
 
         <section id="available-departures" className="mt-12 scroll-mt-24">
-          <SectionHeading label="Canonical journeys">Affordable Hunza Valley Tour Packages: 2 Matching Journeys</SectionHeading>
+          <SectionHeading label="Available tours">Affordable Hunza Valley Tour Packages: 2 Matching Journeys</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">
             This destination page does not have one approved day-by-day plan for every departure. Open a package to review its itinerary and confirm the final schedule with our team.
           </p>
@@ -381,7 +381,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
               Our road journey starts in Islamabad and follows the Karakoram Highway, a classic Hunza road trip. If you prefer speed, the air journey uses flights from Karachi, Lahore, or Islamabad and links Hunza with Skardu.
             </p>
             <p>
-              Browse northern <Link href="/tours/northern-tours" className="font-semibold text-[#806000] underline underline-offset-4">road journeys</Link> or <Link href="/tours/northern-tours/by-air-or-road" className="font-semibold text-[#806000] underline underline-offset-4">flights and itineraries</Link>. Our listed journeys run 7 and 8 days, so a one-week Hunza tour is covered by the air plan. Short Hunza Valley tour packages and 3, 4, 5, or 6 day plans can be customized, though a weekend is too short for the full mountain circuit.
+              Browse northern <Link href="/tours/northern-tours" className="font-semibold text-[#806000] underline underline-offset-4">road journeys</Link> or <Link href="/tours/northern-tours" className="font-semibold text-[#806000] underline underline-offset-4">flights and itineraries</Link>. Our listed journeys run 7 and 8 days, so a one-week Hunza tour is covered by the air plan. Short Hunza Valley tour packages and 3, 4, 5, or 6 day plans can be customized, though a weekend is too short for the full mountain circuit.
             </p>
           </div>
         </section>

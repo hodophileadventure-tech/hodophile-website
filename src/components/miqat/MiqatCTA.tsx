@@ -13,7 +13,7 @@ export function MiqatCTA() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto w-full max-w-7xl overflow-hidden rounded-[1.5rem] border border-white/10"
+        className="theme-preserve-dark mx-auto w-full max-w-7xl overflow-hidden rounded-[1.5rem] border border-white/10"
       >
         <div className="relative h-[min(60vh,42rem)] min-h-[28rem]">
           <Image
