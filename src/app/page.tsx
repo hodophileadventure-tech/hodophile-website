@@ -153,7 +153,7 @@ export default function Home() {
             className="site-hero-video absolute inset-0 h-full w-full object-cover"
           >
             <source
-              src="/hero-video-opt.mp4"
+              src="/videos/home-hero.mp4"
               type="video/mp4"
               media="(prefers-reduced-motion: no-preference)"
             />
