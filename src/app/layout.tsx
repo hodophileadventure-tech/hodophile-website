@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 
 const GA_TRACKING_ID =
   process.env.NEXT_PUBLIC_GA_TRACKING_ID || process.env.NEXT_PUBLIC_GA_ID;
+const GOOGLE_TAG_MANAGER_ID =
+  process.env.NEXT_PUBLIC_GTM_ID || "GTM-KTZ7XWNS";
 const FACEBOOK_PIXEL_ID =
   process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID || "1993102121396051";
 
@@ -59,6 +61,14 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="site-theme site-page-gradient min-h-full flex flex-col font-[var(--font-body)] text-[var(--text-primary)]">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a
           href="#main-content"
           className="sr-only fixed left-4 top-4 z-[200] rounded-md bg-[#FCC000] px-4 py-3 font-semibold text-black focus:not-sr-only"
@@ -81,7 +91,11 @@ export default function RootLayout({
             },
           }}
         />
-        <AnalyticsScripts gaTrackingId={GA_TRACKING_ID} facebookPixelId={FACEBOOK_PIXEL_ID} />
+        <AnalyticsScripts
+          gaTrackingId={GA_TRACKING_ID}
+          googleTagManagerId={GOOGLE_TAG_MANAGER_ID}
+          facebookPixelId={FACEBOOK_PIXEL_ID}
+        />
         {FACEBOOK_PIXEL_ID ? (
           <noscript>
             <img

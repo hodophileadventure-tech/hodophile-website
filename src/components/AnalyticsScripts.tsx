@@ -8,13 +8,34 @@ import { trackEvent } from "@/lib/analytics";
 
 export function AnalyticsScripts({
   gaTrackingId,
+  googleTagManagerId,
   facebookPixelId,
 }: {
   gaTrackingId?: string;
+  googleTagManagerId?: string;
   facebookPixelId?: string;
 }) {
   const pathname = usePathname();
   const lastTrackedPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!googleTagManagerId) return undefined;
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js",
+    });
+
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${googleTagManagerId}`;
+    document.head.appendChild(gtmScript);
+
+    return () => {
+      gtmScript.remove();
+    };
+  }, [googleTagManagerId]);
 
   useEffect(() => {
     if (gaTrackingId) {
