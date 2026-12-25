@@ -226,7 +226,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
           </ol>
         </nav>
 
-        <section className="overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
+        <section className="overflow-hidden rounded-2xl border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-64 sm:min-h-80 lg:min-h-[32rem]">
               <Image
@@ -281,7 +281,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
         </section>
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Route overview">Best Skardu Valley Tour Packages</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">
               Skardu Valley tour packages bundle your hotels, road or air transport, sightseeing, and local support into one clear plan. They suit families, couples, friends, and first time visitors who want to see Baltistan without planning it alone. Hodophile designs every Skardu Valley trip package around real routes from Islamabad and Karachi, through Chilas to Skardu, Deosai, Khaplu, Hunza, and Naran.
@@ -309,7 +309,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
             </div>
           </article>
 
-          <article className="rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <p className="eyebrow text-stone-600">Plan with clarity</p>
             <h3 className="mt-3 font-[var(--font-display)] text-2xl text-stone-950">What drives the final price</h3>
             <ListItems items={priceFactors} />
@@ -328,8 +328,8 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
               const whatsappMessage = `Hi Hodophile, I am interested in ${tourPackage.title}. Please confirm availability and the best current price.`;
 
               return (
-                <article key={tourPackage.id} className="group flex h-full flex-col rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70 hover:shadow-[0_20px_44px_rgba(54,44,18,0.11)]">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">{tourPackage.duration}</p>
+                <article key={tourPackage.id} className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70 hover:shadow-[0_20px_44px_rgba(54,44,18,0.11)]">
+                  <p className="text-xs font-semibold text-[#8b6b00]">{tourPackage.duration}</p>
                   <h3 className="mt-3 font-[var(--font-display)] text-xl leading-tight text-stone-950">
                     <Link href={packagePath} className="transition hover:text-[#806000]">{heading}</Link>
                   </h3>
@@ -344,14 +344,14 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
                     <span className="ml-1 font-normal text-stone-500">per person</span>
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <Link href={packagePath} className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-700 underline decoration-[#fcc000] underline-offset-4">
+                    <Link href={packagePath} className="text-xs font-semibold text-stone-700 underline decoration-[#fcc000] underline-offset-4">
                       View journey
                     </Link>
                     <a
                       href={`${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#1f6b4a] px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:bg-[#174f37]"
+                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#1f6b4a] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#174f37]"
                     >
                       Check availability
                     </a>
@@ -367,7 +367,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Skardu Valley tour packages with hotel, transport, and meals">
             What Is Included in Our Skardu Tour Packages
           </SectionHeading>
@@ -387,7 +387,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Made for every traveler">
               Skardu Family Tour Packages, Honeymoon Trips, and Group Journeys
             </SectionHeading>
@@ -404,13 +404,13 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
             </p>
             <p className="mt-4 text-sm leading-7 text-stone-600">
               Luxury and budget Skardu plans both exist, and foreign tourists can request a customized itinerary with extra days. Not sure what fits? Try our{" "}
-              <Link href="/trip-suggestions" className="font-semibold text-[#806000] underline underline-offset-4">Trip Finder</Link>{" "}
+              <Link href="/trip-suggestions" className="font-semibold text-[#806000] underline underline-offset-4">Find a Tour</Link>{" "}
               or tell us your dates through{" "}
-              <Link href="/make-my-trip" className="font-semibold text-[#806000] underline underline-offset-4">Make My Trip</Link>.
+              <Link href="/make-my-trip" className="font-semibold text-[#806000] underline underline-offset-4">Custom Trip</Link>.
             </p>
           </article>
 
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Lakes, forts, and plateaus">
               Skardu Sightseeing Tours: Lakes, Forts, and Deosai
             </SectionHeading>
@@ -434,7 +434,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Choose how you travel">
               Skardu Tour Packages from Karachi, Lahore, and Islamabad
             </SectionHeading>
@@ -452,7 +452,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
               <Link href="/tours/northern-tours/swat-valley-tour-packages" className="font-semibold text-[#806000] underline underline-offset-4">Swat Valley Tour Packages</Link>.
             </p>
           </article>
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Skardu tour booking">Skardu Travel Planning and Booking Services</SectionHeading>
             <p className="mt-4 text-sm leading-7 text-stone-600">
               Book Skardu Valley tour packages online or on WhatsApp. Our Skardu tour planning services cover hotel booking assistance, private transport, tour guide services, sightseeing, and full tour management. We also coordinate group arrangements, family travel planning, and road trip planning, with travel assistance before and during your trip.
@@ -463,12 +463,12 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
           </article>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Why travelers trust us">Why Choose Hodophile for Skardu Tours</SectionHeading>
           <ListItems items={trustPoints} />
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#fcc000]/25 bg-[radial-gradient(circle_at_95%_0%,rgba(252,192,0,0.2),transparent_38%),linear-gradient(135deg,#171717,#262218)] p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.16)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#fcc000]/25 bg-[radial-gradient(circle_at_95%_0%,rgba(252,192,0,0.2),transparent_38%),linear-gradient(135deg,#171717,#262218)] p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.16)] md:p-8">
           <h2 className="display-serif text-3xl leading-tight text-white sm:text-4xl">Book your Skardu adventure with Hodophile</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">
             Share your dates and group size, and we will confirm availability and the best current price for your Skardu journey.
@@ -481,7 +481,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Frequently asked">Questions Travelers Usually Ask</SectionHeading>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {faqs.map((faq) => (
@@ -493,7 +493,7 @@ export function SkarduTourPageContent({ packages }: { packages: TourPackage[] })
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <p className="eyebrow text-stone-600">Need a custom plan?</p>
           <h2 className="display-serif mt-3 text-3xl leading-tight text-stone-950 sm:text-4xl">
             Tell us your dates and we will tailor the route around you.

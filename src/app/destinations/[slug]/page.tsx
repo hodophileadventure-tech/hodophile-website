@@ -8,6 +8,7 @@ import { JourneyCard } from "@/components/journey-card";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, destinationTourPageRedirects } from "@/lib/site";
 import { getTourPackageById, getTourPackagesForDestination } from "@/lib/data/tour-packages";
+import { destinationGuides } from "@/lib/data/route-guides";
 import { getPackagePath } from "@/lib/data/package-routes";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 
@@ -336,6 +337,8 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
   }
 
   const packages = getTourPackagesForDestination(slug);
+  const guide = destinationGuides[slug];
+  const faqs = [...destination.faq, ...(guide?.faqs ?? [])];
 
   return (
     <>
@@ -354,8 +357,8 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
       <PageShell wide>
         <section className="space-y-6">
           <div>
-            <Link href="/destinations" className="text-sm font-medium text-[#ffc000] hover:text-[#ffd24d]">
-              ← Back to destinations
+            <Link href="/destinations" className="site-text-link text-sm">
+              Back to destinations
             </Link>
             <h1 className="mt-6 font-serif text-3xl font-semibold text-stone-950 sm:text-4xl">{destination.name}</h1>
             <p className="mt-4 max-w-3xl text-lg leading-8 text-stone-600">{destination.description}</p>
@@ -365,7 +368,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
             {destination.highlights.map((highlight) => (
               <span
                 key={highlight}
-                className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-sm text-[#fcc000]"
+                className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-sm text-[#7a5a00]"
               >
                 {highlight}
               </span>
@@ -381,16 +384,16 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
             { label: "Travel style", value: destination.journeyStyle },
           ].map((fact) => (
             <div key={fact.label} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">{fact.label}</p>
+              <p className="text-xs font-semibold text-stone-500">{fact.label}</p>
               <p className="mt-3 text-base leading-7 text-stone-800">{fact.value}</p>
             </div>
           ))}
         </section>
 
         <section className="site-section-gap grid gap-7 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[2rem] border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b98a00]">Why travelers choose it</p>
-            <h2 className="mt-4 font-serif text-3xl font-semibold text-stone-950">A destination built for memorable route planning.</h2>
+          <div className="rounded-2xl border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
+            <p className="text-xs font-semibold text-[#7a5a00]">Highlights</p>
+            <h2 className="mt-4 font-serif text-3xl font-semibold text-stone-950">What you will enjoy</h2>
             <ul className="mt-6 space-y-4 text-base leading-7 text-stone-600">
               {destination.tripHighlights.map((point) => (
                 <li key={point} className="flex gap-3">
@@ -401,8 +404,8 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
             </ul>
           </div>
 
-          <div className="rounded-[2rem] border border-stone-200 bg-stone-50 p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Quick links</p>
+          <div className="rounded-2xl border border-stone-200 bg-stone-50 p-7">
+            <p className="text-xs font-semibold text-stone-500">Quick links</p>
             <div className="mt-5 space-y-3">
               {destination.routeSuggestions.map((route) => {
                 const linkedPackage = "journeyId" in route && route.journeyId ? getTourPackageById(route.journeyId) : undefined;
@@ -422,18 +425,48 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
           </div>
         </section>
 
+        {guide ? (
+          <div className="max-w-4xl">
+            <section className="site-section-gap">
+              <h2>Suggested plan in {destination.name}</h2>
+              <ol className="mt-5 divide-y divide-stone-200 border-y border-stone-200">
+                {guide.plan.map((step) => (
+                  <li key={step.label} className="grid gap-1 py-4 sm:grid-cols-[6rem_1fr] sm:gap-4">
+                    <span className="text-base font-bold text-stone-950">{step.label}</span>
+                    <span className="text-base text-stone-700">{step.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section className="site-section-gap">
+              <h2>What it costs</h2>
+              <p className="mt-3 text-base text-stone-700">{guide.cost}</p>
+            </section>
+            <section className="site-section-gap">
+              <h2>When to go</h2>
+              <p className="mt-3 text-base text-stone-700">{guide.season}</p>
+            </section>
+            <section className="site-section-gap">
+              <h2>Good to know</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base text-stone-700">
+                {guide.tips.map((tip) => <li key={tip}>{tip}</li>)}
+              </ul>
+            </section>
+          </div>
+        ) : null}
+
         {packages.length > 0 && (
-          <section className="site-section-gap relative overflow-hidden rounded-[2rem] bg-[#0b0b0b] px-5 py-8 text-white shadow-[0_28px_70px_rgba(11,11,11,0.16)] sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+          <section className="site-section-gap relative overflow-hidden rounded-2xl bg-[#0b0b0b] px-5 py-8 text-white shadow-[0_28px_70px_rgba(11,11,11,0.16)] sm:px-8 sm:py-10 lg:px-12 lg:py-12">
             <div className="pointer-events-none absolute right-[-5rem] top-[-7rem] h-64 w-64 rounded-full border border-[#fcc000]/20" />
             <div className="pointer-events-none absolute right-8 top-8 h-24 w-24 rounded-full border border-[#fcc000]/10" />
 
             <div className="relative flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#fcc000]">Curated journeys</p>
-                <h2 className="mt-4 max-w-xl font-serif text-3xl font-normal leading-tight sm:text-4xl">{destination.name} journeys, thoughtfully arranged.</h2>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60">Choose a considered route with transparent pricing, carefully planned transport, and the freedom to travel at your own pace.</p>
+                <p className="text-xs font-semibold text-[#fcc000]">Packages</p>
+                <h2 className="mt-4 max-w-xl font-serif text-3xl font-normal leading-tight sm:text-4xl">{destination.name} tour packages</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60">Compare the length, price and what is included.</p>
               </div>
-              <p className="shrink-0 text-xs uppercase tracking-[0.2em] text-white/45">{packages.length} {packages.length === 1 ? "journey" : "journeys"} available</p>
+              <p className="shrink-0 text-xs text-white/45">{packages.length} {packages.length === 1 ? "journey" : "journeys"} available</p>
             </div>
 
             <div className="relative mt-8 grid gap-5 md:grid-cols-2">
@@ -449,7 +482,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
                 >
                   <div className="flex items-start justify-between gap-4 border-b border-stone-300 pb-5">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-stone-500">From</p>
+                      <p className="text-xs text-stone-500">From</p>
                       <p className="mt-1 text-xl font-semibold text-[#806000]">
                         {tourPackage.priceOnRequest
                           ? `Listed from PKR ${tourPackage.pricePerPerson.toLocaleString()} · confirm current rate`
@@ -460,16 +493,16 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
                     </div>
                     <Link
                       href={getPackagePath(tourPackage.id)}
-                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#fcc000] px-4 text-xs font-semibold uppercase tracking-[0.1em] text-black transition hover:bg-[#ffda4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fcc000]"
+                      className="site-button-primary"
                     >
                       View details
                     </Link>
                   </div>
                   <div className="mt-5 space-y-3 text-sm leading-6 text-stone-600">
-                    {tourPackage.scheduleNote && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Schedule note</span>{tourPackage.scheduleNote}</p>}
-                    {tourPackage.transport && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Transport</span>{tourPackage.transport.join("; ")}</p>}
-                    {tourPackage.includes && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Includes</span>{tourPackage.includes.join("; ")}</p>}
-                    {tourPackage.excludes && <p><span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Excludes</span>{tourPackage.excludes.join("; ")}</p>}
+                    {tourPackage.scheduleNote && <p><span className="mr-2 text-xs font-semibold text-stone-500">Schedule note</span>{tourPackage.scheduleNote}</p>}
+                    {tourPackage.transport && <p><span className="mr-2 text-xs font-semibold text-stone-500">Transport</span>{tourPackage.transport.join("; ")}</p>}
+                    {tourPackage.includes && <p><span className="mr-2 text-xs font-semibold text-stone-500">Includes</span>{tourPackage.includes.join("; ")}</p>}
+                    {tourPackage.excludes && <p><span className="mr-2 text-xs font-semibold text-stone-500">Excludes</span>{tourPackage.excludes.join("; ")}</p>}
                   </div>
                   {tourPackage.notes?.map((note) => <p key={note} className="mt-5 border-t border-stone-300 pt-4 text-xs leading-6 text-stone-500">{note}</p>)}
                 </JourneyCard>
@@ -478,10 +511,10 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
           </section>
         )}
 
-        <section className="site-section-gap rounded-[2rem] border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Frequently asked questions</p>
+        <section className="site-section-gap rounded-2xl border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
+          <p className="text-xs font-semibold text-stone-500">Frequently asked questions</p>
           <div className="mt-6 space-y-5">
-            {destination.faq.map((item) => (
+            {faqs.map((item) => (
               <div key={item.question} className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
                 <p className="font-semibold text-stone-900">{item.question}</p>
                 <p className="mt-2 text-sm leading-7 text-stone-600">{item.answer}</p>
@@ -520,13 +553,13 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/make-my-trip"
-              className="inline-flex rounded-full bg-[#ffc000] px-6 py-3 text-sm font-semibold text-[#0b0b0b] transition hover:bg-[#ffd24d]"
+              className="site-button-primary"
             >
-              Plan My Trip
+              Custom Trip
             </Link>
             <Link
               href="/contact-us"
-              className="inline-flex rounded-full border border-[#ffc000] bg-transparent px-6 py-3 text-sm font-semibold text-[#ffc000] transition hover:bg-[#ffc000]/10"
+              className="site-button-secondary"
             >
               Contact Us
             </Link>

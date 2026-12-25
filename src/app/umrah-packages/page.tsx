@@ -3,7 +3,7 @@ import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-me
 
 import { MiqatLanding } from "@/components/miqat";
 import { PageShell } from "@/components/page-shell";
-import { getUmrahPackageSummaries } from "@/lib/data/umrah-packages";
+import { umrahTiers } from "@/lib/data/umrah-packages";
 
 const miqatSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://hodophile.pk";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function UmrahPackagesPage() {
   return (
     <PageShell wide noTopPadding>
-      <MiqatLanding packages={getUmrahPackageSummaries()} />
+      <MiqatLanding tiers={umrahTiers} />
     </PageShell>
   );
 }

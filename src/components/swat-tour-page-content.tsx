@@ -180,7 +180,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           </ol>
         </nav>
 
-        <section className="theme-preserve-dark overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
+        <section className="theme-preserve-dark overflow-hidden rounded-2xl border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-64 sm:min-h-80 lg:min-h-[32rem]">
               <Image src={heroImage} alt={heroImageAlt} fill sizes="(max-width: 1024px) 100vw, 45vw" fetchPriority="high" className="object-cover" />
@@ -220,7 +220,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
         </section>
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Route overview">Best Swat Valley Tour Packages</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">Swat Valley tour packages bundle your accommodation, transport, sightseeing, and local support into one clear plan. They suit families, couples, friends, and first time visitors who want green mountain scenery without planning it alone. Hodophile builds each Swat Valley trip around real routes from Islamabad through Mingora and Madyan to Kalam, with optional extensions to Balakot and Shogran.</p>
             <p className="mt-4 text-sm leading-7 text-stone-600">As a trusted Swat Valley tour operator and travel agency, we handle bookings, rooms, vehicles, and guides. Think of this page as your Swat Valley travel guide and booking desk in one, designed for peaceful mountain holidays and Swat Valley tourism at its best.</p>
@@ -241,7 +241,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
               </div>
             </div>
           </article>
-          <article className="rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <p className="eyebrow text-stone-600">Plan with clarity</p>
             <h3 className="mt-3 font-[var(--font-display)] text-2xl text-stone-950">What drives the final price</h3>
             <ListItems items={priceFactorItems} />
@@ -262,8 +262,8 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
                 ? "Pickup and drop-off in Islamabad; Malam Jabba is visited on Day 1 and Khanpur Dam on Day 6."
                 : "Four day tour from Islamabad; Khanpur Dam is visited only if time allows.";
               return (
-                <article key={tourPackage.id} className="group flex h-full flex-col rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">{tourPackage.duration}</p>
+                <article key={tourPackage.id} className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70">
+                  <p className="text-xs font-semibold text-[#8b6b00]">{tourPackage.duration}</p>
                   <h3 className="mt-3 font-[var(--font-display)] text-xl leading-tight text-stone-950"><Link href={packagePath}>{heading}</Link></h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-stone-600">{description}</p>
                   <p className="mt-3 text-xs leading-6 text-stone-500">Schedule note: {scheduleNote}</p>
@@ -279,7 +279,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           <p className="mt-5"><Link href="/tours" className="text-sm font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">View all tours</Link></p>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Swat Valley tour packages with hotel, transport, and breakfast">What Is Included in Our Swat Valley Tour Packages</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">Every Swat Valley tour package lists what is covered, so you can compare the real tour cost honestly. The exact inclusions are confirmed for the package you choose.</p>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -300,7 +300,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
             <p>Swat is a gentle, relaxing destination, so it works well for family mountain getaways. Our Swat Valley family tour packages give you a comfortable vehicle, family friendly hotels, flexible stops, and a calm pace that suits kids. If you ask whether Swat is good for family trips, the answer is yes, thanks to easy sightseeing and riverside rest spots.</p>
             <p>Couples can choose Swat Valley honeymoon tour packages with private transport, quiet resort stays, and peaceful forest evenings. See our <Link href="/honeymoon-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Honeymoon Packages</Link> for more romantic getaways across Pakistan.</p>
             <p>Friends and small groups can book Swat Valley group tour packages with shared costs and one guide. Anyone who wants privacy can choose a private Swat tour with a custom itinerary, a fixed vehicle, and flexible stops. Nature lovers and adventure seekers can add jeep rides, short hikes, and photography stops.</p>
-            <p>Luxury resort plans and budget plans both exist. Not sure what fits? Try our <Link href="/trip-suggestions" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Trip Finder</Link> or send your dates through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Make My Trip</Link>.</p>
+            <p>Luxury resort plans and budget plans both exist. Not sure what fits? Try our <Link href="/trip-suggestions" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Find a Tour</Link> or send your dates through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Custom Trip</Link>.</p>
           </div>
         </section>
 
@@ -315,7 +315,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           <p className="mt-5 text-sm leading-7 text-stone-600">Malam Jabba is the hill station for chairlift and ski views, while Kalam is the base for Ushu Forest, Matiltan, and Mahodand Lake, usually reached by 4x4 jeep safari. Cultural stops such as the White Palace at Marghazar and the Swat Museum add heritage to the scenery. Stops differ by package, and we can add more on request. Want more mountains? Pair Swat with <Link href="/tours/northern-tours/naran-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Naran Valley Tour Packages</Link>, <Link href="/tours/northern-tours/kashmir-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Kashmir Valley Tour Packages</Link>, <Link href="/tours/northern-tours/hunza-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Hunza Valley Tour Packages</Link>, or trekking on our <Link href="/tours/adventure" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Adventure Tours</Link>.</p>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Choose how you travel">Swat Valley Tour Packages from Islamabad, Lahore, and Karachi</SectionHeading>
           <p className="mt-5 text-sm leading-7 text-stone-600">Our private road journeys start in Islamabad, close to Rawalpindi, and head north to Swat. Road access has improved with the motorway, which makes the drive smoother. Travelers from Lahore, Karachi, Faisalabad, and Multan can meet us in Islamabad or ask for a custom pickup plan.</p>
           <p className="mt-4 text-sm leading-7 text-stone-600">Browse northern <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">road journeys</Link> or compare <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Skardu Valley Tour Packages</Link> and <Link href="/tours/northern-tours/astor-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Astore Valley Tour Packages</Link>. Our listed journeys run 4 and 6 days. Short Swat trips and 2, 3, or 5 day plans can be customized, and a weekend trip works for travelers who start in Islamabad. Longer 7, 8, or 10 day holidays can combine Swat with Shogran, Naran, and Kashmir.</p>
@@ -324,18 +324,18 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Swat tour booking">Swat Valley Tour Booking, Hotels, and Transport Services</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">Book a Swat Valley tour online or on WhatsApp in three steps: share your dates and group size, review the itinerary and price, then confirm your reservation. Our Swat tour services cover hotel and resort booking, family accommodation, private transport, jeep rental for forest and lake routes, tour guide services, and full trip planning.</p>
             <p className="mt-4 text-sm leading-7 text-stone-600">Every Swat Valley tour package with accommodation and transport is arranged by people who know the Swat roads, seasons, and local drivers.</p>
           </article>
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Why travelers trust us">Why Choose Hodophile for Swat Tours</SectionHeading>
             <ListItems items={whyChooseItems} />
           </article>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <h2 className="display-serif text-3xl leading-tight text-stone-950 sm:text-4xl">Book your Swat adventure with Hodophile</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">Share your dates and group size, and we will confirm availability and the best current price for your Swat journey.</p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -344,11 +344,11 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Frequently asked">Questions Travelers Usually Ask</SectionHeading>
           <div className="mt-6 space-y-4">
             {faqs.map((faq) => (
-              <details key={faq.question} className="rounded-[1.25rem] border border-stone-200 bg-stone-50 p-4">
+              <details key={faq.question} className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
                 <summary className="cursor-pointer text-sm font-semibold text-stone-900">{faq.question}</summary>
                 <p className="mt-3 text-sm leading-7 text-stone-600">{faq.answer}</p>
               </details>
@@ -356,7 +356,7 @@ export function SwatTourPageContent({ packages }: { packages: TourPackage[] }) {
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <p className="eyebrow text-stone-600">Need a custom plan?</p>
           <h2 className="display-serif mt-3 text-3xl leading-tight text-stone-950 sm:text-4xl">Tell us your dates and we will tailor the route around you.</h2>
           <div className="mt-6 flex flex-wrap gap-3">

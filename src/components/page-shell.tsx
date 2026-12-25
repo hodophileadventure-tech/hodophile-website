@@ -166,13 +166,19 @@ export function PageShell({ children, wide = false, noTopPadding = false, mainCl
                 <div>
                   <nav aria-label="Footer quick links">
                     <h3 className="premium-footer-heading">Quick links</h3>
-                    <ul className="premium-footer-links mt-4">
+                    <ul className="premium-footer-links mt-4 grid grid-cols-2 gap-x-4 lg:block">
                       <li><Link href="/">Home</Link></li>
                       <li><Link href="/destinations">Destinations</Link></li>
                       <li><Link href="/tours">Tour packages</Link></li>
-                      <li><Link href="/make-my-trip">Make my trip</Link></li>
+                      <li><Link href="/trip-suggestions">Find a Tour</Link></li>
+                      <li><Link href="/make-my-trip">Custom Trip</Link></li>
+                      <li><Link href="/umrah-packages">Umrah packages</Link></li>
+                      <li><Link href="/international">Visiting Pakistan from abroad</Link></li>
+                      <li><Link href="/our-team">Our team</Link></li>
+                      <li><Link href="/wishlist">Saved tours</Link></li>
+                      <li><Link href="/compare">Compare tours</Link></li>
                       <li><Link href="/about-us">About us</Link></li>
-                      <li><Link href="/blogs">Travel journal</Link></li>
+                      <li><Link href="/blogs">Blogs</Link></li>
                       <li><Link href="/contact-us">Contact us</Link></li>
                       <li><Link href="/terms-and-conditions">Terms &amp; conditions</Link></li>
                       <li><Link href="/privacy-policy">Privacy policy</Link></li>

@@ -63,7 +63,7 @@ export function JourneyCard({
         {(badge || counter) ? (
           <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
             {badge ? (
-              <span className={`rounded-full border border-[#fcc000]/40 px-2.5 py-1 font-semibold uppercase tracking-[0.12em] ${editorial ? "bg-[#fcc000]/20 text-[#6d5200]" : "bg-[#fcc000]/10 text-[#fcc000]"}`}>
+              <span className={`rounded-full border border-[#fcc000]/40 px-2.5 py-1 font-semibold ${editorial ? "bg-[#fcc000]/20 text-[#6d5200]" : "bg-[#fcc000]/10 text-[#fcc000]"}`}>
                 {badge}
               </span>
             ) : null}
@@ -75,7 +75,7 @@ export function JourneyCard({
         {eyebrow || title || imageCaption ? (
           <div>
             {eyebrow ? (
-              <p className={`text-xs font-medium uppercase tracking-[0.15em] ${editorial ? "text-stone-600" : "text-white/65"}`}>{eyebrow}</p>
+              <p className={`text-xs font-medium ${editorial ? "text-stone-600" : "text-white/65"}`}>{eyebrow}</p>
             ) : null}
               <h3 className={`${eyebrow ? "mt-1" : ""} line-clamp-2 ${editorial ? "font-serif text-[1.95rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2.15rem]" : "font-[var(--font-display)] text-xl leading-tight tracking-[-0.01em] sm:text-2xl"}`}>
               {title}
@@ -91,7 +91,7 @@ export function JourneyCard({
   );
 
   return href ? (
-    <Link href={href} className="group block h-full rounded-[1.5rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FCC000]">
+    <Link href={href} className="group block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FCC000]">
       {card}
     </Link>
   ) : card;

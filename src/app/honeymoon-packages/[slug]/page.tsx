@@ -65,7 +65,7 @@ export default async function PackagePage({ params }: Props) {
           <div className="site-hero-overlay" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" aria-hidden="true" />
           <div className="site-detail-hero-height relative z-10 mx-auto flex max-w-[96rem] flex-col justify-end px-4 pb-10 pt-20 text-white sm:pb-12 sm:pt-24 md:px-6 lg:px-10 xl:px-14">
-            <p className="site-hero-copy-shadow text-xs font-semibold uppercase tracking-[0.34em] !text-white/90">Honeymoon Package</p>
+            <p className="site-hero-copy-shadow text-xs font-semibold !text-white/90">Honeymoon Package</p>
             <h1 className="site-hero-copy-shadow mt-3 max-w-4xl font-serif text-3xl leading-tight !text-white sm:text-4xl">
               {pkg.title}
             </h1>
@@ -80,8 +80,8 @@ export default async function PackagePage({ params }: Props) {
       <section className="site-section-gap grid gap-8 lg:grid-cols-[minmax(18rem,24rem)_minmax(0,1fr)] xl:gap-12">
         {/* Sidebar */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[2rem] border border-stone-200 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-stone-100">
+          <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src={pkg.image}
                 alt={`${pkg.title} poster`}
@@ -92,15 +92,15 @@ export default async function PackagePage({ params }: Props) {
             </div>
           </div>
 
-          <div className="mt-5 rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Package Details</p>
+          <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <p className="text-xs text-stone-500">Package Details</p>
             <p className="mt-3 font-serif text-3xl text-stone-900">{pkg.duration}</p>
             <p className="mt-3 text-2xl font-bold text-[#9c7600]">{pkg.price}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {["Romantic pacing", "Private options", "Route support"].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-[#9c7600]"
+                  className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-xs font-medium text-[#9c7600]"
                 >
                   {item}
                 </span>
@@ -109,7 +109,7 @@ export default async function PackagePage({ params }: Props) {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={`/contact-us?package=${encodeURIComponent(pkg.title)}&duration=${encodeURIComponent(pkg.duration)}`}
-                className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
+                className="site-button-secondary"
               >
                 Get a quote
               </Link>
@@ -123,8 +123,8 @@ export default async function PackagePage({ params }: Props) {
           </div>
 
           {pkg.includes?.length ? (
-            <div className="mt-5 rounded-[1.5rem] border border-stone-200 bg-[#fff8df] p-5 shadow-sm">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500 font-semibold">This Tour Includes</p>
+            <div className="mt-5 rounded-2xl border border-stone-200 bg-[#fff8df] p-5 shadow-sm">
+              <p className="text-xs text-stone-500 font-semibold">This Tour Includes</p>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                 {pkg.includes.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -140,8 +140,8 @@ export default async function PackagePage({ params }: Props) {
         {/* Main Content */}
         <div>
           <div className="grid gap-6">
-            <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Overview</p>
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
+              <p className="text-xs text-stone-500">Overview</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">What to expect</h2>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
                 {pkg.overview ?? pkg.description}
@@ -164,8 +164,8 @@ export default async function PackagePage({ params }: Props) {
                 </div>
               ) : null}
             </div>
-            <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Itinerary</p>
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
+              <p className="text-xs text-stone-500">Itinerary</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">Day Wise Plan For This Route</h2>
 
               <div className="mt-8">
@@ -174,16 +174,16 @@ export default async function PackagePage({ params }: Props) {
                     {pkg.itinerary.map((item) => (
                       <li
                         key={`${item.day}-${item.title}`}
-                        className="rounded-[1.5rem] border border-stone-200 bg-stone-50 p-5"
+                        className="rounded-2xl border border-stone-200 bg-stone-50 p-5"
                       >
-                        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9c7600]">{item.day}</p>
+                        <p className="text-xs font-semibold text-[#9c7600]">{item.day}</p>
                         <p className="mt-2 text-lg font-semibold text-stone-900">{item.title}</p>
                         <p className="mt-2 whitespace-pre-line text-sm leading-7 text-stone-600">{item.description}</p>
                       </li>
                     ))}
                   </ol>
                 ) : (
-                  <div className="rounded-[1.5rem] border border-dashed border-stone-300 bg-stone-50 p-5 text-sm leading-7 text-stone-600">
+                  <div className="rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-5 text-sm leading-7 text-stone-600">
                     A detailed day-wise itinerary for this package is not yet added and will be shared with your quotation based on your travel dates, route, and selected tier.
                   </div>
                 )}
@@ -192,12 +192,12 @@ export default async function PackagePage({ params }: Props) {
 
             {/* Pricing and Details Section */}
             {(pkg.includes?.length || pkg.childPolicy?.length || pkg.mealsMenu) && (
-              <div className="rounded-[2rem] border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
-                <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Package Details</p>
+              <div className="rounded-2xl border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
+                <p className="text-xs text-stone-500">Package Details</p>
                 <h2 className="mt-3 font-serif text-3xl text-stone-900">What&apos;s Included &amp; Important Info</h2>
 
                 {pkg.childPolicy?.length ? (
-                  <div className="mt-6 rounded-[1.5rem] border border-dashed border-stone-300 bg-white p-5">
+                  <div className="mt-6 rounded-2xl border border-dashed border-stone-300 bg-white p-5">
                     <p className="text-sm font-semibold text-stone-900">Child Policy</p>
                     <ul className="mt-4 space-y-2 text-sm text-stone-600">
                       {pkg.childPolicy.map((item) => (
@@ -211,15 +211,15 @@ export default async function PackagePage({ params }: Props) {
                 ) : null}
 
                 {pkg.mealsMenu ? (
-                  <div className="mt-6 rounded-[1.5rem] border border-stone-300 bg-white p-5">
+                  <div className="mt-6 rounded-2xl border border-stone-300 bg-white p-5">
                     <p className="text-sm font-semibold text-stone-900">Meals Menu</p>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-stone-500 font-semibold">Breakfast</p>
+                        <p className="text-xs text-stone-500 font-semibold">Breakfast</p>
                         <p className="mt-2 text-sm text-stone-600">{pkg.mealsMenu.breakfast}</p>
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-stone-500 font-semibold">Dinner</p>
+                        <p className="text-xs text-stone-500 font-semibold">Dinner</p>
                         <p className="mt-2 text-sm text-stone-600">{pkg.mealsMenu.dinner}</p>
                       </div>
                     </div>
@@ -231,7 +231,7 @@ export default async function PackagePage({ params }: Props) {
             {/* Detail Sections */}
             <div className="mt-8 space-y-4">
               {pkg.includes?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Service Included</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {pkg.includes.map((item) => (
@@ -245,7 +245,7 @@ export default async function PackagePage({ params }: Props) {
               ) : null}
 
               {pkg.excluded?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Service Not Included</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {pkg.excluded.map((item) => (
@@ -259,7 +259,7 @@ export default async function PackagePage({ params }: Props) {
               ) : null}
 
               {pkg.bookingPolicy?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Booking Procedure</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {pkg.bookingPolicy.map((item) => (
@@ -277,7 +277,7 @@ export default async function PackagePage({ params }: Props) {
                   {pkg.detailSections.map((section) => (
                     <details
                       key={section.title}
-                      className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm"
+                      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
                     >
                       <summary className="cursor-pointer text-lg font-semibold text-stone-900">
                         {section.title}
@@ -295,7 +295,7 @@ export default async function PackagePage({ params }: Props) {
               {featuredTourTermsAndConditions.map((section) => (
                 <details
                   key={section.title}
-                  className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm"
+                  className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
                 >
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">
                     {section.title}
@@ -309,8 +309,8 @@ export default async function PackagePage({ params }: Props) {
               ))}
             </div>
 
-            <div className="mt-8 rounded-[2rem] border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Need changes?</p>
+            <div className="mt-8 rounded-2xl border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
+              <p className="text-xs text-stone-500">Need changes?</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">We can tailor this package for your dates and preferences.</h2>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-stone-700">
                 Open the trip builder and we will adjust hotels, transport, meals, and pacing to match your preferred budget and travel dates.

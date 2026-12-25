@@ -53,7 +53,7 @@ function Counter({ value, suffix }: Pick<StatItem, "value" | "suffix">) {
 
 export function Stats() {
   return (
-    <section className="rounded-[2rem] bg-[#0F5132] px-6 py-14 sm:px-10" aria-label="MIQAT statistics">
+    <section className="rounded-2xl bg-[#0F5132] px-6 py-14 sm:px-10" aria-label="MIQAT statistics">
       <div className="mx-auto grid max-w-[92rem] gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {statItems.map((stat, index) => (
           <motion.div
@@ -65,7 +65,7 @@ export function Stats() {
             className="rounded-2xl border border-white/20 bg-white/5 p-6"
           >
             <Counter value={stat.value} suffix={stat.suffix} />
-            <p className="mt-3 text-sm uppercase tracking-[0.14em] text-[#FDFBF7]/80">{stat.label}</p>
+            <p className="mt-3 text-sm text-[#FDFBF7]/80">{stat.label}</p>
           </motion.div>
         ))}
       </div>

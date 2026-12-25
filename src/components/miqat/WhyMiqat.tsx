@@ -21,7 +21,7 @@ export function WhyMiqat() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[1.25rem] border border-stone-300"
+          className="relative overflow-hidden rounded-2xl border border-stone-300"
         >
           <div className="relative h-[28rem] sm:h-[34rem]">
             <Image
@@ -41,7 +41,7 @@ export function WhyMiqat() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
           className="max-w-2xl"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.38em] text-[#806700]">Trust, clearly stated</p>
+          <p className="text-sm font-semibold text-[#806700]">Trust, clearly stated</p>
           <h2 className="mt-4 font-[var(--font-display)] text-4xl leading-tight text-stone-950 sm:text-5xl">
             A considered partner for your journey.
           </h2>
@@ -58,7 +58,7 @@ export function WhyMiqat() {
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.45, delay: 0.05 + index * 0.05 }}
                 whileHover={{ y: -4, scale: 1.01 }}
-                className="rounded-[1.25rem] border border-stone-200 bg-white p-4 shadow-[0_10px_28px_rgba(25,22,16,0.06)] transition duration-300 hover:border-[#FCC000]/60 hover:shadow-[0_16px_35px_rgba(25,22,16,0.1)]"
+                className="rounded-2xl border border-stone-200 bg-white p-4 shadow-[0_10px_28px_rgba(25,22,16,0.06)] transition duration-300 hover:border-[#FCC000]/60 hover:shadow-[0_16px_35px_rgba(25,22,16,0.1)]"
               >
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FCC000]/15 text-[#8b6b00] shadow-[inset_0_0_0_1px_rgba(217,168,29,0.16)]">

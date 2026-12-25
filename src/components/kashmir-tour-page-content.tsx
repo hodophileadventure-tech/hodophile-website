@@ -210,7 +210,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           </ol>
         </nav>
 
-        <section className="theme-preserve-dark overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
+        <section className="theme-preserve-dark overflow-hidden rounded-2xl border border-[#fcc000]/20 bg-[#11110f] text-white shadow-[0_28px_80px_rgba(0,0,0,0.2)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-64 sm:min-h-80 lg:min-h-[32rem]">
               <Image src={heroImage} alt={heroImageAlt} fill sizes="(max-width: 1024px) 100vw, 45vw" fetchPriority="high" className="object-cover" />
@@ -250,7 +250,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
         </section>
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Route overview">Kashmir Valley Tour Packages in Pakistan</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">Our Kashmir Valley tour packages take you through the rivers, forests, and mountain villages of Azad Kashmir, with Neelum Valley at the heart of every route. From Keran and Upper Neelum to Sharda, Kel, and the alpine meadows of Arang Kel, each journey is planned as a private road trip from Islamabad with realistic driving days and confirmed stops.</p>
             <p className="mt-4 text-sm leading-7 text-stone-600">Hodophile combines local route knowledge with clear planning, so you know what is included, which vehicle is used, and how the final price is set before you travel. Whether you are looking for a short Neelum Valley tour package or a longer Kashmir holiday that includes Swat, Shogran, or Murree, this page helps you compare options and book with confidence.</p>
@@ -271,7 +271,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
               </div>
             </div>
           </article>
-          <article className="rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <p className="eyebrow text-stone-600">Plan with clarity</p>
             <h3 className="mt-3 font-[var(--font-display)] text-2xl text-stone-950">What drives the final price</h3>
             <ListItems items={priceFactorItems} />
@@ -285,8 +285,8 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
             {cards.map(({ spec, tourPackage }) => {
               const packagePath = getPackagePath(tourPackage.id);
               return (
-                <article key={tourPackage.id} className="group flex h-full flex-col rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">{tourPackage.duration}</p>
+                <article key={tourPackage.id} className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70">
+                  <p className="text-xs font-semibold text-[#8b6b00]">{tourPackage.duration}</p>
                   <h3 className="mt-3 font-[var(--font-display)] text-xl leading-tight text-stone-950"><Link href={packagePath}>{spec.heading}</Link></h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-stone-600">{spec.description}</p>
                   <p className="mt-3 text-xs leading-6 text-stone-500">Schedule note: {spec.scheduleNote}</p>
@@ -302,7 +302,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           <p className="mt-5"><Link href="/tours" className="text-sm font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">View all tours</Link></p>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Kashmir tour packages with hotel, transport, and breakfast">What Is Included in Our Kashmir Tour Packages</SectionHeading>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-stone-600">Every Kashmir tour package lists what is covered so you can compare the real tour cost. The exact inclusions are confirmed for the package you choose.</p>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -322,7 +322,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           <div className="mt-5 space-y-4 text-sm leading-7 text-stone-600">
             <p>Kashmir is one of Pakistan&apos;s most loved destinations for family holidays. Our family Kashmir tour packages offer a comfortable pace, family friendly hotels, and a private vehicle so children and elders can travel with ease. Neelum Valley&apos;s riverside villages, green meadows, and short scenic walks make it a natural fit for families looking for a peaceful mountain break.</p>
             <p>Couples can choose Kashmir honeymoon packages with private transport, quiet stays in Keran or Shogran, and time to explore Arang Kel and Upper Neelum at a relaxed pace. For a wider selection of romantic getaways, see our <Link href="/honeymoon-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Honeymoon Packages</Link>.</p>
-            <p>Friends and small groups can book shared Kashmir trips, while travelers who want full flexibility can choose a private Kashmir tour package with a custom itinerary and fixed vehicle. If you prefer to plan your own route, try our <Link href="/trip-suggestions" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Trip Finder</Link> or build a plan through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Make My Trip</Link>.</p>
+            <p>Friends and small groups can book shared Kashmir trips, while travelers who want full flexibility can choose a private Kashmir tour package with a custom itinerary and fixed vehicle. If you prefer to plan your own route, try our <Link href="/trip-suggestions" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Find a Tour</Link> or build a plan through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Custom Trip</Link>.</p>
           </div>
         </section>
 
@@ -337,27 +337,27 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           <p className="mt-5 text-sm leading-7 text-stone-600">Some packages also combine Kashmir with Swat, Malam Jabba, Shogran, or Murree for travelers who want to see more of northern Pakistan in one trip. Stops differ by package, and access to Arang Kel and Taobat depends on weather and road conditions. Want to explore more? See our <Link href="/tours/northern-tours/swat-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Swat Valley Tour Packages</Link>, <Link href="/tours/northern-tours/naran-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Naran Valley Tour Packages</Link>, <Link href="/tours/northern-tours/hunza-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Hunza Valley Tour Packages</Link>, or <Link href="/tours/northern-tours/skardu-valley-tour-packages" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Skardu Valley Tour Packages</Link>.</p>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Choose how you travel">Kashmir Tour Packages from Islamabad, Lahore, and Karachi</SectionHeading>
           <p className="mt-5 text-sm leading-7 text-stone-600">Our listed Kashmir tour packages start from Islamabad, with private road travel into Azad Kashmir and Neelum Valley. Travelers from Lahore, Karachi, Rawalpindi, and Faisalabad can join in Islamabad or request a custom pickup arrangement.</p>
-          <p className="mt-4 text-sm leading-7 text-stone-600">Browse more <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Northern Pakistan road journeys</Link> or plan a custom route through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Make My Trip</Link>. Our Kashmir journeys run from 4 to 7 days. Shorter or longer plans, including combined trips with Swat, Shogran, Murree, or Hunza, can be arranged on request.</p>
+          <p className="mt-4 text-sm leading-7 text-stone-600">Browse more <Link href="/tours/northern-tours#by-road" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Northern Pakistan road journeys</Link> or plan a custom route through <Link href="/make-my-trip" className="font-semibold text-[#8b6b00] underline decoration-[#d9a407]/50 underline-offset-4">Custom Trip</Link>. Our Kashmir journeys run from 4 to 7 days. Shorter or longer plans, including combined trips with Swat, Shogran, Murree, or Hunza, can be arranged on request.</p>
           <h3 className="mt-6 font-[var(--font-display)] text-2xl text-stone-950">Best time to visit Kashmir</h3>
           <p className="mt-3 text-sm leading-7 text-stone-600">April to October is the best season for most Kashmir and Neelum Valley tours, with open roads, green landscapes, and comfortable weather. Winter brings snow to higher areas such as Arang Kel and Taobat, and some routes may close. We confirm road and weather conditions before every departure so your plan stays realistic.</p>
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Kashmir tour booking">Kashmir Tour Booking, Hotels, and Transport Services</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">Booking a Kashmir tour with Hodophile is straightforward. Share your travel dates, group size, and preferred route on WhatsApp or through our website. We confirm availability, share the itinerary and per person price, and finalize your reservation once you approve the plan.</p>
             <p className="mt-4 text-sm leading-7 text-stone-600">Our Kashmir tour services include hotel booking, private transport in a Honda BR V or equivalent vehicle, 4x4 jeep arrangements for Arang Kel and Taobat where needed, a tour guide, and full trip planning. Every Kashmir tour package with hotel and transport is arranged by a team that knows Neelum Valley roads, seasons, and local conditions.</p>
           </article>
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Why travelers trust us">Why Choose Hodophile Adventures for Kashmir Tours</SectionHeading>
             <ListItems items={whyChooseItems} />
           </article>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <h2 className="display-serif text-3xl leading-tight text-stone-950 sm:text-4xl">Book Your Kashmir Tour with Hodophile Adventures</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">Share your dates and group size, and we will confirm availability and the best current price for your Kashmir journey.</p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -366,11 +366,11 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Frequently asked">Questions Travelers Usually Ask</SectionHeading>
           <div className="mt-6 space-y-4">
             {faqs.map((faq) => (
-              <details key={faq.question} className="rounded-[1.25rem] border border-stone-200 bg-stone-50 p-4">
+              <details key={faq.question} className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
                 <summary className="cursor-pointer text-sm font-semibold text-stone-900">{faq.question}</summary>
                 <p className="mt-3 text-sm leading-7 text-stone-600">{faq.answer}</p>
               </details>
@@ -378,7 +378,7 @@ export function KashmirTourPageContent({ packages }: { packages: TourPackage[] }
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <p className="eyebrow text-stone-600">Need a custom plan?</p>
           <h2 className="display-serif mt-3 text-3xl leading-tight text-stone-950 sm:text-4xl">Tell us your dates and we will tailor the route around you.</h2>
           <div className="mt-6 flex flex-wrap gap-3">

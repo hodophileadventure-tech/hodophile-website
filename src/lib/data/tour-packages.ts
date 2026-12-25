@@ -743,7 +743,7 @@ export const tourPackages: TourPackage[] = [
       },
     ],
     notes: [
-      "Quad sharing from PKR 16,500 with Islamabad stays, or PKR 16,500 without them.",
+      "Quad sharing from PKR 16,500 per person.",
       "Room rates: triple PKR 17,500, twin PKR 18,500, solo PKR 18,500.",
     ],
   },

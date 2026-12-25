@@ -28,7 +28,7 @@ export function Packages() {
     <section id="miqat-packages" className="snap-start min-h-[calc(100vh-var(--site-header-height))] overflow-hidden bg-black px-4 py-4 text-white sm:px-6 lg:px-10 xl:px-14">
       <div className="mx-auto min-h-[calc(100vh-var(--site-header-height))] w-full max-w-7xl">
         <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.38em] text-[#FCC000]">Umrah Packages</p>
+          <p className="text-sm font-semibold text-[#FCC000]">Umrah Packages</p>
           <h2 className="mt-4 font-[var(--font-miqat-heading)] text-4xl text-white sm:text-5xl">
             Crafted for Every Pilgrim
           </h2>
@@ -46,7 +46,7 @@ export function Packages() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, scale: 1.01 }}
-              className="overflow-hidden rounded-[1.8rem] border border-[#FCC000]/25 bg-[#0B0B0B]/90 shadow-[0_16px_55px_rgba(0,0,0,0.35)] backdrop-blur"
+              className="overflow-hidden rounded-2xl border border-[#FCC000]/25 bg-[#0B0B0B]/90 shadow-[0_16px_55px_rgba(0,0,0,0.35)] backdrop-blur"
             >
               <div className="relative h-56 overflow-hidden">
                 <Image
@@ -56,18 +56,18 @@ export function Packages() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition duration-700 hover:scale-110"
                 />
-                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-[#FCC000]/35 bg-black/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#FCC000]">
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-[#FCC000]/35 bg-black/70 px-3 py-1 text-xs font-semibold text-[#FCC000]">
                   <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                   Premium
                 </div>
               </div>
 
               <div className="p-6">
-                <p className="text-sm uppercase tracking-[0.3em] text-[#B5B5B5]">7 Nights</p>
+                <p className="text-sm text-[#B5B5B5]">7 Nights</p>
                 <h3 className="mt-3 font-[var(--font-miqat-heading)] text-3xl text-white">{pkg.tier}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#B5B5B5]">{pkg.detail}</p>
 
-                <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-[#FCC000]">Quote on request</p>
+                <p className="mt-6 text-sm font-semibold text-[#FCC000]">Quote on request</p>
 
                 <Link
                   href={`/umrah-packages/book?package=${encodeURIComponent(`${pkg.tier} Umrah Package`)}`}

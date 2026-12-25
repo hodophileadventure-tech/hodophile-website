@@ -166,10 +166,10 @@ export function UmrahBookingForm() {
   // routeLabel and routeChoices were removed per spec; no memoization needed
 
   return (
-    <section className="theme-preserve-dark mt-12 rounded-[1.5rem] text-white [color-scheme:dark] bg-gradient-to-br from-[#090909] to-[#0b0b0b] p-5 ring-1 sm:p-8 ring-white/10 lg:p-12">
+    <section className="theme-preserve-dark mt-12 rounded-2xl text-white [color-scheme:dark] bg-gradient-to-br from-[#090909] to-[#0b0b0b] p-5 ring-1 sm:p-8 ring-white/10 lg:p-12">
       <div className="grid gap-6 lg:grid-cols-[1fr_420px] lg:items-start">
         <div className="space-y-2">
-          <p className="text-xs uppercase tracking-widest text-[#FCC000]">MIQAT Package Inquiry</p>
+          <p className="text-xs text-[#FCC000]">MIQAT Package Inquiry</p>
           <h2 className="font-[var(--font-display)] text-3xl leading-tight text-white sm:text-4xl">
             Submit your Umrah package preferences
           </h2>
@@ -178,8 +178,8 @@ export function UmrahBookingForm() {
           </p>
         </div>
 
-        <aside className="rounded-[1.25rem] border border-white/5 bg-white/3 p-6 shadow-lg">
-          <p className="text-sm uppercase tracking-[0.18em] text-[#FCC000]">Need help?</p>
+        <aside className="rounded-2xl border border-white/5 bg-white/3 p-6 shadow-lg">
+          <p className="text-sm text-[#FCC000]">Need help?</p>
           <p className="mt-3 text-sm leading-6 text-stone-200">
             Send your details and our team will follow up with a tailored package proposal for Umrah travel, hotel distances and transfers.
           </p>
@@ -198,7 +198,7 @@ export function UmrahBookingForm() {
       </div>
 
       {selectedPackage ? (
-        <p className="mt-8 rounded-[1rem] border border-[#FCC000]/50 bg-[#FCC000]/10 px-5 py-4 text-sm text-white">
+        <p className="mt-8 rounded-2xl border border-[#FCC000]/50 bg-[#FCC000]/10 px-5 py-4 text-sm text-white">
           Your package: <strong className="text-[#FCC000]">{selectedPackage}</strong>
         </p>
       ) : null}
@@ -314,7 +314,7 @@ export function UmrahBookingForm() {
           </label>
           <div className="grid gap-4 lg:grid-cols-2">
             <fieldset className="rounded-3xl border border-white/10 bg-white/5 p-4 text-stone-100">
-              <legend className="mb-3 px-1 text-sm font-semibold uppercase tracking-[0.28em] text-[#FCC000]">
+              <legend className="mb-3 px-1 text-sm font-semibold text-[#FCC000]">
                 Ziyarat
               </legend>
               <div className="grid gap-3">
@@ -402,7 +402,7 @@ export function UmrahBookingForm() {
         </div>
 
 
-        <div className="rounded-[2rem] border border-white/10 bg-white/5 p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
           <h2 className="text-lg font-semibold text-white">Transportation options</h2>
           <p className="mt-2 text-sm leading-7 text-stone-400">
             Choose private or shared transfers for each route segment.
@@ -499,7 +499,7 @@ export function UmrahBookingForm() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-white/10 bg-white/5 p-5">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-lg font-semibold text-white">Airline selection</h2>
@@ -586,7 +586,7 @@ export function UmrahBookingForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center rounded-full bg-[#FCC000] px-6 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-black transition hover:-translate-y-0.5 hover:bg-[#f8d741] disabled:cursor-not-allowed disabled:bg-[#e0c354] sm:w-auto"
+          className="site-button-primary w-full disabled:cursor-not-allowed sm:w-auto"
         >
           {isSubmitting ? "Submitting request..." : "Submit booking request"}
         </button>

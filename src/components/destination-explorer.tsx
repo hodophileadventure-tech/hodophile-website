@@ -43,7 +43,7 @@ export function DestinationExplorer({ destinations }: { destinations: Destinatio
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-yellow-400" />
-              <p className="text-xs uppercase tracking-[0.35em] font-bold text-yellow-600">
+              <p className="text-xs font-bold text-yellow-600">
                 Destinations
               </p>
             </div>
@@ -56,7 +56,7 @@ export function DestinationExplorer({ destinations }: { destinations: Destinatio
           </div>
           <Link 
             href="/destinations" 
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-yellow-400/30 bg-yellow-50/50 text-yellow-900 font-semibold text-sm uppercase tracking-[0.1em] transition-all duration-300 hover:border-yellow-400/60 hover:bg-yellow-100/50 hover:shadow-lg"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-yellow-400/30 bg-yellow-50/50 text-yellow-900 font-semibold text-sm transition-all duration-300 hover:border-yellow-400/60 hover:bg-yellow-100/50 hover:shadow-lg"
           >
             View All
             <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,7 +106,7 @@ export function DestinationExplorer({ destinations }: { destinations: Destinatio
               <div className="space-y-3">
                 {/* Destination Counter */}
                 <div className="inline-flex items-center gap-4 w-fit">
-                  <span className="text-xs font-bold uppercase tracking-[0.25em] text-yellow-400">
+                  <span className="text-xs font-bold text-yellow-400">
                     0{activeIndex + 1} / DESTINATION
                   </span>
                   <div className="h-0.5 w-10 bg-gradient-to-r from-yellow-400 to-transparent" />
@@ -127,7 +127,7 @@ export function DestinationExplorer({ destinations }: { destinations: Destinatio
                   href={active.href}
                   className="group inline-flex items-center gap-2 pt-1"
                 >
-                  <span className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400 group-hover:text-yellow-300 transition-colors">
+                  <span className="text-sm font-bold text-yellow-400 group-hover:text-yellow-300 transition-colors">
                     Explore Destination
                   </span>
                   <svg className="w-5 h-5 text-yellow-400 group-hover:text-yellow-300 transition-all group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,7 +163,7 @@ export function DestinationExplorer({ destinations }: { destinations: Destinatio
                   
                   <div className="relative flex items-start justify-between gap-4">
                     <div className="flex-1">
-                      <p className={`text-xs font-bold uppercase tracking-[0.25em] transition-colors duration-300 ${
+                      <p className={`text-xs font-bold transition-colors duration-300 ${
                         isActive 
                           ? "text-yellow-600" 
                           : "text-stone-500 group-hover:text-yellow-600"

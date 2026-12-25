@@ -7,9 +7,9 @@ import { SacredPlaces } from "@/components/miqat/SacredPlaces";
 import { Testimonials } from "@/components/miqat/Testimonials";
 import { JourneyTimeline } from "@/components/miqat/JourneyTimeline";
 import { WhyMiqat } from "@/components/miqat/WhyMiqat";
-import type { UmrahPackageSummary } from "@/lib/data/umrah-packages";
+import type { UmrahTier } from "@/lib/data/umrah-packages";
 
-export function MiqatLanding({ packages }: { packages: UmrahPackageSummary[] }) {
+export function MiqatLanding({ tiers }: { tiers: UmrahTier[] }) {
   return (
     <div className="site-page-gradient site-full-bleed overflow-x-clip text-[var(--text-primary)] scroll-smooth">
       <MiqatHero />
@@ -24,14 +24,14 @@ export function MiqatLanding({ packages }: { packages: UmrahPackageSummary[] }) 
           ].map(([value, label]) => (
             <div key={label} className="border-l border-[#FCC000] pl-4">
               <p className="text-lg font-semibold text-stone-950">{value}</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.18em] text-stone-600">{label}</p>
+              <p className="mt-1 text-xs text-stone-600">{label}</p>
             </div>
           ))}
         </div>
       </section>
 
       <WhyMiqat />
-      <UmrahPackages packages={packages} />
+      <UmrahPackages tiers={tiers} />
       <JourneyTimeline />
       <SacredPlaces />
       <Testimonials />

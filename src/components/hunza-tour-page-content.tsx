@@ -184,10 +184,10 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
       />
 
       <PageShell wide>
-        <section className="rounded-[2rem] border border-stone-200 bg-white/90 p-6 shadow-[0_18px_50px_rgba(21,16,4,0.07)] backdrop-blur-sm md:p-8 lg:p-10">
+        <section className="rounded-2xl border border-stone-200 bg-white/90 p-6 shadow-[0_18px_50px_rgba(21,16,4,0.07)] backdrop-blur-sm md:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-stone-500">Northern Tours</p>
+              <p className="text-xs font-semibold text-stone-500">Northern Tours</p>
               <h1 className="mt-4 max-w-xl font-[var(--font-display)] text-4xl leading-none text-stone-950 sm:text-5xl lg:text-6xl">
                 Best Affordable Hunza Valley Tour Packages
               </h1>
@@ -202,7 +202,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
                 </WhatsAppLink>
                 <Link href="/tours" className="site-button-secondary border-stone-300 text-stone-800">Back to Tours</Link>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600">
+              <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-stone-600">
                 <span>Tailored itinerary</span>
                 <span>Route support</span>
                 <span>Private options</span>
@@ -210,7 +210,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-stone-200 bg-stone-100 shadow-[0_20px_54px_rgba(0,0,0,0.08)]">
+            <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-[0_20px_54px_rgba(0,0,0,0.08)]">
               <Image
                 src={heroImage}
                 alt="Hunza Valley mountains and village scenery along the Karakoram Highway, Pakistan"
@@ -237,7 +237,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
         </section>
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <SectionHeading label="Route overview">Best Hunza Valley Tour Packages</SectionHeading>
             <p className="mt-5 text-sm leading-7 text-stone-600">
               Hunza Valley tour packages bundle your hotels, transport, sightseeing, and local support into one clear plan. They suit families, couples, friends, and first-time visitors who want the Karakoram without the stress of planning it alone. Hodophile designs each Hunza Valley trip package around real routes, either by road from Islamabad along the Karakoram Highway or by air through Skardu.
@@ -265,7 +265,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
             </div>
           </article>
 
-          <article className="rounded-[1.75rem] border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+          <article className="rounded-2xl border border-[#d7c58d]/60 bg-[linear-gradient(145deg,#fffdf7,#f7f1e2)] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
             <p className="eyebrow text-stone-600">Plan with clarity</p>
             <h3 className="mt-3 font-[var(--font-display)] text-2xl text-stone-950">What drives the final price</h3>
             <ListItems items={priceFactors} />
@@ -284,8 +284,8 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
               const whatsappMessage = `Hi Hodophile, I am interested in ${tourPackage.title}. Please confirm availability and the best current price.`;
 
               return (
-                <article key={tourPackage.id} className="group flex h-full flex-col rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70 hover:shadow-[0_20px_44px_rgba(54,44,18,0.11)]">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">{tourPackage.duration}</p>
+                <article key={tourPackage.id} className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_12px_34px_rgba(54,44,18,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c39a21]/70 hover:shadow-[0_20px_44px_rgba(54,44,18,0.11)]">
+                  <p className="text-xs font-semibold text-[#8b6b00]">{tourPackage.duration}</p>
                   <h3 className="mt-3 font-[var(--font-display)] text-xl leading-tight text-stone-950">
                     <Link href={packagePath} className="transition hover:text-[#806000]">{heading}</Link>
                   </h3>
@@ -300,14 +300,14 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
                     <span className="ml-1 font-normal text-stone-500">per person</span>
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <Link href={packagePath} className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-700 underline decoration-[#fcc000] underline-offset-4">
+                    <Link href={packagePath} className="text-xs font-semibold text-stone-700 underline decoration-[#fcc000] underline-offset-4">
                       View journey
                     </Link>
                     <a
                       href={`${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#1f6b4a] px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:bg-[#174f37]"
+                      className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#1f6b4a] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#174f37]"
                     >
                       Check availability
                     </a>
@@ -323,7 +323,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Hunza Valley tour packages with hotel, transport, and meals">
             What Is Included in Our Hunza Valley Tour Packages
           </SectionHeading>
@@ -339,7 +339,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Made for every traveler">Hunza Valley Family Tour Packages, Honeymoon Trips, and Group Journeys</SectionHeading>
           <div className="mt-5 space-y-5 text-sm leading-7 text-stone-600">
             <p>
@@ -352,7 +352,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
               Friends and small groups can book Hunza group tour packages with shared costs and one tour manager. Anyone who wants privacy can pick a Hunza private tour with a local guide, a fixed vehicle, and flexible stops.
             </p>
             <p>
-              Luxury and budget plans both exist, and foreign tourists can request a customized itinerary with extra days. Not sure what fits? Try our <Link href="/trip-suggestions" className="font-semibold text-[#806000] underline underline-offset-4">Trip Finder</Link> or send your dates through <Link href="/make-my-trip" className="font-semibold text-[#806000] underline underline-offset-4">Make My Trip</Link>.
+              Luxury and budget plans both exist, and foreign tourists can request a customized itinerary with extra days. Not sure what fits? Try our <Link href="/trip-suggestions" className="font-semibold text-[#806000] underline underline-offset-4">Find a Tour</Link> or send your dates through <Link href="/make-my-trip" className="font-semibold text-[#806000] underline underline-offset-4">Custom Trip</Link>.
             </p>
           </div>
         </section>
@@ -374,7 +374,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </p>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Choose how you travel">Hunza Valley Tour Packages from Karachi, Lahore, and Islamabad</SectionHeading>
           <div className="mt-5 space-y-5 text-sm leading-7 text-stone-600">
             <p>
@@ -386,7 +386,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Travel planning and booking support">Hunza Valley Travel Planning and Booking Services</SectionHeading>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             <div>
@@ -402,7 +402,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section className="mt-12 rounded-[1.75rem] border border-[#fcc000]/40 bg-[#fff8df] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section className="mt-12 rounded-2xl border border-[#fcc000]/40 bg-[#fff8df] p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Why choose Hodophile">Why Choose Hodophile for Hunza Tours</SectionHeading>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {trustPoints.map((point) => (
@@ -413,7 +413,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section id="faq" className="mt-12 rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
+        <section id="faq" className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_14px_38px_rgba(54,44,18,0.06)] md:p-8">
           <SectionHeading label="Questions travellers usually ask">Questions Travellers Usually Ask</SectionHeading>
           <div className="mt-6 space-y-4">
             {faqs.map((faq) => (
@@ -425,7 +425,7 @@ export function HunzaTourPageContent({ packages }: { packages: TourPackage[] }) 
           </div>
         </section>
 
-        <section className="theme-preserve-dark mt-12 rounded-[2rem] border border-stone-200 bg-[linear-gradient(135deg,#1a1a1a,#0f172a)] p-6 text-white shadow-[0_18px_52px_rgba(15,23,42,0.18)] md:p-8">
+        <section className="theme-preserve-dark mt-12 rounded-2xl border border-stone-200 bg-[linear-gradient(135deg,#1a1a1a,#0f172a)] p-6 text-white shadow-[0_18px_52px_rgba(15,23,42,0.18)] md:p-8">
           <h2 className="font-[var(--font-display)] text-3xl leading-tight text-white sm:text-4xl">
             Tell us your dates, and we will tailor the route around you.
           </h2>

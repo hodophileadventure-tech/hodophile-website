@@ -55,7 +55,7 @@ export default function ToursPage() {
           <div className="site-hero-overlay site-hero-overlay-video -z-10" aria-hidden="true" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
             <div className="flex flex-col justify-center py-3 lg:py-10">
-              <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+              <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
                 <span className="h-px w-10 bg-[#FCC000]" />
                 Domestic journeys by Hodophile
               </p>
@@ -85,15 +85,15 @@ export default function ToursPage() {
             <div className="grid max-w-md grid-cols-3 gap-x-4 border-t border-white/20 pt-5 sm:gap-x-6 lg:mb-2 lg:max-w-none lg:grid-cols-1 lg:gap-y-5 lg:border-l lg:border-t-0 lg:border-[#FCC000]/60 lg:pl-6 lg:pt-0">
               <div>
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">{String(journeyCount).padStart(2, "0")}</p>
-                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">Curated journeys</p>
+                <p className="mt-1 text-xs leading-4 text-white/70 sm:text-xs">Curated journeys</p>
               </div>
               <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">{String(new Set(tourPackages.map((tourPackage) => tourPackage.region)).size).padStart(2, "0")}</p>
-                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">Regions to explore</p>
+                <p className="mt-1 text-xs leading-4 text-white/70 sm:text-xs">Regions to explore</p>
               </div>
               <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                 <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">One team</p>
-                <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">From planning to return</p>
+                <p className="mt-1 text-xs leading-4 text-white/70 sm:text-xs">From planning to return</p>
               </div>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function ToursPage() {
       <section className="site-full-bleed bg-[#f4f1eb] px-4 py-10 sm:py-12 lg:px-14 lg:py-16" aria-labelledby="confirmed-departures-heading">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#806700]">{scheduledDepartureCount ? "Confirmed departures" : "Travel on your terms"}</p>
+            <p className="text-xs font-semibold text-[#806700]">{scheduledDepartureCount ? "Confirmed departures" : "Travel on your terms"}</p>
             <h2 id="confirmed-departures-heading" className="mt-4 max-w-md font-[var(--font-display)] text-4xl leading-[1.08] tracking-[-0.025em] text-stone-950 sm:text-5xl">
               {scheduledDepartureCount ? "Dates worth looking forward to." : "Your dates. Your pace. Your Pakistan."}
             </h2>
@@ -121,9 +121,9 @@ export default function ToursPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="font-[var(--font-display)] text-2xl text-stone-950">{journey.title}</h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.16em] text-stone-500">{journey.duration} · {journey.departures.length} departures</p>
+                    <p className="mt-1 text-xs text-stone-500">{journey.duration} · {journey.departures.length} departures</p>
                   </div>
-                  <Link href={getPackagePath(journey.id)} className="shrink-0 text-xs font-bold uppercase tracking-[0.1em] text-[#8b6b00]">Journey ↗</Link>
+                  <Link href={getPackagePath(journey.id)} className="shrink-0 text-xs font-bold text-[#8b6b00]">Journey ↗</Link>
                 </div>
                 <ul className="divide-y divide-stone-200 text-sm text-stone-700">
                   {journey.departures.map((departure) => (
@@ -139,7 +139,7 @@ export default function ToursPage() {
         ) : (
           <div className="flex flex-col justify-center border-y border-stone-300 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <p className="max-w-xl text-sm leading-7 text-stone-600">{journeyCount} journeys are available for custom-date requests.</p>
-            <Link href="/make-my-trip" className="mt-4 inline-flex w-fit items-center justify-center rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-black sm:mt-0">Request my dates</Link>
+            <Link href="/make-my-trip" className="site-button-secondary mt-4 w-fit sm:mt-0">Request my dates</Link>
           </div>
         )}
         </div>
@@ -148,10 +148,10 @@ export default function ToursPage() {
       <section className="site-full-bleed relative overflow-hidden bg-[#090909] px-4 py-10 text-white sm:py-12 lg:px-14 lg:py-16">
         <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#FCC000]/10 blur-3xl" />
         <div className="absolute -bottom-48 left-1/4 h-72 w-72 rounded-full bg-[#FCC000]/[0.06] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(130deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)_55%,rgba(252,192,0,0.08))] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(130deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)_55%,rgba(252,192,0,0.08))] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FCC000]">Your next chapter</p>
+              <p className="text-xs font-semibold text-[#FCC000]">Your next chapter</p>
               <h2 className="mt-4 font-[var(--font-display)] text-4xl leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-6xl">
                 A Pakistan journey
                 <span className="text-[#FCC000]"> made for you.</span>
@@ -160,7 +160,7 @@ export default function ToursPage() {
                 Tell us what you are dreaming of. We’ll help shape the route around your dates, interests, and travel party.
               </p>
             </div>
-            <Link href="/make-my-trip" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#FCC000] px-7 py-4 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-[#ffda4d]">Plan with Hodophile <span aria-hidden="true" className="ml-3 text-lg">↗</span></Link>
+            <Link href="/make-my-trip" className="site-button-primary shrink-0">Plan with Hodophile <span aria-hidden="true" className="ml-3 text-lg">↗</span></Link>
           </div>
         </div>
       </section>
@@ -170,7 +170,7 @@ export default function ToursPage() {
         <div className="relative mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#FCC000]">Explore by region</p>
+              <p className="text-xs font-semibold text-[#FCC000]">Explore by region</p>
               <h2 className="mt-4 font-[var(--font-display)] text-4xl leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">Find your way through Pakistan.</h2>
             </div>
             <Link href="/make-my-trip" className="text-sm font-medium text-white/65 transition hover:text-[#FCC000]">
@@ -180,7 +180,7 @@ export default function ToursPage() {
 
           <div className="mt-7 grid gap-5 lg:grid-cols-2">
             {tourMenu.map((group) => (
-              <article key={group.href} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-[#FCC000]/50 hover:bg-white/[0.07]">
+              <article key={group.href} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-[#FCC000]/50 hover:bg-white/[0.07]">
                 <Link href={group.href} className="font-[var(--font-display)] text-2xl text-white transition hover:text-[#FCC000]">
                   {group.label}
                 </Link>

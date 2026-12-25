@@ -11,6 +11,7 @@ interface ContactFormData {
   phone: string;
   email: string;
   message: string;
+  country?: string;
 }
 
 export async function POST(request: NextRequest) {
@@ -35,6 +36,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please provide valid contact details." }, { status: 400 });
     }
 
+    if (data.country !== undefined && (typeof data.country !== "string" || data.country.length > 60)) {
+      return NextResponse.json({ error: "Please provide a valid country." }, { status: 400 });
+    }
+    // The country goes first in the message, so it shows wherever the inquiry is read.
+    const country = data.country?.trim();
+    const source = country ? "international-inquiry" : "contact-form";
+    const message = country ? `Country: ${country}\n${data.message}` : data.message;
+
     // Transform contact form data to lead format for Google Apps Script
     // The contact form has a message field, so we'll store the phone as whatsapp
     const leadData = {
@@ -44,8 +53,9 @@ export async function POST(request: NextRequest) {
         email: data.email,
         whatsapp: data.phone,
         timestamp: new Date().toISOString(),
-        source: "contact-form",
-        message: data.message, // Include message for reference
+        source,
+        ...(country ? { country } : {}),
+        message, // Include message for reference
       },
     };
 
@@ -53,8 +63,8 @@ export async function POST(request: NextRequest) {
       name: data.name,
       phone: data.phone,
       email: data.email,
-      message: data.message,
-      source: "contact-form",
+      message,
+      source,
     });
     if (!received) {
       return NextResponse.json(

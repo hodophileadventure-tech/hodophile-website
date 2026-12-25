@@ -8,7 +8,7 @@ export default function DestinationCard({ item }) {
   return (
     <Link href={item.href ?? '/tours'} className="group block">
       <motion.article
-        className="flex h-full flex-col overflow-hidden rounded-[24px] border border-[#d4b34d]/35 bg-[#fff2d5] text-stone-900 shadow-[0_18px_42px_rgba(50,40,10,0.1)]"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#d4b34d]/35 bg-[#fff2d5] text-stone-900 shadow-[0_18px_42px_rgba(50,40,10,0.1)]"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -34,7 +34,7 @@ export default function DestinationCard({ item }) {
             <p className="mt-3 line-clamp-2 text-sm leading-6 text-stone-600">{item.description}</p>
           </div>
           <motion.span
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#FCC000] px-5 text-sm font-semibold uppercase tracking-[0.14em] text-black transition-colors group-hover:bg-[#ffda4d]"
+            className="site-button-primary w-full"
             whileHover={{ y: -2 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >

@@ -283,7 +283,7 @@ export function ExplorePakistanPageContent() {
         <div className="site-hero-height relative mx-auto flex w-full max-w-[1600px] items-end px-4 pb-12 pt-28 sm:px-6 lg:px-10 lg:pb-16 xl:px-14">
           <div className="max-w-4xl text-white">
             <p className="eyebrow">Travel Deeper</p>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.26em] text-[#fcc000]">
+            <p className="mt-5 text-xs font-semibold text-[#fcc000]">
               Pakistan is the destination. Hodophile is your local expert.
             </p>
             <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
@@ -312,7 +312,7 @@ export function ExplorePakistanPageContent() {
       </section>
 
       <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.06)]">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.06)]">
           <div className="grid items-center gap-0 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="relative min-h-[360px] overflow-hidden">
               <Image
@@ -326,7 +326,7 @@ export function ExplorePakistanPageContent() {
 
             <div className="flex h-full flex-col justify-center px-5 py-8 sm:px-8 lg:px-10 xl:px-12">
               <p className="eyebrow !text-stone-600">Pakistan, Reframed</p>
-              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.24em] text-stone-500">
+              <p className="mt-4 text-sm font-semibold text-stone-500">
                 Pakistan is the destination. Hodophile is your local expert.
               </p>
               <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-[-0.05em] text-stone-950 sm:text-4xl">
@@ -360,7 +360,7 @@ export function ExplorePakistanPageContent() {
             {destinationTiles.map((tile) => (
               <article
                 key={tile.name}
-                className={`theme-preserve-dark group relative overflow-hidden rounded-[2rem] border border-stone-200 bg-stone-900 ${tile.span} ${tile.height}`}
+                className={`theme-preserve-dark group relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 ${tile.span} ${tile.height}`}
               >
                 <div className="absolute inset-0">
                   <Image
@@ -372,14 +372,14 @@ export function ExplorePakistanPageContent() {
                   />
                 </div>
                 <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6">
-                  <div className="rounded-[1.1rem] bg-black/20 p-3 backdrop-blur-[2px]">
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#fcc000]">{tile.accent}</p>
+                  <div className="rounded-2xl bg-black/20 p-3 backdrop-blur-[2px]">
+                    <p className="text-xs font-semibold text-[#fcc000]">{tile.accent}</p>
                     <h3 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-white">{tile.name}</h3>
                     <p className="mt-2 max-w-md text-sm leading-6 text-white/80">{tile.description}</p>
                     <div className="mt-5">
                       <Link
                         href={tile.href}
-                        className="inline-flex items-center rounded-full border border-[#fcc000] bg-[#fcc000] px-4 py-2 text-sm font-semibold text-black shadow-[0_8px_24px_rgba(252,192,0,0.28)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#ffd24d]"
+                        className="site-button-primary"
                       >
                         Explore
                       </Link>
@@ -401,7 +401,7 @@ export function ExplorePakistanPageContent() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {experienceCards.map((card) => (
-              <article key={card.title} className="theme-preserve-dark group relative overflow-hidden rounded-[2rem] border border-stone-200 bg-stone-900 min-h-[22rem]">
+              <article key={card.title} className="theme-preserve-dark group relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-900 min-h-[22rem]">
                 <div className="absolute inset-0">
                   <Image
                     src={card.image}
@@ -428,7 +428,7 @@ export function ExplorePakistanPageContent() {
           <div className="relative grid gap-8 border-y border-[#FCC000]/25 py-6 sm:py-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:py-10">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FCC000]/65 to-transparent" />
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+              <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
                 <span className="h-px w-10 bg-[#FCC000]" />
                 Curated Pakistan journeys
                 <span className="h-px w-10 bg-[#FCC000]/45" />
@@ -444,7 +444,7 @@ export function ExplorePakistanPageContent() {
               </p>
               <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border border-[#FCC000]/45 bg-[#FCC000]/[0.06] shadow-[0_0_42px_rgba(252,192,0,0.08)] sm:h-24 sm:w-24">
                 <span className="font-[var(--font-display)] text-3xl leading-none text-[#FCC000] sm:text-4xl">08</span>
-                <span className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
+                <span className="mt-1 text-xs font-semibold text-white/55">Journeys</span>
               </div>
             </div>
           </div>
@@ -469,7 +469,7 @@ export function ExplorePakistanPageContent() {
                     href={whatsappUrl(`Hi Hodophile, I am interested in the ${journey.route} ${journey.duration} journey in Pakistan. Please share the current itinerary, dates, availability, and quote.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#FCC000] px-5 py-3.5 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-[#ffda4d]"
+                    className="site-button-primary shrink-0 gap-3"
                   >
                     Get a quote
                     <span aria-hidden="true" className="text-base">↗</span>
@@ -482,7 +482,7 @@ export function ExplorePakistanPageContent() {
       </section>
 
       <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-stone-200 bg-[#f7f2e8] p-6 sm:p-8 lg:p-10">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-stone-200 bg-[#f7f2e8] p-6 sm:p-8 lg:p-10">
           <div className="max-w-3xl">
             <p className="eyebrow !text-stone-600">Why Hodophile</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-stone-950 sm:text-4xl">
@@ -492,7 +492,7 @@ export function ExplorePakistanPageContent() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {whyPoints.map((point, index) => (
-              <div key={point.title} className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-[0_16px_50px_rgba(15,23,42,0.03)]">
+              <div key={point.title} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_16px_50px_rgba(15,23,42,0.03)]">
                 <div className="flex items-center justify-between gap-4">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-sm font-semibold text-stone-900">
                     {String(index + 1).padStart(2, "0")}
@@ -517,7 +517,7 @@ export function ExplorePakistanPageContent() {
             <div className="absolute left-0 right-0 top-8 hidden h-px bg-stone-300 md:block" />
             <div className="grid gap-6 md:grid-cols-4">
               {processSteps.map((step) => (
-                <div key={step.number} className="relative rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,0.04)]">
+                <div key={step.number} className="relative rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,0.04)]">
                   <div className="flex items-center gap-4">
                     <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#fcc000] text-lg font-semibold text-stone-900">
                       {step.number}
@@ -533,7 +533,7 @@ export function ExplorePakistanPageContent() {
       </section>
 
       <section className="px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-stone-950 text-white">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-stone-950 text-white">
           <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="relative min-h-[340px] overflow-hidden">
               <Image
@@ -557,7 +557,7 @@ export function ExplorePakistanPageContent() {
               <div className="mt-7">
                 <Link
                   href="/make-my-trip"
-                  className="inline-flex items-center justify-center rounded-full bg-[#fcc000] px-6 py-3 text-sm font-semibold !text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#ffd24d]"
+                  className="site-button-primary"
                 >
                   Design My Journey
                 </Link>
@@ -579,7 +579,7 @@ export function ExplorePakistanPageContent() {
             </p>
             <Link
               href="/make-my-trip"
-              className="mt-7 inline-flex items-center justify-center rounded-full bg-[#fcc000] px-6 py-3 text-sm font-semibold !text-black transition hover:bg-[#ffd24d]"
+              className="site-button-primary mt-7"
             >
               Plan an inbound trip
             </Link>
@@ -615,7 +615,7 @@ export function ExplorePakistanPageContent() {
 
           <div className="mt-8 space-y-3">
             {faqItems.map((item) => (
-              <details key={item.question} className="group rounded-[1.5rem] border border-stone-200 bg-white p-5 text-left shadow-[0_12px_30px_rgba(15,23,42,0.02)]">
+              <details key={item.question} className="group rounded-2xl border border-stone-200 bg-white p-5 text-left shadow-[0_12px_30px_rgba(15,23,42,0.02)]">
                 <summary className="cursor-pointer list-none text-lg font-semibold tracking-[-0.03em] text-stone-900 marker:content-none">
                   <span className="flex items-center justify-between gap-3">
                     <span>{item.question}</span>
@@ -630,7 +630,7 @@ export function ExplorePakistanPageContent() {
       </section>
 
       <section className="px-4 pb-12 pt-8 sm:px-6 lg:px-10 xl:px-14">
-        <div className="theme-preserve-dark relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border border-stone-200 bg-stone-900">
+        <div className="theme-preserve-dark relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-stone-200 bg-stone-900">
           <div className="absolute inset-0">
             <Image
               src="/images/package-cards/hero-images__hussain-ahmed-unsplash.webp?v=2"
@@ -651,7 +651,7 @@ export function ExplorePakistanPageContent() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/make-my-trip"
-                  className="inline-flex items-center justify-center rounded-full bg-[#fcc000] px-6 py-3 text-sm font-semibold !text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#ffd24d]"
+                  className="site-button-primary"
                 >
                   Start Planning
                 </Link>

@@ -377,7 +377,7 @@ function TourCard({ tour }: { tour: AdventureTour }) {
       </details>
       <Link
         href={bookingHref}
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#FCC000] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#e6b100] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FCC000]"
+        className="site-button-primary mt-5 w-full"
       >
         Book this tour
       </Link>
@@ -403,7 +403,7 @@ function TourSection({
   return (
     <section id={id} className="scroll-mt-24 py-10 sm:py-14">
       <div className="mb-6 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#806700]">{eyebrow}</p>
+        <p className="text-xs font-semibold text-[#806700]">{eyebrow}</p>
         <h2 className="mt-3 font-[var(--font-display)] text-3xl tracking-[-0.025em] text-stone-950 sm:text-4xl">
           {title}
         </h2>

@@ -32,7 +32,7 @@ export function MiqatHero() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.42em] text-[#FCC000]">Introducing</p>
+          <p className="text-sm font-semibold text-[#FCC000]">Introducing</p>
 
           <h1 className="mt-6 font-[var(--font-display)] text-3xl leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
             <span className="block">MIQAT</span>
@@ -60,7 +60,7 @@ export function MiqatHero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="#miqat-packages"
-              className="inline-flex items-center justify-center rounded-full bg-[#FCC000] px-6 py-3.5 text-sm font-semibold text-black transition hover:-translate-y-0.5"
+              className="site-button-primary"
             >
               Explore Packages
             </Link>

@@ -104,7 +104,7 @@ export function PackagePromoCode({ tourId, initialCode }: { tourId: string; init
           disabled={isLoading || isRedeeming || Boolean(promotion)}
           placeholder="Enter promo code"
           autoComplete="off"
-          className="min-h-10 min-w-0 flex-1 border border-stone-300 bg-white px-3 text-xs uppercase tracking-[0.08em] text-stone-900 outline-none placeholder:normal-case placeholder:tracking-normal focus:border-[#b98d00] focus:ring-2 focus:ring-[#fcc000]/25 disabled:bg-stone-100"
+          className="min-h-10 min-w-0 flex-1 border border-stone-300 bg-white px-3 text-xs text-stone-900 outline-none placeholder:normal-case placeholder:tracking-normal focus:border-[#b98d00] focus:ring-2 focus:ring-[#fcc000]/25 disabled:bg-stone-100"
         />
         {promotion ? (
           <button type="button" onClick={() => { setCode(""); setPromotion(null); }} disabled={isRedeeming} className="min-h-10 border border-stone-300 px-3 text-xs font-semibold text-stone-700 hover:border-stone-500 disabled:opacity-50">Remove</button>

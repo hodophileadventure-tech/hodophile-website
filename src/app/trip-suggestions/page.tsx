@@ -26,7 +26,7 @@ export default function TripSuggestionsPage() {
     <PageShell wide>
       <div className="pt-8 md:pt-10">
         <section className="mb-8 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8b6b00]">
+          <p className="text-xs font-semibold text-[#8b6b00]">
             Plan your Pakistan journey
           </p>
           <h1 className="mt-3 font-serif text-4xl font-normal text-stone-950 sm:text-5xl">

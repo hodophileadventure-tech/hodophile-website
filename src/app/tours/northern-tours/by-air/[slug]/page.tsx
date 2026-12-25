@@ -89,7 +89,7 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
               >
                 ← All Northern Tours
               </Link>
-              <p className="text-xs uppercase tracking-[0.34em] text-[#fcc000]">Northern Tours · By {travelModeLabel}</p>
+              <p className="text-xs text-[#fcc000]">Northern Tours · By {travelModeLabel}</p>
               <h1 className="mt-3 max-w-4xl font-serif text-4xl leading-tight sm:text-5xl">{tour.title}</h1>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-white/85 sm:text-base">{tour.summary}</p>
             </div>
@@ -98,12 +98,12 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(18rem,25rem)_minmax(0,1fr)] xl:gap-12">
           <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-[2rem] border border-stone-200 bg-white p-3 shadow-sm">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100">
+            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone-100">
                 <Image src={tour.image} alt={`${tour.title} scenery`} fill sizes="(max-width: 1024px) 100vw, 25rem" className="object-cover" />
               </div>
               <div className="p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">Package overview</p>
+                <p className="text-xs font-semibold text-stone-500">Package overview</p>
                 <p className="mt-2 font-serif text-2xl text-stone-900">{tour.itinerary.length} days · {travelModeLabel}</p>
                 <p className="mt-3 text-sm leading-6 text-stone-600">{tour.summary}</p>
                 {tour.flightSchedule ? (
@@ -115,7 +115,7 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
                   href={inquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#fcc000] px-5 text-sm font-bold text-black transition hover:bg-[#ffda4d]"
+                  className="site-button-primary mt-5 w-full"
                 >
                   Ask about this package
                 </a>
@@ -124,8 +124,8 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
           </aside>
 
           <main className="space-y-7">
-            <section className="rounded-[2rem] border border-[#fcc000]/40 bg-[#fff8df] p-6 shadow-sm md:p-8" aria-labelledby="package-pricing">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#806000]">Package pricing</p>
+            <section className="rounded-2xl border border-[#fcc000]/40 bg-[#fff8df] p-6 shadow-sm md:p-8" aria-labelledby="package-pricing">
+              <p className="text-xs font-semibold text-[#806000]">Package pricing</p>
               <h2 id="package-pricing" className="mt-3 font-serif text-3xl text-stone-900">Choose your stay and transport</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {tour.pricing.map((option) => (
@@ -143,13 +143,13 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
               </p>
             </section>
 
-            <section className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="tour-itinerary">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-stone-500">Day-by-day plan</p>
+            <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="tour-itinerary">
+              <p className="text-xs font-semibold text-stone-500">Day-by-day plan</p>
               <h2 id="tour-itinerary" className="mt-3 font-serif text-3xl text-stone-900">Tour itinerary</h2>
               <ol className="mt-7 space-y-5">
                 {tour.itinerary.map((day) => (
                   <li key={day.day} className="grid gap-3 border-b border-stone-200 pb-5 last:border-b-0 last:pb-0 sm:grid-cols-[5.5rem_1fr]">
-                    <span className="w-fit rounded-full bg-[#fff2bf] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#806000]">
+                    <span className="w-fit rounded-full bg-[#fff2bf] px-3 py-1 text-xs font-bold text-[#806000]">
                       Day {day.day}
                     </span>
                     <div>
@@ -162,8 +162,8 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
             </section>
 
             <section className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm md:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-stone-500">Included</p>
+              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm md:p-7">
+                <p className="text-xs font-semibold text-stone-500">Included</p>
                 <h2 className="mt-3 font-serif text-2xl text-stone-900">Package includes</h2>
                 <ul className="mt-5 space-y-3 text-sm leading-6 text-stone-700">
                   {tour.inclusions.map((item) => (
@@ -172,8 +172,8 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
                 </ul>
               </div>
               {tour.stayOptions.length ? (
-                <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm md:p-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-stone-500">Accommodation</p>
+                <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm md:p-7">
+                  <p className="text-xs font-semibold text-stone-500">Accommodation</p>
                   <h2 className="mt-3 font-serif text-2xl text-stone-900">Stay options</h2>
                   <ul className="mt-5 space-y-3 text-sm leading-6 text-stone-700">
                     {tour.stayOptions.map((item) => <li key={item}>{item}</li>)}
@@ -182,8 +182,8 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
               ) : null}
             </section>
 
-            <section className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="booking-terms">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-stone-500">Booking information</p>
+            <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="booking-terms">
+              <p className="text-xs font-semibold text-stone-500">Booking information</p>
               <h2 id="booking-terms" className="mt-3 font-serif text-3xl text-stone-900">Booking process and policies</h2>
               <ul className="mt-6 space-y-4 text-sm leading-7 text-stone-700">
                 {northernAirTourBookingTerms.map((term) => (
@@ -204,7 +204,7 @@ export async function NorthernAirTourPage({ params }: NorthernAirTourPageProps) 
                 href={inquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0b0b] px-6 text-sm font-semibold text-white transition hover:bg-stone-800"
+                className="site-button-secondary mt-6"
               >
                 Confirm dates and availability
               </a>

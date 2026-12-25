@@ -27,7 +27,7 @@ export default function WishlistPage() {
       <div className="pt-8 md:pt-10">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#8b6b00]">Saved trips</p>
+            <p className="text-xs font-bold text-[#8b6b00]">Saved trips</p>
             <h1 className="mt-3 font-serif text-4xl text-stone-950">Your shortlist</h1>
           </div>
           <Link href="/tours" className="text-sm font-semibold text-stone-600 transition hover:text-[#8b6b00]">

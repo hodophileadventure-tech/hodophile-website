@@ -269,12 +269,12 @@ function RouteItineraryPreview({ days, pricing }: { days?: RouteItineraryDay[]; 
   if (!days?.length && !pricing) return null;
 
   return (
-    <details className="mt-3 rounded-[14px] border border-stone-200 bg-stone-50 p-3">
-      <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.12em] text-stone-800">Day-by-day itinerary</summary>
+    <details className="mt-3 rounded-2xl border border-stone-200 bg-stone-50 p-3">
+      <summary className="cursor-pointer text-xs font-semibold text-stone-800">Day-by-day itinerary</summary>
       {days?.length ? <div className="mt-3 space-y-3 border-l border-[#fcc000] pl-3">
         {days.map((day) => (
           <div key={day.day}>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b6b00]">{day.day}</p>
+            <p className="text-xs font-semibold text-[#8b6b00]">{day.day}</p>
             <p className="mt-1 text-sm font-semibold text-stone-900">{day.title}</p>
             <p className="mt-1 text-xs leading-5 text-stone-600">{day.description}</p>
           </div>
@@ -2656,7 +2656,7 @@ export function MakeMyTripForm() {
           <Link href="/" aria-label="Hodophile Adventures home" className="inline-flex items-center">
             <Image src="/images/package-cards/logo-transparent.webp" alt="Hodophile Adventures" width={180} height={52} className="h-10 w-auto" />
           </Link>
-          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-950 underline underline-offset-4 hover:no-underline">
+          <Link href="/" className="text-xs font-semibold text-stone-950 underline underline-offset-4 hover:no-underline">
             Back to home
           </Link>
         </div>
@@ -2708,7 +2708,7 @@ export function MakeMyTripForm() {
           .blink-fast { animation: fast-blink 0.6s ease-in-out infinite; }
         `}</style>
 
-        <div className="relative overflow-hidden rounded-[28px] border border-[#FCC000]/45 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.2),transparent_35%),radial-gradient(ellipse_at_100%_100%,rgba(154,103,0,0.22),transparent_38%),linear-gradient(145deg,#241d0d_0%,#111_48%,#191306_100%)] p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45),0_0_45px_rgba(252,192,0,0.12)] sm:p-7 lg:p-9">
+        <div className="relative overflow-hidden rounded-2xl border border-[#FCC000]/45 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.2),transparent_35%),radial-gradient(ellipse_at_100%_100%,rgba(154,103,0,0.22),transparent_38%),linear-gradient(145deg,#241d0d_0%,#111_48%,#191306_100%)] p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45),0_0_45px_rgba(252,192,0,0.12)] sm:p-7 lg:p-9">
             {plannerSourceMessage ? (
               <p role="status" className="mb-5 rounded-xl border border-black/15 bg-white/85 px-4 py-3 text-sm font-medium text-stone-900">
                 {plannerSourceMessage}
@@ -2733,7 +2733,7 @@ export function MakeMyTripForm() {
             </div>
           )}
 
-          <section aria-labelledby="planner-inspiration-heading" className="theme-preserve-dark relative isolate mb-6 min-h-[30rem] overflow-hidden rounded-[22px] bg-stone-950 sm:min-h-[34rem]">
+          <section aria-labelledby="planner-inspiration-heading" className="theme-preserve-dark relative isolate mb-6 min-h-[30rem] overflow-hidden rounded-2xl bg-stone-950 sm:min-h-[34rem]">
             <AnimatePresence initial={false} mode="sync">
               <motion.div
                 key={plannerInspiration.city}
@@ -2756,7 +2756,7 @@ export function MakeMyTripForm() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
             <div className="relative z-10 flex min-h-[30rem] flex-col justify-between p-6 sm:min-h-[34rem] sm:p-10 lg:p-12">
               <div className="max-w-2xl">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#ffd84d] backdrop-blur-sm">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-xs font-semibold text-[#ffd84d] backdrop-blur-sm">
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   Hodophile · Journey builder
                 </p>
@@ -2779,7 +2779,7 @@ export function MakeMyTripForm() {
                     setStepError("");
                     plannerFormRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
                   }}
-                  className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#fcc000] px-6 py-3 text-sm font-bold text-stone-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#ffd84d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="site-button-primary shrink-0"
                 >
                   Start planning
                 </button>
@@ -2794,7 +2794,7 @@ export function MakeMyTripForm() {
                 <button
                   type="button"
                   onClick={() => setShowHoneymoonDropdown(!showHoneymoonDropdown)}
-                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
+                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
                 >
                   <Heart className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
                   Honeymoon Gateway
@@ -2802,7 +2802,7 @@ export function MakeMyTripForm() {
                 
                 {/* Featured Tours Dropdown */}
                 {showHoneymoonDropdown && (
-                  <div className="absolute top-full left-1/2 z-50 mt-2 max-h-64 w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-[16px] border border-[#fcc000]/40 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
+                  <div className="absolute top-full left-1/2 z-50 mt-2 max-h-64 w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#fcc000]/40 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
                     <div className="py-2">
                       {orderedFeaturedTourCards.map((tour) => (
                         <button
@@ -2824,14 +2824,14 @@ export function MakeMyTripForm() {
                 <button
                   type="button"
                   onClick={() => setShowLuxuryDropdown(!showLuxuryDropdown)}
-                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
+                  className="relative inline-flex min-h-10 items-center border border-[#e8d7a3] bg-[#fffdf8] px-4 py-2 text-xs font-semibold text-[#6e5200] transition hover:border-[#fcc000] hover:bg-[#fff9e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b6b00]"
                 >
                   <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" />Luxury Planning</span>
                 </button>
                 
                 {/* Dropdown Menu */}
                 {showLuxuryDropdown && (
-                  <div className="absolute top-full left-1/2 z-50 mt-2 w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[16px] border-2 border-[#fcc000] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
+                  <div className="absolute top-full left-1/2 z-50 mt-2 w-[min(24rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border-2 border-[#fcc000] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
                     <div className="py-2">
                       {Object.entries(luxuryPackages).map(([key, pkg]) => (
                         <button
@@ -2870,7 +2870,7 @@ export function MakeMyTripForm() {
             />
 
             {/* Customer Info */}
-            <div hidden={plannerStep !== 5} className="grid grid-cols-1 gap-4 rounded-[24px] border border-[#E8A500] bg-white p-4 shadow-[0_8px_20px_rgba(0,0,0,0.06)] lg:grid-cols-2">
+            <div hidden={plannerStep !== 5} className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8A500] bg-white p-4 shadow-[0_8px_20px_rgba(0,0,0,0.06)] lg:grid-cols-2">
               <label className="grid gap-2 text-sm font-medium text-black">
                 <span className="flex items-center gap-2">
                   <User className={LABEL_ICON_CLASS} aria-hidden="true" />
@@ -2883,7 +2883,7 @@ export function MakeMyTripForm() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Full name"
-                  className="glow-focus rounded-[15px] border border-[#DDD] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-500 focus:border-[#FCC000] focus:ring-4 focus:ring-[#FCC000]/20"
+                  className="glow-focus rounded-2xl border border-[#DDD] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-500 focus:border-[#FCC000] focus:ring-4 focus:ring-[#FCC000]/20"
                 />
               </label>
               <label className="grid gap-2 text-sm font-medium text-black">
@@ -2899,13 +2899,13 @@ export function MakeMyTripForm() {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+92..."
-                  className="glow-focus rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-400 focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                  className="glow-focus rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-400 focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                 />
               </label>
             </div>
 
             {/* Trip Details - Always visible */}
-            <div hidden={plannerStep !== 1} className="grid gap-4 rounded-[24px] border border-[#FCC000]/55 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.22),transparent_42%),radial-gradient(ellipse_at_100%_100%,rgba(130,88,0,0.2),transparent_40%),linear-gradient(145deg,#29200c_0%,#19170f_52%,#111_100%)] p-4 shadow-[0_14px_40px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(252,192,0,0.12)]">
+            <div hidden={plannerStep !== 1} className="grid gap-4 rounded-2xl border border-[#FCC000]/55 bg-[radial-gradient(ellipse_at_0%_0%,rgba(252,192,0,0.22),transparent_42%),radial-gradient(ellipse_at_100%_100%,rgba(130,88,0,0.2),transparent_40%),linear-gradient(145deg,#29200c_0%,#19170f_52%,#111_100%)] p-4 shadow-[0_14px_40px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(252,192,0,0.12)]">
               <div className="grid grid-cols-1 gap-4">
                 <label className="grid gap-2 text-sm font-medium text-black">
                   <span className="flex items-center gap-2">
@@ -2916,7 +2916,7 @@ export function MakeMyTripForm() {
                     type="date"
                     value={tripDate}
                     onChange={(e) => setTripDate(e.target.value)}
-                    className="glow-focus rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                    className="glow-focus rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                   />
                 </label>
 
@@ -2938,7 +2938,7 @@ export function MakeMyTripForm() {
                         setOtherStartingPoint("");
                       }
                     }}
-                    className="glow-focus rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                    className="glow-focus rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                   >
                     <option value="">Select your starting city...</option>
                     {[
@@ -2967,14 +2967,14 @@ export function MakeMyTripForm() {
                   <select
                     value={tourType}
                     onChange={(e) => setTourType(e.target.value)}
-                    className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                    className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                   >
                     <option value="private">Private Tour</option>
                     <option value="group">Group Tour</option>
                   </select>
                 </label>
               </div>
-              <p className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-xs leading-5 text-stone-700">
+              <p className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-xs leading-5 text-stone-700">
                 Price range: your estimate will appear as soon as your route, stay, travellers, and vehicle are selected. It is based on final availability and confirmed services.
               </p>
 
@@ -2987,7 +2987,7 @@ export function MakeMyTripForm() {
                     value={otherStartingPoint}
                     onChange={(e) => setOtherStartingPoint(e.target.value)}
                     placeholder="Type your starting city"
-                    className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                    className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                   />
                 </label>
               )}
@@ -3023,7 +3023,7 @@ export function MakeMyTripForm() {
                 </div>
               </fieldset>
               {travelMode === "air" || isSkarduPackage ? (
-                <p className="rounded-[12px] border border-[#f4d77d] bg-[#fff9e8] px-3 py-2 text-xs text-stone-700">
+                <p className="rounded-xl border border-[#f4d77d] bg-[#fff9e8] px-3 py-2 text-xs text-stone-700">
                   {skarduRoutePlanDescription}
                 </p>
               ) : null}
@@ -3031,7 +3031,7 @@ export function MakeMyTripForm() {
 
             {/* Individual City Selection - Always visible for private tours */}
             {chosenPackage && (
-              <div hidden={plannerStep !== 2} className="rounded-[14px] bg-white border border-[#f4d77d] p-3 mb-4 flex items-center justify-between">
+              <div hidden={plannerStep !== 2} className="rounded-2xl bg-white border border-[#f4d77d] p-3 mb-4 flex items-center justify-between">
                 <div className="text-sm font-medium text-black">Selected Package: {(chosenPackage as any)?.label}</div>
                 <div>
                   <button
@@ -3050,8 +3050,8 @@ export function MakeMyTripForm() {
               </div>
             )}
 
-            <fieldset hidden={plannerStep !== 2} className="mb-4 grid gap-2 rounded-[16px] border border-[#f4d77d] bg-white p-4">
-              <legend className="px-1 text-xs font-semibold uppercase tracking-[0.12em] text-stone-700">Preferred itinerary pace</legend>
+            <fieldset hidden={plannerStep !== 2} className="mb-4 grid gap-2 rounded-2xl border border-[#f4d77d] bg-white p-4">
+              <legend className="px-1 text-xs font-semibold text-stone-700">Preferred itinerary pace</legend>
               <div className="grid gap-2 sm:grid-cols-3">
                 {([
                   ["relaxed", "Relaxed", "Fewer stops with more room to rest."],
@@ -3076,7 +3076,7 @@ export function MakeMyTripForm() {
               </div>
             </fieldset>
 
-            <div hidden={plannerStep !== 2} className={`rounded-[20px] border border-[#f4d77d] bg-white p-4 shadow-[0_8px_20px_rgba(252,192,0,0.06)] ${chosenPackage ? 'hidden' : ''}`}>
+            <div hidden={plannerStep !== 2} className={`rounded-2xl border border-[#f4d77d] bg-white p-4 shadow-[0_8px_20px_rgba(252,192,0,0.06)] ${chosenPackage ? 'hidden' : ''}`}>
               <p className="text-sm font-semibold text-[#6e5200] mb-4">
                 Select Destination Cities (Multiple Allowed) *
               </p>
@@ -3145,7 +3145,7 @@ export function MakeMyTripForm() {
                     </p>
                   ) : null}
                   {shouldAutoIncludeIslamabad() && (
-                    <div className="mt-2 rounded-[14px] bg-[#fff2c8] border border-[#f4d77d] p-3 text-sm text-black flex flex-wrap items-start justify-between gap-3">
+                    <div className="mt-2 rounded-2xl bg-[#fff2c8] border border-[#f4d77d] p-3 text-sm text-black flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 max-w-full">
                         <div className="font-medium">Islamabad (2 nights) added automatically</div>
                         <div className="text-xs text-stone-700">We added Islamabad because your starting city requires an Islamabad stay. You can change nights or select Islamabad hotel below.</div>
@@ -3169,7 +3169,7 @@ export function MakeMyTripForm() {
                       return (
                         <div key={city} className="flex min-h-16 items-center justify-between gap-3 border border-stone-200 bg-[#fffdf8] px-3 py-2 text-stone-950">
                           <span className="min-w-0">
-                            <span className="block truncate text-xs font-semibold uppercase tracking-wide text-stone-800">{city === "Swat" ? "Kalam" : city}</span>
+                            <span className="block truncate text-xs font-semibold text-stone-800">{city === "Swat" ? "Kalam" : city}</span>
                             <span className="mt-0.5 block text-xs text-stone-500">
                               {nights === 0 ? "Day trip · transport only" : `${nights} night${nights === 1 ? "" : "s"}`}
                             </span>
@@ -3229,7 +3229,7 @@ export function MakeMyTripForm() {
                   </div>
                   {!isInvalidCombination ? (
                     <div className="mt-4 border-t border-stone-200 pt-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Why this route works</p>
+                      <p className="text-xs font-semibold text-[#8b6b00]">Why this route works</p>
                       <ul className="mt-2 grid gap-2 text-xs text-stone-700 sm:grid-cols-2">
                         <li className="flex items-start gap-2"><Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8b6b00]" /><span>Selected sequence passes route validation.</span></li>
                         {usesSeasonalRoadStopovers ? <li className="flex items-start gap-2"><Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8b6b00]" /><span>{seasonalRoadStopoverDescription.replace(/^By road, /, "")}</span></li> : null}
@@ -3245,7 +3245,7 @@ export function MakeMyTripForm() {
             {availablePackageJeepRides.length > 0 ? (
               <fieldset
                 hidden={plannerStep !== 2}
-                className="rounded-[20px] border border-[#f4d77d] bg-white p-4 shadow-[0_8px_20px_rgba(252,192,0,0.06)]"
+                className="rounded-2xl border border-[#f4d77d] bg-white p-4 shadow-[0_8px_20px_rgba(252,192,0,0.06)]"
               >
                 <legend className="px-2 text-sm font-semibold text-[#6e5200]">Optional jeep rides</legend>
                 <p className="mb-3 text-xs text-stone-600">
@@ -3333,7 +3333,7 @@ export function MakeMyTripForm() {
 
             {/* Hotel & Vehicle Selection */}
             {usesKashmirCustomStays ? (
-              <div className="mb-4 rounded-[15px] border border-[#f4d77d] bg-white p-4">
+              <div className="mb-4 rounded-2xl border border-[#f4d77d] bg-white p-4">
                 <p className="mb-1 inline-flex items-center gap-2 text-sm font-semibold text-[#6e5200]">
                   <HotelIcon className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Select a Kashmir stay for each night</span>
@@ -3347,8 +3347,8 @@ export function MakeMyTripForm() {
                     const selectedHotel = hotelsForStay.find((hotel) => hotel.id === stay.hotelId);
                     const availableLocations = getKashmirStayLocations(index + 1, selectedTripMonth);
                     return (
-                      <div key={`kashmir-night-${index + 1}`} className="rounded-[10px] border border-[#f4d77d] bg-[#fffdf8] p-3">
-                        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#6e5200]">Night {index + 1}</p>
+                      <div key={`kashmir-night-${index + 1}`} className="rounded-xl border border-[#f4d77d] bg-[#fffdf8] p-3">
+                        <p className="mb-3 text-xs font-semibold text-[#6e5200]">Night {index + 1}</p>
                         <div className="grid items-start gap-3 lg:grid-cols-3">
                           <label className="grid min-w-0 content-start gap-2 text-sm font-medium text-black">
                             Stay location *
@@ -3366,7 +3366,7 @@ export function MakeMyTripForm() {
                                   )
                                 );
                               }}
-                              className="h-10 w-full rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                              className="h-10 w-full rounded-xl border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                             >
                               {availableLocations.map((location) => (
                                 <option
@@ -3466,7 +3466,7 @@ export function MakeMyTripForm() {
                 </label>
               </div>
             ) : isPackageRoute() && isMultiCityTour() ? (
-              <div className="rounded-[15px] border border-[#f4d77d] bg-white p-4">
+              <div className="rounded-2xl border border-[#f4d77d] bg-white p-4">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#6e5200] mb-4">
                   <HotelIcon className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Select Hotels for Each City</span>
@@ -3484,9 +3484,9 @@ export function MakeMyTripForm() {
                   return (
                     <div
                       key={city}
-                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-[10px] bg-white p-3"
+                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-xl bg-white p-3"
                     >
-                      <p className="text-xs uppercase tracking-widest text-[#6e5200] mb-3 font-semibold">
+                      <p className="text-xs text-[#6e5200] mb-3 font-semibold">
                         {city}
                       </p>
                       <div className="grid gap-3 grid-cols-1 lg:grid-cols-2">
@@ -3543,7 +3543,7 @@ export function MakeMyTripForm() {
                 })}
               </div>
             ) : supportsMultipleHotelsInSingleCity ? (
-              <div className="rounded-[15px] border border-[#f4d77d] bg-white p-4">
+              <div className="rounded-2xl border border-[#f4d77d] bg-white p-4">
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#6e5200]">
@@ -3561,9 +3561,9 @@ export function MakeMyTripForm() {
                   {singleCityHotelStays.map((stay, index) => {
                     const selectedHotel = availableHotels.find((hotel) => hotel.id === stay.hotelId);
                     return (
-                      <div key={`${stay.hotelId}-${index}`} className="rounded-[10px] border border-[#f4d77d] bg-white p-3 shadow-sm">
+                      <div key={`${stay.hotelId}-${index}`} className="rounded-xl border border-[#f4d77d] bg-white p-3 shadow-sm">
                         <div className="mb-3 flex items-center justify-between gap-2">
-                          <p className="text-xs uppercase tracking-widest text-green-800 font-semibold">Stay {index + 1}</p>
+                          <p className="text-xs text-green-800 font-semibold">Stay {index + 1}</p>
                           <div className="flex items-center gap-2">
                             {singleCityHotelStays.length > 1 && (
                               <button
@@ -3640,7 +3640,7 @@ export function MakeMyTripForm() {
                                   )
                                 )
                               }
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                              className="rounded-xl border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                             />
                           </label>
                         </div>
@@ -3658,7 +3658,7 @@ export function MakeMyTripForm() {
                         { hotelId: "", roomId: "", nights: 1 },
                       ])
                     }
-                    className="rounded-[10px] border border-[#f4d77d] bg-white px-4 py-2 text-sm font-semibold text-[#6e5200] hover:bg-[#fffdf3]"
+                    className="rounded-xl border border-[#f4d77d] bg-white px-4 py-2 text-sm font-semibold text-[#6e5200] hover:bg-[#fffdf3]"
                   >
                     + Add Another Hotel
                   </button>
@@ -3666,7 +3666,7 @@ export function MakeMyTripForm() {
                 </div>
               </div>
             ) : selectedLuxuryPackage ? (
-              <div className="rounded-[15px] border border-[#7f5a00]/30 bg-[#fffef7] p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+              <div className="rounded-2xl border border-[#7f5a00]/30 bg-[#fffef7] p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
                 <p className="inline-flex items-center gap-2 text-sm font-bold text-[#7f5a00] mb-4">
                   <HotelIcon className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Executive Hotels for Each City</span>
@@ -3684,9 +3684,9 @@ export function MakeMyTripForm() {
                   return (
                     <div
                       key={city}
-                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-[10px] bg-white p-3"
+                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-xl bg-white p-3"
                     >
-                      <p className="text-xs uppercase tracking-widest text-[#7f5a00] mb-3 font-bold">
+                      <p className="text-xs text-[#7f5a00] mb-3 font-bold">
                         {getHotelStayLabel(city, getCustomHotelCity(city))}
                       </p>
                       <div className="grid gap-3 grid-cols-1 lg:grid-cols-2">
@@ -3749,13 +3749,13 @@ export function MakeMyTripForm() {
               </div>
             ) : isCustomCitySelection() && effectiveSelectedCities.length > 1 && !supportsMultipleHotelsInCustomSingleCity ? (
               // Custom multi-city selection (e.g., Hunza + Skardu + Chilas arrival/return)
-              <div className="rounded-[15px] border border-[#f4d77d] bg-white p-4">
+              <div className="rounded-2xl border border-[#f4d77d] bg-white p-4">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#6e5200] mb-4">
                   <HotelIcon className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Select Hotels for Each City</span>
                 </p>
                 {customHotelStayCities.length === 0 ? (
-                  <p className="rounded-[10px] border border-[#f4d77d] bg-[#fffdf8] p-3 text-sm text-stone-700">
+                  <p className="rounded-xl border border-[#f4d77d] bg-[#fffdf8] p-3 text-sm text-stone-700">
                     All selected destinations are day trips. Only transportation is included; no hotels or accommodation costs are added.
                   </p>
                 ) : null}
@@ -3776,10 +3776,10 @@ export function MakeMyTripForm() {
                   return (
                     <div
                       key={city}
-                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-[10px] bg-white p-3"
+                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-xl bg-white p-3"
                     >
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <p className="text-xs uppercase tracking-widest text-[#6e5200] font-semibold">
+                        <p className="text-xs text-[#6e5200] font-semibold">
                           {getHotelStayLabel(city, hotelCity)} ({nightsForCity} night{nightsForCity !== 1 ? "s" : ""})
                         </p>
                       </div>
@@ -3796,7 +3796,7 @@ export function MakeMyTripForm() {
                                 return next;
                               });
                             }}
-                            className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                            className="rounded-xl border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                           >
                             <option value="Balakot">Balakot (default)</option>
                             <option value="Shogran">Shogran</option>
@@ -3856,7 +3856,7 @@ export function MakeMyTripForm() {
                 })}
               </div>
             ) : supportsMultipleHotelsInCustomSingleCity ? (
-              <div className="rounded-[15px] border border-green-200 bg-green-50 p-4">
+              <div className="rounded-2xl border border-green-200 bg-green-50 p-4">
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="inline-flex items-center gap-2 text-sm font-semibold text-green-900">
@@ -3877,9 +3877,9 @@ export function MakeMyTripForm() {
                   {singleCityHotelStays.map((stay, index) => {
                     const selectedHotel = availableHotels.find((hotel) => hotel.id === stay.hotelId);
                     return (
-                      <div key={`${stay.hotelId}-${index}`} className="rounded-[10px] border border-[#f4d77d] bg-white p-3 shadow-sm">
+                      <div key={`${stay.hotelId}-${index}`} className="rounded-xl border border-[#f4d77d] bg-white p-3 shadow-sm">
                         <div className="mb-3 flex items-center justify-between gap-2">
-                          <p className="text-xs uppercase tracking-widest text-green-800 font-semibold">Stay {index + 1}</p>
+                          <p className="text-xs text-green-800 font-semibold">Stay {index + 1}</p>
                           <div className="flex items-center gap-2">
                             {singleCityHotelStays.length > 1 && (
                               <button
@@ -3956,7 +3956,7 @@ export function MakeMyTripForm() {
                                   )
                                 )
                               }
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                              className="rounded-xl border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                             />
                           </label>
                         </div>
@@ -3974,7 +3974,7 @@ export function MakeMyTripForm() {
                         { hotelId: "", roomId: "", nights: 1 },
                       ])
                     }
-                    className="rounded-[10px] border border-[#f4d77d] bg-white px-4 py-2 text-sm font-semibold text-[#6e5200] hover:bg-[#fffdf3]"
+                    className="rounded-xl border border-[#f4d77d] bg-white px-4 py-2 text-sm font-semibold text-[#6e5200] hover:bg-[#fffdf3]"
                   >
                     + Add Another Hotel
                   </button>
@@ -3982,7 +3982,7 @@ export function MakeMyTripForm() {
                 </div>
               </div>
             ) : supportsMultipleHotelsInCustomSingleCity ? (
-              <div className="rounded-[15px] border border-green-200 bg-green-50 p-4">
+              <div className="rounded-2xl border border-green-200 bg-green-50 p-4">
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="inline-flex items-center gap-2 text-sm font-semibold text-green-900">
@@ -4000,9 +4000,9 @@ export function MakeMyTripForm() {
                   {singleCityHotelStays.map((stay, index) => {
                     const selectedHotel = availableHotels.find((hotel) => hotel.id === stay.hotelId);
                     return (
-                      <div key={`${stay.hotelId}-${index}`} className="rounded-[10px] border border-[#f4d77d] bg-white p-3 shadow-sm">
+                      <div key={`${stay.hotelId}-${index}`} className="rounded-xl border border-[#f4d77d] bg-white p-3 shadow-sm">
                         <div className="mb-3 flex items-center justify-between gap-2">
-                          <p className="text-xs uppercase tracking-widest text-green-800 font-semibold">Stay {index + 1}</p>
+                          <p className="text-xs text-green-800 font-semibold">Stay {index + 1}</p>
                           <div className="flex items-center gap-2">
                             {singleCityHotelStays.length > 1 && (
                               <button
@@ -4077,7 +4077,7 @@ export function MakeMyTripForm() {
                                   )
                                 )
                               }
-                              className="rounded-[10px] border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                              className="rounded-xl border border-[#f4d77d] bg-white px-3 py-2 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                             />
                           </label>
                         </div>
@@ -4092,13 +4092,13 @@ export function MakeMyTripForm() {
                 </div>
               </div>
             ) : isCustomCitySelection() ? (
-              <div className="rounded-[15px] border border-green-200 bg-green-50 p-4">
+              <div className="rounded-2xl border border-green-200 bg-green-50 p-4">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-green-900 mb-4">
                   <HotelIcon className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Select Hotels for Each City</span>
                 </p>
                 {customHotelStayCities.length === 0 ? (
-                  <p className="rounded-[10px] border border-green-200 bg-white p-3 text-sm text-stone-700">
+                  <p className="rounded-xl border border-green-200 bg-white p-3 text-sm text-stone-700">
                     This destination is a day trip. No hotel selection or accommodation cost is required.
                   </p>
                 ) : null}
@@ -4118,9 +4118,9 @@ export function MakeMyTripForm() {
                   return (
                     <div
                       key={city}
-                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-[10px] bg-white p-3"
+                      className="mb-4 pb-4 border-b border-[#f4d77d] last:border-b-0 rounded-xl bg-white p-3"
                     >
-                      <p className="text-xs uppercase tracking-widest text-green-800 mb-3 font-semibold">
+                      <p className="text-xs text-green-800 mb-3 font-semibold">
                         {getHotelStayLabel(city, hotelCity)}
                       </p>
                       <div className="grid gap-3 grid-cols-1 lg:grid-cols-2">
@@ -4216,7 +4216,7 @@ export function MakeMyTripForm() {
 
             {/* Vehicle capacity warning */}
             {totalGuests > 4 && (
-              <div className="rounded-[18px] bg-white border border-[#f4d77d] p-4 text-sm text-[#6e5200] shadow-[0_8px_18px_rgba(252,192,0,0.06)]">
+              <div className="rounded-2xl bg-white border border-[#f4d77d] p-4 text-sm text-[#6e5200] shadow-[0_8px_18px_rgba(252,192,0,0.06)]">
                 <p className="inline-flex items-center gap-2 font-medium">
                   <Users className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Your group size: {totalGuests} people</span>
@@ -4246,7 +4246,7 @@ export function MakeMyTripForm() {
                   max="20"
                   value={numberOfRooms || ""}
                   onChange={(e) => setNumberOfRooms(parseInt(e.target.value, 10) || 0)}
-                  className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
+                  className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
                 />
               </label>
 
@@ -4261,7 +4261,7 @@ export function MakeMyTripForm() {
                   required
                   value={adults || ""}
                   onChange={(e) => setAdults(parseInt(e.target.value, 10) || 0)}
-                  className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
+                  className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
                 />
               </label>
 
@@ -4275,7 +4275,7 @@ export function MakeMyTripForm() {
                   min="0"
                   value={kids || ""}
                   onChange={(e) => handleKidsCountChange(parseInt(e.target.value, 10) || 0)}
-                  className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
+                  className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15 w-full"
                 />
               </label>
             </div>
@@ -4291,7 +4291,7 @@ export function MakeMyTripForm() {
 
             {/* Kids Ages */}
             {kids > 0 && (
-              <div hidden={plannerStep !== 3} className="grid gap-3 p-4 rounded-[15px] bg-[#fcc000]/5 border border-[#fcc000]/20">
+              <div hidden={plannerStep !== 3} className="grid gap-3 p-4 rounded-2xl bg-[#fcc000]/5 border border-[#fcc000]/20">
                 <p className="text-sm font-medium text-black">Ages of Kids</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                   {Array.from({ length: kids }).map((_, index) => (
@@ -4301,7 +4301,7 @@ export function MakeMyTripForm() {
                       placeholder={`Kid ${index + 1} age`}
                       value={kidsAges[index] || ""}
                       onChange={(e) => handleKidsAgeChange(index, e.target.value)}
-                      className="rounded-[15px] border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-400 focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
+                      className="rounded-2xl border border-[#f4d77d] bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-stone-400 focus:border-[#fcc000] focus:ring-4 focus:ring-[#fcc000]/15"
                     />
                   ))}
                 </div>
@@ -4313,7 +4313,7 @@ export function MakeMyTripForm() {
               <section className="border border-stone-200 bg-[#fffdf8] p-4 sm:p-5" aria-labelledby="promo-code-heading">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p id="promo-code-heading" className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-900">Promo code</p>
+                    <p id="promo-code-heading" className="text-xs font-semibold text-stone-900">Promo code</p>
                     <p className="mt-1 text-xs leading-5 text-stone-600">Use {getPromotionForTour(routeId)?.code} for this eligible tour to receive 10% off.</p>
                   </div>
                   {promoCode ? <button type="button" onClick={() => { setPromoCode(""); setPromoInput(""); setPromoValidation(null); setPromoError(""); }} className="min-h-9 border border-stone-300 px-3 text-xs font-semibold text-stone-700 hover:border-stone-500">Remove code</button> : null}
@@ -4327,13 +4327,13 @@ export function MakeMyTripForm() {
                     disabled={Boolean(promoCode) || isApplyingPromo}
                     placeholder="Enter promo code"
                     autoComplete="off"
-                    className="min-h-11 min-w-0 flex-1 border border-stone-300 bg-white px-3 text-sm uppercase tracking-[0.08em] text-stone-900 outline-none transition placeholder:normal-case placeholder:tracking-normal focus:border-[#b98d00] focus:ring-2 focus:ring-[#fcc000]/25 disabled:bg-stone-100"
+                    className="min-h-11 min-w-0 flex-1 border border-stone-300 bg-white px-3 text-sm text-stone-900 outline-none transition placeholder:normal-case placeholder:tracking-normal focus:border-[#b98d00] focus:ring-2 focus:ring-[#fcc000]/25 disabled:bg-stone-100"
                   />
                   <button
                     type="button"
                     onClick={handleApplyPromo}
                     disabled={isApplyingPromo || Boolean(promoCode) || !promoInput.trim()}
-                    className="min-h-11 bg-stone-950 px-5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-600"
+                    className="min-h-11 bg-stone-950 px-5 text-xs font-semibold text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-600"
                   >
                     {isApplyingPromo ? "Checking..." : "Apply"}
                   </button>
@@ -4343,9 +4343,9 @@ export function MakeMyTripForm() {
                   <div className="mt-4 border-t border-stone-200 pt-3" aria-live="polite">
                     <p className="text-xs font-semibold text-[#32633e]">Promo code {promoCode} applied - {promoValidation.discountPercent}% off</p>
                     <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">Original price</dt><dd className="mt-1 font-medium text-stone-700 line-through">{formatPKR(quotation?.promotion?.originalPrice ?? promoValidation.originalPrice)}</dd></div>
-                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">20% discount</dt><dd className="mt-1 font-semibold text-[#32633e]">-{formatPKR(quotation?.promotion?.discountAmount ?? promoValidation.discountAmount)}</dd></div>
-                      <div><dt className="text-xs uppercase tracking-[0.12em] text-stone-500">Final price</dt><dd className="mt-1 font-bold text-stone-950">{formatPKR(quotation?.promotion?.finalPrice ?? promoValidation.finalPrice)}</dd></div>
+                      <div><dt className="text-xs text-stone-500">Original price</dt><dd className="mt-1 font-medium text-stone-700 line-through">{formatPKR(quotation?.promotion?.originalPrice ?? promoValidation.originalPrice)}</dd></div>
+                      <div><dt className="text-xs text-stone-500">20% discount</dt><dd className="mt-1 font-semibold text-[#32633e]">-{formatPKR(quotation?.promotion?.discountAmount ?? promoValidation.discountAmount)}</dd></div>
+                      <div><dt className="text-xs text-stone-500">Final price</dt><dd className="mt-1 font-bold text-stone-950">{formatPKR(quotation?.promotion?.finalPrice ?? promoValidation.finalPrice)}</dd></div>
                     </dl>
                   </div>
                 ) : null}
@@ -4353,10 +4353,10 @@ export function MakeMyTripForm() {
               </section>
             ) : null}
             {quotation ? (
-              <section className="rounded-[20px] border border-[#f4d77d] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.08)]" aria-labelledby="journey-estimate-heading">
+              <section className="rounded-2xl border border-[#f4d77d] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.08)]" aria-labelledby="journey-estimate-heading">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6500]">Your estimated journey</p>
+                    <p className="text-xs font-bold text-[#8d6500]">Your estimated journey</p>
                     {quotation.promotion ? <p className="mt-2 text-xs font-semibold text-[#32633e]">{quotation.promotion.code} · {quotation.promotion.discountPercent}% off</p> : null}
                     <h2 id="journey-estimate-heading" className="mt-1 text-2xl font-semibold text-stone-950">{formatPKR(quotation.totalCost + offRouteChargePKR)}</h2>
                     {quotation.promotion ? <p className="mt-1 text-xs text-stone-500 line-through">Original total {formatPKR(quotation.promotion.originalPrice + offRouteChargePKR)}</p> : null}
@@ -4370,11 +4370,11 @@ export function MakeMyTripForm() {
                 </div>
                 <div className="mt-5 grid gap-5 border-y border-stone-200 py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                   <div>
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Your route</p>
+                    <p className="mb-3 text-xs font-semibold text-stone-500">Your route</p>
                     <RouteVisualizer stops={configuredSummaryStops} />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Journey notes</p>
+                    <p className="text-xs font-semibold text-stone-500">Journey notes</p>
                     <p className="mt-2 text-sm leading-6 text-stone-700">
                       {selectedRoute?.itinerary || "A route summary is shown above. Detailed day-by-day information is not listed for this custom selection."}
                     </p>
@@ -4393,31 +4393,31 @@ export function MakeMyTripForm() {
                   ) : null}
                   <ItineraryViewer itinerary={generatedItinerary} />
                 </div>
-                <a href={whatsappUrl(journeyWhatsAppMessage)} target="_blank" rel="noopener noreferrer" className="theme-preserve-dark mt-5 inline-flex w-full items-center justify-center rounded-[14px] bg-[#31563f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#244432]">Get my itinerary on WhatsApp</a>
+                <a href={whatsappUrl(journeyWhatsAppMessage)} target="_blank" rel="noopener noreferrer" className="theme-preserve-dark mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-[#31563f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#244432]">Get my itinerary on WhatsApp</a>
               </section>
             ) : null}
 
             {/* Messages */}
             {submitMessage && (
-              <div className="rounded-[15px] bg-green-50 border border-green-200 p-4 text-sm text-green-800">
+              <div className="rounded-2xl bg-green-50 border border-green-200 p-4 text-sm text-green-800">
                 {submitMessage}
               </div>
             )}
 
             {submitError && (
-              <div ref={submitErrorRef} role="alert" tabIndex={-1} className="rounded-[15px] bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+              <div ref={submitErrorRef} role="alert" tabIndex={-1} className="rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-red-800">
                 {submitError}
               </div>
             )}
 
             {quoteError ? (
-              <p ref={quoteErrorRef} role="alert" tabIndex={-1} className="rounded-[15px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p ref={quoteErrorRef} role="alert" tabIndex={-1} className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
                 {quoteError}
               </p>
             ) : null}
 
             {!quotation && !quoteError && tripDate && (routeId || isCustomCitySelection()) && vehicleName && (
-              <div className="rounded-[15px] bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
+              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
                 <span className="inline-flex items-center gap-2">
                   <TriangleAlert className={LABEL_ICON_CLASS} aria-hidden="true" />
                   <span>Calculating quotation... If this persists, check browser console for details. Make sure all fields are properly selected.</span>
@@ -4452,9 +4452,9 @@ export function MakeMyTripForm() {
             </div>
 
             {plannerStep < 5 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#f4d77d] bg-white p-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#f4d77d] bg-white p-3">
                 <button type="button" onClick={handlePlannerBack} disabled={plannerStep === 1} className="rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-500 disabled:cursor-not-allowed disabled:border-stone-300 disabled:bg-stone-100 disabled:text-stone-600 disabled:opacity-100">Back</button>
-                <button type="button" onClick={handlePlannerContinue} className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-[#fcc000] transition hover:brightness-110">Continue</button>
+                <button type="button" onClick={handlePlannerContinue} className="site-button-secondary">Continue</button>
               </div>
             )}
             {plannerStep === 5 && (

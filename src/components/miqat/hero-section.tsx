@@ -33,7 +33,7 @@ export function HeroSection() {
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#0F5132]">Luxury Umrah Experience</p>
+          <p className="text-xs font-medium text-[#0F5132]">Luxury Umrah Experience</p>
           <h1
             id="miqat-hero-heading"
             className="mt-5 text-[3.1rem] font-semibold leading-[0.95] tracking-[-0.03em] text-[#1C1C1C] sm:text-[4rem] lg:text-[4.7rem]"
@@ -74,8 +74,8 @@ export function HeroSection() {
           className="relative mx-auto w-full max-w-[40rem]"
         >
           <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-[#C9A227]/60" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#0F5132]/10 bg-white p-2 shadow-[0_22px_60px_rgba(15,81,50,0.15)]">
-            <motion.div style={{ y: imageY }} className="relative h-[24rem] overflow-hidden rounded-[1.5rem] sm:h-[32rem]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#0F5132]/10 bg-white p-2 shadow-[0_22px_60px_rgba(15,81,50,0.15)]">
+            <motion.div style={{ y: imageY }} className="relative h-[24rem] overflow-hidden rounded-2xl sm:h-[32rem]">
               <Image
                 src="/images/package-cards/images__umrah__kabah.webp"
                 alt="Kaaba in Masjid al Haram"

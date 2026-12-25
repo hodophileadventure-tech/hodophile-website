@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <PageShell wide>
-      <article className="mx-auto max-w-4xl rounded-[2rem] border border-stone-200 bg-white px-6 py-10 text-stone-700 shadow-[0_20px_60px_rgba(15,23,42,0.06)] sm:px-10">
-        <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#806000]">Privacy Policy</p>
+      <article className="mx-auto max-w-4xl rounded-2xl border border-stone-200 bg-white px-6 py-10 text-stone-700 shadow-[0_20px_60px_rgba(15,23,42,0.06)] sm:px-10">
+        <p className="text-xs font-bold text-[#806000]">Privacy Policy</p>
         <h1 className="mt-4 font-[var(--font-display)] text-4xl text-stone-950 sm:text-5xl">How we handle your information</h1>
         <p className="mt-5 text-sm leading-7">Hodophile Adventures respects your privacy and handles information shared through this website with care.</p>
 

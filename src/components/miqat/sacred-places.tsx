@@ -27,7 +27,7 @@ export function SacredPlaces() {
   return (
     <section className="py-14 sm:py-18" aria-labelledby="miqat-sacred-heading">
       <div className="mx-auto max-w-[92rem]">
-        <p className="text-xs uppercase tracking-[0.3em] text-[#0F5132]">Sacred Places</p>
+        <p className="text-xs text-[#0F5132]">Sacred Places</p>
         <h2
           id="miqat-sacred-heading"
           className="mt-4 font-[var(--font-miqat-heading)] text-4xl text-[#1C1C1C] sm:text-5xl"
@@ -43,7 +43,7 @@ export function SacredPlaces() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.07 }}
-              className="group relative overflow-hidden rounded-[1.5rem]"
+              className="group relative overflow-hidden rounded-2xl"
             >
               <div className="relative h-72 sm:h-80">
                 <Image

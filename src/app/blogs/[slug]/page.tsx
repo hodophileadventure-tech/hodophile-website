@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
-import { absoluteUrl, blogPosts } from "@/lib/site";
+import { absoluteUrl, blogPosts, formatPostDates } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
 
 type PageProps = {
@@ -31,7 +31,8 @@ function getReadingTime(post: NonNullable<ReturnType<typeof getBlogPost>>) {
 }
 
 function renderInlineMarkdown(text: string, keyPrefix: string) {
-  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={`${keyPrefix}-${index}`} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) {
       return part;
@@ -79,6 +80,21 @@ function renderMarkdown(markdown: string) {
         marks.length === 2
           ? <h2 key={`heading-${index}`} className={className}>{children}</h2>
           : <h3 key={`heading-${index}`} className={className}>{children}</h3>,
+      );
+      index += 1;
+      continue;
+    }
+
+    const picture = line.match(/^!\[([^\]]+)\]\(([^)]+)\)$/);
+    if (picture) {
+      const [, alt, src] = picture;
+      elements.push(
+        <figure key={`picture-${index}`} className="my-8">
+          <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-stone-100">
+            <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 100vw, 56rem" className="object-cover" />
+          </span>
+          <figcaption className="mt-2 text-sm text-white/70">{alt}. Photo: Hodophile</figcaption>
+        </figure>,
       );
       index += 1;
       continue;
@@ -254,7 +270,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
         ]}
       />
       <PageShell wide noTopPadding={Boolean(post.hero)}>
-        <header className={`relative isolate mx-auto flex min-h-[34rem] max-w-[96rem] flex-col items-start justify-between overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0b0b0b] px-6 py-7 shadow-[0_30px_90px_rgba(0,0,0,0.38)] sm:min-h-[38rem] sm:rounded-[2rem] sm:px-10 sm:py-10 lg:px-16 lg:py-12 ${post.hero ? "theme-preserve-dark" : "blog-article-no-image"}`}>
+        <header className={`relative isolate mx-auto flex min-h-[34rem] max-w-[96rem] flex-col items-start justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b] px-6 py-7 shadow-[0_30px_90px_rgba(0,0,0,0.38)] sm:min-h-[38rem] sm:rounded-2xl sm:px-10 sm:py-10 lg:px-16 lg:py-12 ${post.hero ? "theme-preserve-dark" : "blog-article-no-image"}`}>
           {post.hero && (
             <Image
               src={post.hero}
@@ -277,7 +293,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <span className="max-w-[14rem] truncate text-white/80 sm:max-w-none">{post.category}</span>
           </nav>
           <div className="max-w-4xl">
-            <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fcc000]">
+            <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#fcc000]">
               <span className="h-px w-8 bg-[#fcc000]" aria-hidden="true" />
               {post.category}
             </p>
@@ -291,15 +307,19 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <span className="text-white">Hodophile Editorial</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
               <span>{readingTime} min read</span>
-              <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
-              <span>{post.publishedAt ? `Published ${post.publishedAt}` : "Published date pending"}{post.updatedAt ? ` · Updated ${post.updatedAt}` : ""}</span>
+              {post.publishedAt || post.updatedAt ? (
+                <>
+                  <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
+                  <span>{formatPostDates(post)}</span>
+                </>
+              ) : null}
               <span className="hidden h-1 w-1 rounded-full bg-[#fcc000] sm:block" aria-hidden="true" />
               <span>{post.destinations.join(" · ")}</span>
             </div>
           </div>
         </header>
 
-        <article className="blog-article-content mx-auto mt-5 max-w-[96rem] rounded-[1.5rem] border border-white/10 bg-[#080808] px-6 py-10 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:mt-7 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+        <article className="blog-article-content mx-auto mt-5 max-w-[96rem] rounded-2xl border border-white/10 bg-[#080808] px-6 py-10 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:mt-7 sm:rounded-2xl sm:px-10 sm:py-14 lg:px-16 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16">
             <div className="min-w-0">
               <p className="mb-9 border-l-2 border-[#fcc000] pl-5 font-[var(--font-display)] text-xl leading-8 text-white/90 sm:mb-12 sm:pl-7 sm:text-2xl sm:leading-9">
@@ -307,7 +327,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </p>
 
               {post.contentMarkdown ? (
-                <div>{renderMarkdown(post.contentMarkdown)}</div>
+                <div>
+                  {renderMarkdown(post.contentMarkdown)}
+                  {post.faqs.length > 0 && !/frequently asked|\bfaqs?\b/i.test(post.contentMarkdown) ? renderMarkdown(
+                    `## Common questions\n\n${post.faqs.map((faq) => `### ${faq.question}\n\n${faq.answer}`).join("\n\n")}`,
+                  ) : null}
+                </div>
               ) : (
                 <div className="space-y-12">
                   {post.sections.map((section) => (
@@ -327,15 +352,15 @@ export default async function BlogArticlePage({ params }: PageProps) {
             </div>
 
             <aside className="space-y-5 lg:sticky lg:top-8 lg:self-start">
-              <section className="blog-article-card rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,192,0,0.09),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#fcc000]">At a glance</p>
+              <section className="blog-article-card rounded-2xl border border-white/10 bg-[linear-gradient(145deg,rgba(252,192,0,0.09),rgba(255,255,255,0.025)_48%,rgba(255,255,255,0.015))] p-6 sm:p-7">
+                <p className="text-xs font-semibold text-[#fcc000]">At a glance</p>
                 <h2 className="mt-3 font-[var(--font-display)] text-2xl text-white">The essentials</h2>
                 <div className="mt-6 border-t border-white/10 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Destinations</p>
+                  <p className="text-xs font-semibold text-white/45">Destinations</p>
                   <p className="mt-2 text-sm leading-6 text-white/80">{post.destinations.join(", ")}</p>
                 </div>
                 <div className="mt-5 border-t border-white/10 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Good to know</p>
+                  <p className="text-xs font-semibold text-white/45">Good to know</p>
                   <ul className="mt-3 space-y-3">
                     {post.highlights.map((item) => (
                       <li key={item} className="flex gap-3 text-sm leading-6 text-white/75">
@@ -349,8 +374,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
               {!post.contentMarkdown && (
                 <>
-                  <section className="blog-article-card rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#fcc000]">A thoughtful trip starts here</p>
+                  <section className="blog-article-card rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+                    <p className="text-xs font-semibold text-[#fcc000]">A thoughtful trip starts here</p>
                     <h2 className="mt-3 font-[var(--font-display)] text-2xl leading-tight text-white">Make the journey your own.</h2>
                     <p className="mt-3 text-sm leading-7 text-white/60">
                       Use this guide to set your pace, then explore a route that fits your travel style.
@@ -360,7 +385,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                     </Link>
                   </section>
 
-                  <section className="blog-article-card rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+                  <section className="blog-article-card rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
                     <h2 className="font-[var(--font-display)] text-2xl text-white">Frequently asked questions</h2>
                     <div className="mt-5 space-y-5">
                       {post.faqs.map((faq) => (

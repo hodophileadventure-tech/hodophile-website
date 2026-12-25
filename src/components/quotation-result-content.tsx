@@ -127,7 +127,7 @@ export function QuotationResultContent() {
       } catch (error) {
         console.error("Failed to parse quotation data:", error);
         if (isAirQuote) {
-          if (isCurrent) setLoadError("Unable to load this quotation. Please return to Make My Trip and try again.");
+          if (isCurrent) setLoadError("Unable to load this quotation. Please return to Custom Trip and try again.");
         } else {
           router.push("/make-my-trip");
         }
@@ -157,7 +157,7 @@ export function QuotationResultContent() {
           <p className="font-semibold">Quotation unavailable</p>
           <p className="mt-2 text-sm">{loadError}</p>
           <button type="button" onClick={() => router.push("/make-my-trip")} className="mt-4 rounded-full bg-[#fcc000] px-5 py-2 text-sm font-semibold text-black">
-            Return to Make My Trip
+            Return to Custom Trip
           </button>
         </div>
       </div>

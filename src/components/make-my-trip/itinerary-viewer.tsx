@@ -13,7 +13,7 @@ export function ItineraryViewer({ itinerary }: { itinerary: GeneratedItinerary }
             className="flex min-h-[108px] flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white p-4"
           >
             <span>
-              <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#816000]">
+              <span className="block text-xs font-semibold text-[#816000]">
                 {day.date ? `${day.date} · ` : ""}Day {String(day.dayNumber).padStart(2, "0")}
               </span>
               <span className="mt-1 block text-base font-semibold text-stone-950">{day.title}</span>

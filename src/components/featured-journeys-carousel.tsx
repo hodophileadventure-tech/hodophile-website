@@ -84,7 +84,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
     <section className="site-section-gap overflow-hidden bg-[#fbf7f1] px-6 pb-10 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.32em] text-stone-700/80">
+          <p className="text-xs text-stone-700/80">
             FEATURED JOURNEYS
           </p>
           <h2 className="mt-4 text-3xl font-medium tracking-[-0.03em] text-stone-950 sm:text-4xl">
@@ -111,7 +111,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
                   cardRefs.current[index] = element;
                 }}
                 data-index={index}
-                className="group relative snap-start shrink-0 min-w-[88vw] max-w-[760px] rounded-[22px] overflow-hidden border border-stone-200 bg-white text-stone-950 shadow-[0_22px_55px_rgba(15,23,42,0.08)] md:min-w-[48vw] xl:min-w-[38vw]"
+                className="group relative snap-start shrink-0 min-w-[88vw] max-w-[760px] rounded-2xl overflow-hidden border border-stone-200 bg-white text-stone-950 shadow-[0_22px_55px_rgba(15,23,42,0.08)] md:min-w-[48vw] xl:min-w-[38vw]"
               >
                 <div className="relative h-40 sm:h-48 md:h-52">
                   <Image
@@ -126,16 +126,16 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
 
                 <div className="p-4 sm:p-5">
                   <div className="max-w-2xl">
-                    <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+                    <p className="text-xs text-stone-500">
                       0{index + 1} / {String(tours.length).padStart(2, "0")}
                     </p>
                     <h3 className="mt-2 line-clamp-2 text-xl font-semibold leading-tight text-stone-950 sm:text-2xl">
                       {tour.name}
                     </h3>
-                    <p className="mt-2 text-xs uppercase tracking-[0.18em] text-stone-600">
+                    <p className="mt-2 text-xs text-stone-600">
                       {tour.duration} · {tour.priceFrom.toUpperCase()}
                     </p>
-                    <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-stone-800 transition duration-200 group-hover:text-[#806000]">
+                    <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-stone-800 transition duration-200 group-hover:text-[#806000]">
                       <span>Explore journey</span>
                       <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
                         →
@@ -151,7 +151,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-stone-200/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4 text-sm uppercase tracking-[0.28em] text-stone-700">
+          <div className="flex items-center gap-4 text-sm text-stone-700">
             <span className="font-semibold text-stone-900">{String(activeIndex + 1).padStart(2, "0")}</span>
             <span className="hidden h-px w-20 bg-stone-300 sm:inline-block" />
             <span>{String(tours.length).padStart(2, "0")} journeys</span>
@@ -162,7 +162,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
               type="button"
               onClick={handlePrev}
               disabled={activeIndex === 0}
-              className="text-sm uppercase tracking-[0.28em] text-stone-700 transition hover:text-stone-950 disabled:cursor-not-allowed disabled:text-stone-500 disabled:opacity-100"
+              className="text-sm text-stone-700 transition hover:text-stone-950 disabled:cursor-not-allowed disabled:text-stone-500 disabled:opacity-100"
             >
               ← previous
             </button>
@@ -170,7 +170,7 @@ export function FeaturedJourneysCarousel({ tours }: FeaturedJourneysCarouselProp
               type="button"
               onClick={handleNext}
               disabled={activeIndex === tours.length - 1}
-              className="text-sm uppercase tracking-[0.28em] text-stone-700 transition hover:text-stone-950 disabled:cursor-not-allowed disabled:text-stone-500 disabled:opacity-100"
+              className="text-sm text-stone-700 transition hover:text-stone-950 disabled:cursor-not-allowed disabled:text-stone-500 disabled:opacity-100"
             >
               next →
             </button>

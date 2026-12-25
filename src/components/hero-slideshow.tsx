@@ -121,7 +121,7 @@ export function HeroSlideshow() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 rounded-full border border-yellow-500/60 bg-black/40 backdrop-blur-md px-5 py-2.5 text-xs font-bold uppercase tracking-[0.4em] text-yellow-400 shadow-lg"
+          className="inline-flex items-center gap-2 rounded-full border border-yellow-500/60 bg-black/40 backdrop-blur-md px-5 py-2.5 text-xs font-bold text-yellow-400 shadow-lg"
         >
           <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
           {activeSlide.label}
@@ -209,7 +209,7 @@ export function HeroSlideshow() {
             <Link
               key={slide.label}
               href={`/tours/northern-tours/${slide.slug}-valley-tour-packages`}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
+              className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 ${
                 slide.label === activeSlide.label
                   ? 'bg-yellow-400 text-black shadow-lg shadow-yellow-400/40'
                   : 'border border-white/30 text-white/70 hover:border-white/60 hover:text-white hover:bg-white/10 backdrop-blur-sm'
@@ -228,7 +228,7 @@ export function HeroSlideshow() {
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
       >
         <div className="flex flex-col items-center gap-2">
-          <p className="text-white/60 text-xs uppercase tracking-[0.2em]">Scroll</p>
+          <p className="text-white/60 text-xs ">Scroll</p>
           <svg
             className="w-5 h-5 text-yellow-400"
             fill="none"

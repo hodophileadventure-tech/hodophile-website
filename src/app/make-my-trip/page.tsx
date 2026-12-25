@@ -5,14 +5,14 @@ import { absoluteUrl } from "@/lib/site";
 import { MakeMyTripForm } from "@/components/make-my-trip-form";
 
 export const metadata: Metadata = {
-  title: brandedTitle("Make My Trip"),
+  title: brandedTitle("Custom Trip Planner for Pakistan"),
   description:
     "A trip request page for domestic Pakistan itineraries, route selection, and travel planning.",
   alternates: {
     canonical: "/make-my-trip",
   },
   openGraph: {
-    title: "Make My Trip",
+    title: "Custom Trip Planner for Pakistan",
     description: "Submit your travel details and request a custom domestic Pakistan plan.",
     url: absoluteUrl("/make-my-trip"),
     images: [defaultSocialImage],

@@ -13,7 +13,7 @@ export function CTASection() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-[92rem] overflow-hidden rounded-[2rem]"
+        className="relative mx-auto max-w-[92rem] overflow-hidden rounded-2xl"
       >
         <div className="relative h-[24rem] sm:h-[28rem]">
           <Image

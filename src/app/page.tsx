@@ -1,19 +1,19 @@
-// Keep homepage fallback imagery unoptimized to avoid the image optimizer proxy.
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
+import { CarFront, Compass, Globe, Heart, Mountain, Users } from "lucide-react";
 
-import { PageShell } from "@/components/page-shell";
 import { HeroVideo } from "@/components/hero-video";
-import { JourneyCard } from "@/components/journey-card";
+import { HomeFaqSection } from "@/components/home-faq";
 import { HomeQuickLeadForm } from "@/components/home-quick-lead";
-import { HomeFaqSection, HomeKarachiSection, HomeSeoSections } from "@/components/home-seo-content";
-import { MiqatHighlightSection } from "@/components/miqat-highlight";
-import { WhyChooseUs } from "@/components/why-choose-us";
-import TestimonialsCarousel from "@/components/testimonials-carousel";
-import { featuredTourCards } from "@/lib/data/featured-tour-cards";
-import { absoluteUrl, destinations } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { PageShell } from "@/components/page-shell";
+import { TestimonialsCarousel } from "@/components/testimonials-carousel";
+import { getPackagePath } from "@/lib/data/package-routes";
+import { testimonials } from "@/lib/data/testimonials";
+import { getTourPackageById, type TourPackage } from "@/lib/data/tour-packages";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
+import { absoluteUrl, destinations, siteConfig, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: brandedTitle("Pakistan Tour Packages | Domestic Tours by Hodophile Adventures"),
@@ -46,349 +46,252 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
-  const destinationPackageLinks: Record<string, string> = {
-    Hunza: "/tours/northern-tours/hunza-valley-tour-packages",
-    Skardu: "/tours/northern-tours/skardu-valley-tour-packages",
-    Naran: "/tours/northern-tours/naran-valley-tour-packages",
-    Swat: "/tours/northern-tours/swat-valley-tour-packages",
+type HomeTour = { title: string; href: string; image: string; duration: string; price: string; note: string };
+
+function packageTour(id: string, note: string, image?: string): HomeTour {
+  const tour = getTourPackageById(id) as TourPackage;
+  return {
+    title: tour.title.replace(/^0?\d+ Days /, "").replace(/ Tour Package$/, ""),
+    href: getPackagePath(tour.id),
+    image: image ?? tour.image ?? destinations[0].image,
+    duration: tour.duration,
+    price: `From PKR ${tour.pricePerPerson.toLocaleString("en-PK")}`,
+    note,
   };
+}
 
-  const testimonials = [
-    {
-      quote:
-        "This was our First trip with Hodophile. We have really enjoyed at Bhit Khori. Hodophile is really good travel agency for family and friends tours. I was travel with other traveling agencies but I was not satisfied with services. When I tried this travel agency I am really satisfied with Hodophile services. Thanks to Hodophile.",
-      name: "Dileep Rathore",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__male-1.webp",
-    },
-    {
-      quote:
-        "This was our second trip with Hodophile Adventures and it lived up to our very high expectations. Hunza and Kalash, both tours have been excellent. We had an amazing time at Chillam Joshi festival. From initial contact to booking, to superb coordination by the tour organizer.",
-      name: "Aiman Zaib",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__female-1.webp",
-    },
-    {
-      quote:
-        "The arrangements were managed from start to finish, with meals served on time and the family environment handled thoughtfully.",
-      name: "Fariha",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__female-2.webp",
-    },
-    {
-      quote:
-        "Amazing trip to Arabian Rocks called Bhit Khori in my life, never before experience like this. I enjoyed the underwater world amazingly. The organizer Hodophile Adventures and their staff like Mr. Akhter Jan behaved extremely well while giving instructions to new people. Really a great life time experience.",
-      name: "Rahul Gill",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__male-2.webp",
-    },
-    {
-      quote:
-        "Our Bhit Khori tour was beautifully arranged and properly timed. The overall coordination and guidance from the team made the journey relaxed and memorable.",
-      name: "Bilal Raza",
-      role: "Satisfied Client",
-      image: "/images/package-cards/images__testimonials__male-4.webp",
-    },
-    {
-      quote:
-        "We planned a trip to Gorakh Hill with Hodophile Adventures and it turned out to be an excellent experience. The journey started from Karachi and departed exactly on time. Transport was comfortable, the team was supportive, and the guide remained helpful throughout. Food, accommodation, photography support, bonfire, and camping were all very well organized. Overall, it was a well-planned and unforgettable trip. Highly recommended.",
-      name: "Qamar Imam",
-      role: "Verified Client Review",
-      image: "/images/package-cards/images__testimonials__qamar.webp",
-    },
-    {
-      quote:
-        "Assalaam o Alaikum. I had a lovely trip to Ormara with Hodophile Adventures. It was my first solo trip, so I had many questions, and the team answered every query politely and patiently. From safety and punctuality to resort management, night camping, bonfire, and food quality, every detail was managed beautifully. This trip will stay in our memories for life, and we will definitely join again.",
-      name: "Nusrat Waqar",
-      role: "Verified Client Review",
-      image: "/images/package-cards/images__testimonials__nusrat.webp",
-    },
-    {
-      quote:
-        "Our Skardu trip was memorable. From initial communication to on-ground execution, the arrangements were professional and well managed. Guides were knowledgeable about local culture and geography, accommodations were comfortable, and the itinerary balanced exploration with relaxation.",
-      name: "SamMamah Zubair",
-      role: "Verified Client Review",
-      image: "/images/package-cards/images__testimonials__samama.webp",
-    },
-    {
-      quote:
-        "I recently went on a 3-day trip to Quetta and Ziarat with Hodophile Adventures and it was a success. The team ensured a seamless and enjoyable experience from start to finish. Accommodations were comfortable, the itinerary was thoughtful, and the team made the journey even more special.",
-      name: "Imran Ahmed",
-      role: "Verified Client Review",
-      image: "/images/package-cards/images__testimonials__imran.webp",
-    },
-  ];
+const northernTours = [
+  packageTour("hunza-skardu-naran-12-days", "From Islamabad"),
+  packageTour("swat-kalam-malam-jabba-4-days", "From Islamabad"),
+  packageTour("kashmir-arangkel-4-days", "From Islamabad"),
+];
 
-  const heroImage = destinations[0]?.image ?? "/images/package-cards/images__destinations__hunza.avif?v=2";
-  const packageCards = featuredTourCards.map((tour) => {
-    const [firstPart, rest] = tour.title.split(/,\s+(.+)/);
+const karachiTours: HomeTour[] = [
+  {
+    title: "Naran, Hunza & Naltar",
+    href: "/tours/featured/hunza-naltar",
+    image: "/images/package-cards/images__featured-tours__hunza-naltar.jpg.webp?v=2",
+    duration: "10 Days / 9 Nights",
+    price: "From PKR 39,000",
+    note: "From Karachi",
+  },
+  packageTour("ormara-beach-camping", "From Karachi"),
+  packageTour("seasonal-53", "From Karachi"),
+];
 
-    return {
-      titleParts: rest ? [firstPart + ",", rest] : [tour.title],
-      name: tour.title,
-      image: tour.homeImage,
-      href: `/tours/featured/${tour.slug}`,
-    };
-  });
+const homeDestinations = [
+  { name: "Hunza", href: "/tours/northern-tours/hunza-valley-tour-packages", image: "/images/destinations/hunza-home-lake.webp", season: "May to October" },
+  { name: "Skardu", href: "/tours/northern-tours/skardu-valley-tour-packages", image: "/images/package-cards/skardu-home-card.webp?v=2", season: "April to October" },
+  { name: "Swat", href: "/tours/northern-tours/swat-valley-tour-packages", image: "/images/destinations/featured-kalam-malam-jabba.webp", season: "April to November" },
+  { name: "Naran", href: "/tours/northern-tours/naran-valley-tour-packages", image: "/images/package-cards/images__destinations__naran-unsplash.webp?v=2", season: "May to September" },
+];
+
+const reasons = [
+  ["Licensed in Pakistan", "Tourism License No. 5436, and a member of TAAP and PATO."],
+  ["A written plan first", "You see the route, hotels, transport and price before you pay."],
+  ["One team throughout", "The people who plan your trip stay in touch until you are home."],
+];
+
+const services = [
+  { icon: CarFront, label: "Private tours", href: "/tours" },
+  { icon: Users, label: "Family tours", href: "/tours/northern-tours" },
+  { icon: Heart, label: "Honeymoon packages", href: "/honeymoon-packages" },
+  { icon: Mountain, label: "Adventure tours", href: "/tours/adventure" },
+  { icon: Globe, label: "Trips abroad", href: "/beyond-pakistan" },
+  { icon: Compass, label: "Custom trips", href: "/make-my-trip" },
+];
+
+const steps = [
+  ["Tell us your plan", "Destination, dates, budget and who is coming."],
+  ["Get your itinerary", "We send a day-by-day route with a written quote."],
+  ["Confirm and travel", "Check the inclusions, book, and keep our number for the road."],
+];
+
+function TourCard({ tour }: { tour: HomeTour }) {
+  return (
+    <Link href={tour.href} className="group flex gap-4 overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-stone-400 sm:flex-col sm:gap-0">
+      <span className="relative block w-32 shrink-0 overflow-hidden bg-stone-100 sm:aspect-[4/3] sm:w-full">
+        <Image src={tour.image} alt={tour.title} fill sizes="(max-width: 640px) 128px, 33vw" className="object-cover" />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col py-4 pr-4 sm:p-5">
+        <span className="text-sm text-stone-600">{tour.duration} · {tour.note}</span>
+        <span className="mt-1 text-base font-bold leading-snug text-stone-950 group-hover:underline sm:text-xl">{tour.title}</span>
+        <span className="mt-2 text-base font-semibold text-stone-950">{tour.price}<span className="text-sm font-normal text-stone-600"> per person</span></span>
+      </span>
+    </Link>
+  );
+}
+
+export default function Home() {
+  const heroImage = destinations[0].image;
 
   return (
     <PageShell wide noTopPadding>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TravelAgency",
+          name: siteConfig.name,
+          url: absoluteUrl("/"),
+          logo: absoluteUrl("/images/package-cards/logo-transparent.webp"),
+          description:
+            "Hodophile Adventures is a licensed Karachi based tour operator planning private, guided, family, honeymoon and adventure tours across Pakistan.",
+          telephone: siteConfig.phone,
+          identifier: "Tourism License 5436",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "PECHS, Block 2, Tariq Road",
+            addressLocality: "Karachi",
+            addressCountry: "PK",
+          },
+          areaServed: "Pakistan",
+          sameAs: [
+            "https://www.facebook.com/Hodophileadventure",
+            "https://www.instagram.com/hodophile.adventure",
+            "https://www.youtube.com/@hodophileadventure",
+            "https://www.tiktok.com/@hodophile_adventures",
+            "https://www.linkedin.com/company/hodophile-adventures-pk/",
+          ],
+        }}
+      />
+
       <section className="site-full-bleed home-page-hero theme-preserve-dark isolate overflow-hidden bg-[#101010] text-white">
         <div className="home-page-hero-scene">
-          <Image
-            src={heroImage}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="100vw"
-            unoptimized
-            className="absolute inset-0 object-cover"
-          />
-          <HeroVideo
-            src="/videos/home-hero.mp4?v=2"
-            poster={heroImage}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <Image src={heroImage} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 object-cover" />
+          <HeroVideo src="/videos/home-hero.mp4?v=2" poster={heroImage} className="absolute inset-0 h-full w-full object-cover" />
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
         <div className="home-page-hero-content relative z-10 flex w-full items-end px-6 pb-10 pt-24 sm:pb-12 sm:pt-28 lg:px-16 lg:pb-14 lg:pt-32">
-          <div className="max-w-5xl text-white">
-            <p className="eyebrow site-hero-copy-shadow">Hodophile Adventures · Pakistan</p>
-            <h1 className="display-serif site-hero-copy-shadow mt-5 max-w-5xl text-4xl font-normal leading-[1.02] sm:text-5xl lg:text-6xl">
-              Thoughtful journeys across Pakistan, planned around you.
-            </h1>
-            <p className="site-hero-copy-shadow mt-6 max-w-3xl text-base leading-7 text-white/85 sm:text-lg">
-              Hodophile plans private, guided, family, and adventure journeys to Hunza, Skardu, Swat, Naran Kaghan, and destinations across Pakistan. Tell us your pace, budget, and interests, and we&apos;ll help you plan the details.
+          <div className="max-w-3xl text-white">
+            <h1 className="site-hero-copy-shadow">Tours across Pakistan, planned around you.</h1>
+            <p className="site-hero-copy-shadow mt-4 max-w-2xl text-base text-white/90">
+              Private, family and group trips to Hunza, Skardu, Swat, Naran and Kashmir, from Karachi or Islamabad.
             </p>
-
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                href="#packages"
-                className="site-button-primary gap-2 !text-[#0b0b0b]"
-              >
-                View tour packages <span aria-hidden="true">↗</span>
-              </Link>
-              <Link
-                href="/trip-suggestions"
-                className="site-button-secondary site-hero-secondary gap-2 border-white/65 text-white"
-              >
-                Get trip suggestions <span aria-hidden="true">↗</span>
-              </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/trip-suggestions" className="site-button-primary">Find a Tour</Link>
+              <Link href="/make-my-trip" className="site-button-secondary">Custom Trip</Link>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-[0.14em] text-white/90">
-              <li className="rounded-full border border-white/25 bg-black/55 px-3 py-2 shadow-lg backdrop-blur-sm">Local route knowledge</li>
-              <li className="rounded-full border border-white/25 bg-black/55 px-3 py-2 shadow-lg backdrop-blur-sm">Safety-conscious planning</li>
-              <li className="rounded-full border border-white/25 bg-black/55 px-3 py-2 shadow-lg backdrop-blur-sm">Clear pricing</li>
-            </ul>
           </div>
         </div>
       </section>
 
-      <div id="trip-plan" className="scroll-mt-24">
-        <HomeQuickLeadForm />
-      </div>
-
-      <section className="site-section-gap relative w-full overflow-hidden border-y border-stone-300/70 py-10 sm:py-12 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
-          <div className="relative aspect-[4/3] w-full overflow-hidden sm:max-h-[30rem]">
-            <img
-              src="/images/package-cards/images__editorial__editorial-8.webp"
-              alt="A quiet mountain landscape in Pakistan"
-              className="h-full w-full object-cover"
-            />
-            <p className="absolute bottom-5 left-5 text-xs uppercase tracking-[0.28em] text-white/80">Pakistan · In between places</p>
-          </div>
-          <div className="max-w-2xl">
-            <p className="eyebrow text-stone-600">A reason to go</p>
-            <h2 className="display-serif mt-5 text-5xl font-normal leading-[0.98] text-stone-950 sm:text-6xl lg:text-7xl">
-              The best journeys stay with you.
-            </h2>
-            <p className="mt-8 text-lg leading-[1.85] text-stone-700 sm:text-xl">
-              Pakistan is not a checklist of places. It is the tea poured by a roadside, the sudden silence above the tree line, the long conversation with someone you met five minutes ago.
-            </p>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-stone-600">
-              We plan the route around those moments. The right pace, the right people, the right amount of room for the unexpected. Because a memorable trip is felt long after the photographs are put away.
-            </p>
-            <Link href="/about-us" className="mt-9 inline-flex border-b border-stone-900/40 pb-3 text-sm font-semibold uppercase tracking-[0.25em] text-stone-950 transition hover:border-[#b58900] hover:text-[#7a5a00]">
-              Our way of travelling ↗
-            </Link>
-          </div>
+      <section id="packages" className="site-section-gap scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2>Tours and prices</h2>
+          <Link href="/tours" className="site-text-link">See all tours</Link>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-5">
+          {northernTours.map((tour) => <TourCard key={tour.href} tour={tour} />)}
+        </div>
+        <h3 id="karachi" className="mt-8 scroll-mt-24">Leaving from Karachi</h3>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-5">
+          {karachiTours.map((tour) => <TourCard key={tour.href} tour={tour} />)}
         </div>
       </section>
 
-      <section className="site-section-gap w-full">
-        <div>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-              <p className="eyebrow text-stone-600">The collection</p>
-              <h2 className="display-serif mt-3 text-5xl font-normal leading-tight sm:text-6xl">
-                <span className="text-black">The country,</span>{' '}
-                <span className="text-[#7a5a00]">beautifully unfiltered.</span>
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
-                Scenic valleys, alpine lakes, and heritage routes curated for smooth, memorable journeys.
-              </p>
-            </div>
-          <Link href="/destinations" className="text-sm font-bold uppercase tracking-[0.16em] text-stone-900 transition hover:text-[#7a5a00]">
-            View all destinations ↗
-          </Link>
+      <section className="site-section-gap">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2>Where would you like to go?</h2>
+          <Link href="/destinations" className="site-text-link">All destinations</Link>
         </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {destinations.slice(0, 4).map((destination) => (
-            <JourneyCard
-              key={destination.name}
-              href={destinationPackageLinks[destination.name] ?? "/destinations"}
-              image={
-                destination.slug === "hunza"
-                  ? "/images/destinations/hunza-home-lake.webp"
-                  : destination.slug === "skardu"
-                    ? "/images/package-cards/skardu-home-card.webp?v=2"
-                    : destination.image
-              }
-              media={
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={
-                    destination.slug === "hunza"
-                      ? "/images/destinations/hunza-home-lake.webp"
-                      : destination.slug === "skardu"
-                        ? "/images/package-cards/skardu-home-card.webp?v=2"
-                        : destination.image
-                  }
-                  alt={destination.name}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-              }
-              imageAlt={destination.name}
-              imageHeight="aspect-[16/10]"
-              badge={destination.season}
-              counter={destination.duration}
-              title={destination.name}
-              glassBody
-              bodyClassName="p-5"
-            >
-              <p className="line-clamp-2 flex-1 text-sm leading-6 text-stone-600">{destination.description}</p>
-              <span className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#FCC000] px-5 text-sm font-semibold text-black transition group-hover:bg-[#ffda4d]">
-                Explore destination
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {homeDestinations.map((destination) => (
+            <Link key={destination.name} href={destination.href} className="group block">
+              <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100">
+                <Image src={destination.image} alt={`${destination.name} valley`} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
               </span>
-            </JourneyCard>
-          ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="packages" className="signature-departures-section site-section-gap w-full scroll-mt-24 bg-[radial-gradient(circle_at_90%_0%,rgba(252,192,0,0.18),transparent_38%),linear-gradient(135deg,#11110f,#29271f)] px-6 py-8 sm:py-10 text-white lg:px-10 lg:py-14">
-        <div>
-          <div>
-            <p className="signature-departures-eyebrow eyebrow">Our tour packages</p>
-            <h2 className="signature-departures-heading display-serif mt-3 text-4xl font-normal leading-tight sm:text-5xl">
-              Pakistan Tours and Travel Packages
-            </h2>
-            <p className="signature-departures-copy mt-3 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
-              Explore guided journeys across Pakistan. Choose a ready route or ask us to tailor an itinerary to your plans.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {packageCards.map((tour) => (
-              <JourneyCard
-                key={tour.name}
-                media={
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={tour.image}
-                    alt={tour.name}
-                    className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
-                  />
-                }
-                imageAlt={tour.name}
-                imageSizes="(max-width: 1280px) 50vw, 25vw"
-                imageHeight="aspect-[16/10]"
-                title={tour.titleParts.length > 1 ? tour.titleParts.join(" ") : tour.name}
-                bodyClassName="p-5"
-              >
-                <Link
-                  href={tour.href}
-                  className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#FCC000] px-5 text-sm font-semibold uppercase tracking-[0.12em] text-black transition hover:bg-[#ffda4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCC000]"
-                >
-                  View Details
-                </Link>
-              </JourneyCard>
-            ))}
-          </div>
-          <div className="mt-7 text-center">
-            <Link href="/tours" className="inline-flex min-h-11 items-center border-b border-[#fcc000]/60 px-1 text-sm font-semibold text-white transition hover:border-[#fcc000] hover:text-[#fcc000]">
-              See all tours <span className="ml-2" aria-hidden="true">↗</span>
+              <span className="mt-3 block text-xl font-bold text-stone-950 group-hover:underline">{destination.name}</span>
+              <span className="block text-sm text-stone-600">Best {destination.season}</span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="site-section-gap" aria-labelledby="reviews-heading">
+        <TestimonialsCarousel testimonials={testimonials} heading="What our travellers say" headingId="reviews-heading" />
+      </section>
+
+      <section id="services" className="site-section-gap scroll-mt-24">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-stone-100">
+            <Image src="/images/gallery/gallery-026.webp" alt="A Hodophile group outside the Quaid-e-Azam Residency in Ziarat" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          </div>
+          <div>
+            <h2>Why travel with Hodophile</h2>
+            <dl className="mt-5 space-y-4">
+              {reasons.map(([title, text]) => (
+                <div key={title}>
+                  <dt className="text-base font-bold text-stone-950">{title}</dt>
+                  <dd className="text-base text-stone-600">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-6">
+          {services.map(({ icon: Icon, label, href }) => (
+            <li key={href}>
+              <Link href={href} className="flex h-full min-h-14 items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-950 transition hover:border-stone-400">
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="umrah" className="site-full-bleed site-section-gap scroll-mt-24 bg-[#f7f3ea] px-6 py-10 lg:px-16 lg:py-14">
+        <div className="mx-auto grid max-w-[96rem] gap-6 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div className="lg:order-2">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+              <Image src="/images/umrah/masjid-e-nabvi.webp" alt="The Prophet's Mosque in Madinah" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow">MIQAT by Hodophile</p>
+            <h2>Umrah for 10, 15 or 20 days</h2>
+            <p className="mt-4 max-w-xl text-base text-stone-700">
+              Ten packages with named hotels in Makkah and Madinah, from shuttle hotels to stays within walking distance. We help with flights, visa guidance, transport and ziyarat.
+            </p>
+            <Link href="/umrah-packages" className="site-button-primary mt-6">See Umrah packages</Link>
           </div>
         </div>
       </section>
 
-      <HomeSeoSections />
-
-      <WhyChooseUs />
-
-      <MiqatHighlightSection />
-
-      <HomeKarachiSection />
-
-      <section className="site-section-gap w-full overflow-hidden bg-white px-6 py-8 lg:px-10 lg:py-12">
-        <div>
-          <p className="eyebrow text-stone-600">From the road</p>
-          <h2 className="display-serif mt-3 text-5xl font-normal">
-            Good trips become great stories.
-          </h2>
-          <TestimonialsCarousel testimonials={testimonials} />
-        </div>
-      </section>
-
-      <section className="site-full-bleed site-section-gap overflow-hidden bg-[#fcc000] px-6 py-10 sm:py-12 lg:px-16">
-        <div>
-          <div className="mx-auto max-w-5xl overflow-hidden rounded-xl bg-black shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
-            <div className="flex max-h-[min(70vh,42rem)] items-center justify-center bg-black">
-              <video
-                src="/travel-kit-opt.mp4"
-                playsInline
-                preload="none"
-                poster="/images/video-posters/travel-kit.webp"
-                controls
-                aria-label="Hodophile travel-kit video"
-                className="max-h-[min(70vh,42rem)] max-w-full w-auto object-contain"
-              />
-            </div>
-            <div className="theme-preserve-dark p-8 text-center text-white lg:p-12">
-              <h2 className="display-serif text-5xl font-normal text-white">Begin your next chapter</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/70">
-                Tell us where you want to go, when you plan to travel, and who is coming. We&apos;ll help shape a thoughtful itinerary around your plans.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Link href="/make-my-trip" className="inline-flex rounded-full bg-[#fcc000] px-6 py-3 text-sm font-semibold !text-black transition hover:bg-[#ffd454]">
-                  Make My Trip
-                </Link>
-                <Link href="/contact-us" className="inline-flex rounded-full border border-[#ffc000] bg-[#0b0b0b] px-6 py-3 text-sm font-semibold !text-[#ffc000] shadow-[0_8px_18px_rgba(0,0,0,0.2)] transition hover:bg-black">
-                  Contact Concierge
-                </Link>
-              </div>
-            </div>
+      <section id="trip-plan" className="site-section-gap scroll-mt-24">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2>How it works</h2>
+            <ol className="mt-5 space-y-5">
+              {steps.map(([title, text], index) => (
+                <li key={title} className="flex gap-4">
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fcc000] text-sm font-bold text-black">{index + 1}</span>
+                  <span>
+                    <span className="block text-base font-bold text-stone-950">{title}</span>
+                    <span className="block text-base text-stone-600">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <a href={whatsappUrl("Hi Hodophile, I want a custom Pakistan tour plan and availability details.")} target="_blank" rel="noopener noreferrer" className="site-text-link mt-6 inline-block">
+              Or message us on WhatsApp
+            </a>
           </div>
+          <HomeQuickLeadForm />
         </div>
       </section>
 
       <HomeFaqSection />
 
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
-        <a
-          href="https://wa.me/923377777460"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex h-14 w-14 items-center justify-center transition hover:-translate-y-0.5"
-        >
-          <img src="/images/icons/whatsapp-cta.png" alt="" width={56} height={56} className="h-14 w-14 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.28)]" />
-        </a>
-      </div>
+      <a
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center"
+      >
+        <Image src="/images/icons/whatsapp-cta.png" alt="" width={56} height={56} className="h-14 w-14 object-contain" />
+      </a>
     </PageShell>
   );
 }

@@ -1,79 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef } from "react";
 
-type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  image: string;
-};
+import type { Testimonial } from "@/lib/data/testimonials";
 
 type TestimonialsCarouselProps = {
   testimonials: Testimonial[];
+  heading: string;
+  headingId: string;
 };
 
-export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps) {
+export function TestimonialsCarousel({ testimonials, heading, headingId }: TestimonialsCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  const move = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;
+    const card = scroller?.firstElementChild;
+    if (!scroller || !card) return;
+    const step = card.getBoundingClientRect().width + 16;
+    const end = scroller.scrollWidth - scroller.clientWidth;
+    const next = scroller.scrollLeft + direction * step;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Past either end, go round to the other side.
+    const left = next > end + 8 ? 0 : next < -8 ? end : next;
+    scroller.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
-    if (!scroller || testimonials.length < 2) {
-      return undefined;
-    }
-
-    const step = () => {
-      const firstCard = scroller.firstElementChild as HTMLElement | null;
-
-      if (!firstCard) {
-        return;
-      }
-
-      const cardWidth = firstCard.getBoundingClientRect().width;
-      const cardGap = Number.parseFloat(getComputedStyle(scroller).columnGap || getComputedStyle(scroller).gap || "0") || 0;
-      const nextScrollLeft = scroller.scrollLeft + cardWidth + cardGap;
-      const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
-
-      if (nextScrollLeft >= maxScrollLeft - 8) {
-        scroller.scrollTo({ left: 0, behavior: "smooth" });
-        return;
-      }
-
-      scroller.scrollBy({ left: cardWidth + cardGap, behavior: "smooth" });
-    };
-
-    const intervalId = window.setInterval(step, 2000);
-
-    return () => window.clearInterval(intervalId);
-  }, [testimonials.length]);
+  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-stone-900 bg-white text-stone-950 transition hover:bg-[#fdf0c0]";
 
   return (
-    <div ref={scrollerRef} className="mt-8 flex w-full min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2 [scrollbar-width:thin]">
-      {testimonials.map((story, index) => (
-        <article
-          key={`${story.name}-${index}`}
-          className="w-[min(20rem,100%)] shrink-0 snap-start rounded-2xl border-4 border-[#fcc000] bg-stone-50 p-5 sm:w-[22rem]"
-        >
-          <div className="mb-4 flex items-center gap-3">
-            <Image
-              src={story.image}
-              alt={story.name}
-              width={52}
-              height={52}
-              className="h-12 w-12 rounded-full border border-stone-200 object-cover"
-            />
-            <div>
-              <h3 className="text-sm font-semibold">{story.name}</h3>
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">{story.role}</p>
-            </div>
-          </div>
-          <p className="text-sm leading-7 text-stone-600">&ldquo;{story.quote}&rdquo;</p>
-        </article>
-      ))}
-    </div>
+    <>
+      <div className="flex items-end justify-between gap-4">
+        <h2 id={headingId}>{heading}</h2>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" aria-label="Previous review" onClick={() => move(-1)} className={arrow}>
+            <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+          </button>
+          <button type="button" aria-label="Next review" onClick={() => move(1)} className={arrow}>
+            <ChevronRight aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+      <div ref={scrollerRef} tabIndex={0} role="region" aria-label="Traveller reviews" className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {testimonials.map((story) => (
+          <figure key={story.name} className="flex w-full shrink-0 snap-start flex-col rounded-2xl border border-stone-200 bg-white p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]">
+            <blockquote className="line-clamp-6 flex-1 text-base text-stone-700">&ldquo;{story.quote}&rdquo;</blockquote>
+            <figcaption className="mt-4 flex items-center gap-3">
+              {story.image ? (
+                <Image src={story.image} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+              ) : (
+                <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#fdf0c0] text-sm font-bold text-stone-950">{story.name[0]}</span>
+              )}
+              <span>
+                <span className="block text-sm font-bold text-stone-950">{story.name}</span>
+                <span className="block text-sm text-stone-600">{story.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </>
   );
 }
-
-export default TestimonialsCarousel;

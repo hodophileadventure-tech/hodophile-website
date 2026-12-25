@@ -68,7 +68,7 @@ export function DealsPopup() {
         <div
           role="dialog"
           aria-label="Hodophile special tour deals"
-          className="relative my-2 flex max-h-[calc(100svh-1.5rem)] w-[min(92vw,32rem)] flex-col overflow-visible rounded-[15px] shadow-2xl animate-in fade-in zoom-in-95 duration-300 sm:my-8 sm:max-h-[calc(100vh-4rem)] sm:w-full sm:max-w-lg"
+          className="relative my-2 flex max-h-[calc(100svh-1.5rem)] w-[min(92vw,32rem)] flex-col overflow-visible rounded-2xl shadow-2xl animate-in fade-in zoom-in-95 duration-300 sm:my-8 sm:max-h-[calc(100vh-4rem)] sm:w-full sm:max-w-lg"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button - On Top of Image */}
@@ -92,9 +92,9 @@ export function DealsPopup() {
             </svg>
           </button>
 
-          <div className="min-h-0 max-h-full overflow-x-hidden overflow-y-auto rounded-[15px]">
+          <div className="min-h-0 max-h-full overflow-x-hidden overflow-y-auto rounded-2xl">
             <div className="bg-[#111] px-6 pb-4 pt-6 text-center text-white sm:px-8 sm:py-8">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#FCC000]">Plan with Hodophile</p>
+              <p className="text-xs font-bold text-[#FCC000]">Plan with Hodophile</p>
               <h2 className="mt-2 text-lg font-semibold sm:mt-3 sm:text-3xl">Build a trip around your dates and budget.</h2>
               <p className="mx-auto mt-3 hidden max-w-md sm:block text-sm leading-6 text-white/70">
                 Request a written itinerary and confirm availability, hotels, transport, and the final price before booking.
@@ -106,7 +106,7 @@ export function DealsPopup() {
               <Link
                 href="/make-my-trip"
                 onClick={handleClose}
-                className="rounded-[15px] bg-[#FCC000] px-6 py-2.5 text-sm font-bold text-black transition-all duration-200 hover:scale-105 hover:bg-[#ffd700] hover:shadow-lg sm:px-8 sm:py-3 sm:text-base"
+                className="rounded-2xl bg-[#FCC000] px-6 py-2.5 text-sm font-bold text-black transition-all duration-200 hover:scale-105 hover:bg-[#ffd700] hover:shadow-lg sm:px-8 sm:py-3 sm:text-base"
               >
                 Book Your Tour Now
               </Link>

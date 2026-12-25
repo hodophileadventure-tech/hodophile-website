@@ -85,7 +85,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,#201a0b,#11110e_55%,#0b0b0b)] p-6 text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(145deg,#201a0b,#11110e_55%,#0b0b0b)] p-6 text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10"
       noValidate
     >
       <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />

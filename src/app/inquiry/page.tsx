@@ -32,7 +32,7 @@ export default function InquiryPage() {
         description="This page gives you a direct inquiry route for family trips, group tours, and private domestic Pakistan itineraries."
       />
 
-      <form className="site-section-gap grid gap-4 rounded-[2rem] border border-black/10 bg-white/80 p-6 backdrop-blur lg:grid-cols-2">
+      <form className="site-section-gap grid gap-4 rounded-2xl border border-black/10 bg-white/80 p-6 backdrop-blur lg:grid-cols-2">
         <label className="grid gap-2 text-sm text-stone-700">
           Full name
           <input className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-stone-900 outline-none placeholder:text-stone-500 focus:border-[#fcc000]/50" type="text" placeholder="Traveler name" />
@@ -61,7 +61,7 @@ export default function InquiryPage() {
         </label>
         <button
           type="submit"
-          className="inline-flex rounded-full border border-[#fcc000]/40 bg-[#fcc000] px-6 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5 lg:col-span-2 lg:w-fit"
+          className="site-button-primary lg:col-span-2 lg:w-fit"
         >
           Request a plan
         </button>

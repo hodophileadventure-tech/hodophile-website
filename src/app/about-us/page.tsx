@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briefcase, ClipboardList, Compass, Eye, Gift, Leaf, Luggage, MessageCircle, Mountain, Tag, Target, Wallet } from "lucide-react";
 import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import Image from "next/image";
 import { AboutTeamTabDropdown } from "@/components/about-team-tab-dropdown";
@@ -122,7 +123,7 @@ export default function AboutUsPage() {
         ],
       }} />
       <PageShell wide>
-      <section className="theme-preserve-dark relative mt-0 mx-auto max-w-full overflow-hidden rounded-[1.5rem] border border-stone-200 shadow-[0_24px_70px_rgba(11,11,11,0.12)]">
+      <section className="theme-preserve-dark relative mt-0 mx-auto max-w-full overflow-hidden rounded-2xl border border-stone-200 shadow-[0_24px_70px_rgba(11,11,11,0.12)]">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -134,7 +135,7 @@ export default function AboutUsPage() {
         <div className="theme-preserve-dark relative z-10 mx-auto max-w-[96rem] px-6 py-16 lg:px-8 lg:py-20 xl:px-10">
           <div className="max-w-3xl">
             <div className="mb-4 inline-block rounded-full border border-[#fcc000]/80 bg-[#fcc000]/20 px-4 py-2 backdrop-blur-sm">
-              <span className="text-sm font-semibold uppercase tracking-wide text-[#fcc000]">Our Story</span>
+              <span className="text-sm font-semibold text-[#fcc000]">Our Story</span>
             </div>
 
             <h1 className="mb-5 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -148,7 +149,7 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[96rem] rounded-[1.5rem] border border-stone-200 bg-white/70 px-6 py-10 shadow-[0_16px_36px_rgba(55,55,48,0.05)] lg:px-8 lg:py-12 xl:px-10">
+      <section className="mx-auto max-w-[96rem] rounded-2xl border border-stone-200 bg-white/70 px-6 py-10 shadow-[0_16px_36px_rgba(55,55,48,0.05)] lg:px-8 lg:py-12 xl:px-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Licensed operator", "Tourism registration and affiliation details"],
@@ -166,10 +167,10 @@ export default function AboutUsPage() {
 
       <AboutTeamTabDropdown />
 
-      <section className="mx-auto mt-8 max-w-[96rem] rounded-[1.5rem] border border-stone-200 px-6 pb-10 lg:px-8 xl:px-10">
+      <section className="mx-auto mt-8 max-w-[96rem] rounded-2xl border border-stone-200 px-6 pb-10 lg:px-8 xl:px-10">
         <div className="mb-12">
           <div className="mb-4 inline-block rounded-full border border-[#fcc000] bg-[#fcc000]/10 px-4 py-2">
-            <span className="text-sm font-semibold uppercase tracking-wide text-[#fcc000]">Learn More</span>
+            <span className="text-sm font-semibold text-[#fcc000]">Learn More</span>
           </div>
 
           <h2 className="mb-4 font-serif text-4xl font-semibold tracking-tight text-stone-900 lg:text-5xl">
@@ -181,7 +182,7 @@ export default function AboutUsPage() {
         </div>
 
         <div className="space-y-8">
-          <section className="rounded-[1.5rem] border border-stone-200 bg-white p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
+          <section className="rounded-2xl border border-stone-200 bg-white p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
             <h3 className="mb-6 font-serif text-3xl font-semibold tracking-tight text-stone-900 lg:text-4xl">
               CEO&apos;s Message
             </h3>
@@ -212,10 +213,10 @@ export default function AboutUsPage() {
             </div>
           </section>
 
-          <section className="grid gap-8 rounded-[1.5rem] border border-stone-200 bg-white p-1 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="rounded-[1.25rem] bg-white p-8">
+          <section className="grid gap-8 rounded-2xl border border-stone-200 bg-white p-1 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-2xl bg-white p-8">
               <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#fcc000]/20 text-2xl">🧭</div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#fcc000]/20 text-2xl"><Compass aria-hidden="true" className="h-5 w-5" /></div>
                 <h3 className="font-serif text-3xl font-semibold tracking-tight text-stone-900 lg:text-4xl">
                   About Us
                 </h3>
@@ -235,18 +236,18 @@ export default function AboutUsPage() {
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-[1.25rem] border border-[#e6d58f] bg-[#fff8e3] p-6">
+              <div className="rounded-2xl border border-[#e6d58f] bg-[#fff8e3] p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">👁️</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Eye aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Vision</h4>
                 </div>
                 <p className="text-stone-700">
                   To become a globally recognized travel brand, trusted for delivering exceptional, affordable, and sustainable travel experiences that inspire unforgettable journeys.
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[#e6d58f] bg-[#fff8e3] p-6">
+              <div className="rounded-2xl border border-[#e6d58f] bg-[#fff8e3] p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🎯</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Target aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Mission</h4>
                 </div>
                 <p className="text-stone-700">
@@ -256,10 +257,10 @@ export default function AboutUsPage() {
             </div>
           </section>
 
-          <section className="rounded-[1.5rem] border border-stone-200 bg-white p-6 sm:p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
+          <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
             <div className="mb-6 grid items-start gap-6 lg:mb-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#b76d00]">Local Expertise</p>
+                <p className="mb-3 text-xs font-semibold text-[#b76d00]">Local Expertise</p>
                 <h3 className="font-serif text-3xl font-semibold tracking-tight text-stone-900 lg:text-4xl">
                   Global Standards
                 </h3>
@@ -283,13 +284,13 @@ export default function AboutUsPage() {
                 </ul>
               </div>
 
-              <div className="overflow-hidden rounded-[2rem] border border-[#fcc000]/30 bg-[#fff8e3] p-2 sm:p-3 shadow-[0_22px_50px_-28px_rgba(252,192,0,0.28)]">
+              <div className="overflow-hidden rounded-2xl border border-[#fcc000]/30 bg-[#fff8e3] p-2 sm:p-3 shadow-[0_22px_50px_-28px_rgba(252,192,0,0.28)]">
                 <Image
                   src="/images/package-cards/images__editorial__local-expertise-global-standards-photo.webp"
                   alt="Local expertise with global standards"
                   width={1200}
                   height={800}
-                  className="h-auto max-h-[24rem] w-full rounded-[1.5rem] object-contain lg:max-h-[28rem]"
+                  className="h-auto max-h-[24rem] w-full rounded-2xl object-contain lg:max-h-[28rem]"
                 />
               </div>
             </div>
@@ -297,7 +298,7 @@ export default function AboutUsPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🧳</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Luggage aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Personalized Travel Experiences</h4>
                 </div>
                 <p className="text-stone-700">
@@ -306,7 +307,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🏔️</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Mountain aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Explore Pakistan Like Never Before</h4>
                 </div>
                 <p className="text-stone-700">
@@ -315,7 +316,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">💰</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Wallet aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Transparent Pricing</h4>
                 </div>
                 <p className="text-stone-700">
@@ -324,7 +325,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🌿</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Leaf aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Sustainable Tourism</h4>
                 </div>
                 <p className="text-stone-700">
@@ -333,7 +334,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">📝</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><ClipboardList aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Attention to Detail</h4>
                 </div>
                 <p className="text-stone-700">
@@ -342,7 +343,7 @@ export default function AboutUsPage() {
               </div>
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-2 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🗣️</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><MessageCircle aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Professional Tour Guides</h4>
                 </div>
                 <p className="text-stone-700">
@@ -352,7 +353,7 @@ export default function AboutUsPage() {
             </div>
           </section>
 
-          <section className="rounded-[1.5rem] border border-stone-200 bg-white p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
+          <section className="rounded-2xl border border-stone-200 bg-white p-8 shadow-[0_16px_36px_rgba(55,55,48,0.06)]">
             <h3 className="mb-6 font-serif text-3xl font-semibold tracking-tight text-stone-900 lg:text-4xl">
               What Makes Us Unique
             </h3>
@@ -363,7 +364,7 @@ export default function AboutUsPage() {
 
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🎁</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Gift aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Pakistan&apos;s First Travel Rewards Program</h4>
                 </div>
                 <p className="mb-3">
@@ -376,7 +377,7 @@ export default function AboutUsPage() {
 
               <div id="loyalty-rewards" className="scroll-mt-28 rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🏷️</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Tag aria-hidden="true" className="h-5 w-5" /></div>
                   <h5 className="font-semibold text-stone-900">Exclusive Loyalty Rewards</h5>
                 </div>
                 <p className="mb-4 text-stone-700">
@@ -431,7 +432,7 @@ export default function AboutUsPage() {
 
               <div className="rounded-3xl border border-stone-200 bg-[#fff8e3] p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl">🧰</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fcc000]/20 text-xl"><Briefcase aria-hidden="true" className="h-5 w-5" /></div>
                   <h4 className="font-semibold text-stone-900">Complimentary Travel Kit</h4>
                 </div>
                 <p>
@@ -444,7 +445,7 @@ export default function AboutUsPage() {
             </div>
           </section>
 
-          <section className="rounded-[2rem] border-2 border-[#fcc000] bg-[#fff8e3] p-8 shadow-[0_30px_60px_-28px_rgba(252,192,0,0.55)]">
+          <section className="rounded-2xl border-2 border-[#fcc000] bg-[#fff8e3] p-8 shadow-[0_30px_60px_-28px_rgba(252,192,0,0.55)]">
             <h3 className="mb-6 font-serif text-3xl font-semibold tracking-tight text-stone-900 lg:text-4xl">
               Our Promise
             </h3>

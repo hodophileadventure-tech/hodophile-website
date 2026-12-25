@@ -29,7 +29,7 @@ export function WhyChoose() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-[#0F5132]/15 bg-white shadow-[0_18px_40px_rgba(15,81,50,0.10)]"
+          className="relative overflow-hidden rounded-2xl border border-[#0F5132]/15 bg-white shadow-[0_18px_40px_rgba(15,81,50,0.10)]"
         >
           <div className="relative h-[26rem] sm:h-[34rem]">
             <Image
@@ -48,7 +48,7 @@ export function WhyChoose() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-[#0F5132]">Why Choose MIQAT</p>
+          <p className="text-xs text-[#0F5132]">Why Choose MIQAT</p>
           <h2
             id="miqat-why-heading"
             className="mt-4 font-[var(--font-miqat-heading)] text-4xl leading-tight text-[#1C1C1C] sm:text-5xl"
@@ -77,7 +77,7 @@ export function WhyChoose() {
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F6F0DD] text-[#C9A227]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-[#1C1C1C]">
+                    <h3 className="text-sm font-semibold text-[#1C1C1C]">
                       {feature.label}
                     </h3>
                   </div>

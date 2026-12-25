@@ -71,7 +71,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
           />
           <div className="site-hero-overlay" aria-hidden="true" />
           <div className="site-detail-hero-height relative z-10 mx-auto flex max-w-[96rem] flex-col justify-end px-4 pb-10 pt-20 text-white sm:pb-12 sm:pt-24 md:px-6 lg:px-10 xl:px-14">
-            <p className="text-xs uppercase tracking-[0.34em] text-white/75">Featured Tour</p>
+            <p className="text-xs text-white/75">Featured Tour</p>
             <h1 className="mt-3 max-w-4xl font-serif text-3xl leading-tight sm:text-4xl">
               {tour.title}
             </h1>
@@ -84,8 +84,8 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
 
       <section className="site-section-gap grid gap-8 lg:grid-cols-[minmax(18rem,24rem)_minmax(0,1fr)] xl:gap-12">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[2rem] border border-stone-200 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-stone-100">
+          <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src={tour.homeImage}
                 alt={`${tour.title} poster`}
@@ -96,15 +96,15 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
             </div>
           </div>
 
-          <div className="mt-5 rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Tour Snapshot</p>
+          <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <p className="text-xs text-stone-500">Tour Snapshot</p>
             <p className="mt-3 font-serif text-3xl text-stone-900">{tour.duration}</p>
             <p className="mt-3 text-sm leading-7 text-stone-600">{tour.description}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {tour.highlights.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-[#9c7600]"
+                  className="rounded-full border border-[#fcc000]/20 bg-[#fcc000]/10 px-3 py-1 text-xs font-medium text-[#9c7600]"
                 >
                   {item}
                 </span>
@@ -113,7 +113,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={`/contact-us?package=${encodeURIComponent(tour.title)}&duration=${encodeURIComponent(tour.duration)}`}
-                className="inline-flex rounded-full bg-[#0b0b0b] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-black"
+                className="site-button-secondary"
               >
                 Request This Tour
               </Link>
@@ -127,8 +127,8 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
           </div>
 
           {tour.includes?.length ? (
-            <div className="mt-5 rounded-[1.5rem] border border-stone-200 bg-[#fff8df] p-5 shadow-sm">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500 font-semibold text-stone-900">This Tour Includes</p>
+            <div className="mt-5 rounded-2xl border border-stone-200 bg-[#fff8df] p-5 shadow-sm">
+              <p className="text-xs text-stone-500 font-semibold text-stone-900">This Tour Includes</p>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                 {tour.includes.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -143,8 +143,8 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
 
         <div>
           <div className="grid gap-6">
-            <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Overview</p>
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
+              <p className="text-xs text-stone-500">Overview</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">What to expect</h2>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
                 {tour.overview ?? tour.description}
@@ -169,13 +169,13 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
             </div>
 
             {(tour.pricingGroups?.length || tour.childPolicy?.length || tour.meals) && (
-              <div className="rounded-[2rem] border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
-                <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Pricing Per Person</p>
+              <div className="rounded-2xl border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
+                <p className="text-xs text-stone-500">Pricing Per Person</p>
                 <h2 className="mt-3 font-serif text-3xl text-stone-900">Choose the right plan</h2>
 
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {tour.pricingGroups?.map((group) => (
-                    <div key={group.title} className="rounded-[1.5rem] border border-red-300 bg-white p-5">
+                    <div key={group.title} className="rounded-2xl border border-red-300 bg-white p-5">
                       <h3 className="text-base font-semibold text-stone-900">{group.title}</h3>
                       <ul className="mt-4 space-y-3 text-sm text-stone-700">
                         {group.rows.map((row) => (
@@ -191,7 +191,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
                 </div>
 
                 {tour.childPolicy?.length ? (
-                  <div className="mt-6 rounded-[1.5rem] border border-dashed border-stone-300 bg-white p-5">
+                  <div className="mt-6 rounded-2xl border border-dashed border-stone-300 bg-white p-5">
                     <p className="text-sm font-semibold text-stone-900">Child Policy</p>
                     <ul className="mt-4 space-y-2 text-sm text-stone-600">
                       {tour.childPolicy.map((item) => (
@@ -205,15 +205,15 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
                 ) : null}
 
                 {tour.meals ? (
-                  <div className="mt-6 rounded-[1.5rem] border border-stone-300 bg-white p-5">
+                  <div className="mt-6 rounded-2xl border border-stone-300 bg-white p-5">
                     <p className="text-sm font-semibold text-stone-900">Meals Menu</p>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-stone-500"><strong>Breakfast</strong></p>
+                        <p className="text-xs text-stone-500"><strong>Breakfast</strong></p>
                         <p className="mt-2 text-sm text-stone-600">{tour.meals.breakfast}</p>
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.24em] text-stone-500"><strong>Dinner</strong></p>
+                        <p className="text-xs text-stone-500"><strong>Dinner</strong></p>
                         <p className="mt-2 text-sm text-stone-600">{tour.meals.dinner}</p>
                       </div>
                     </div>
@@ -222,20 +222,20 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
               </div>
             )}
 
-            <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
-              <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Itinerary</p>
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] md:p-8">
+              <p className="text-xs text-stone-500">Itinerary</p>
               <h2 className="mt-3 font-serif text-3xl text-stone-900">Day Wise Plan For This Route</h2>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-stone-600">
                 A clear overview of how the journey flows, from departure through the scenic highlights and return.
               </p>
 
               <div className="mt-8">
-              <details className="rounded-[1.75rem] border border-stone-200 bg-stone-50 p-5 shadow-sm" open>
+              <details className="rounded-2xl border border-stone-200 bg-stone-50 p-5 shadow-sm" open>
                 <summary className="cursor-pointer text-lg font-semibold text-stone-900">Itinerary</summary>
                 <div className="mt-5 space-y-5 text-sm leading-7 text-stone-600">
                   {tour.itinerary.map((item) => (
                     <div key={`${tour.slug}-${item.day}`}>
-                      <p className="text-xs uppercase tracking-[0.34em] text-[#a37a00]">{item.day}</p>
+                      <p className="text-xs text-[#a37a00]">{item.day}</p>
                       <h3 className="mt-2 text-xl font-semibold text-stone-900">{item.title}</h3>
                       <p className="mt-2 text-sm leading-7 text-stone-600">{item.description}</p>
                     </div>
@@ -246,7 +246,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
 
             <div className="mt-8 space-y-4">
               {tour.includes?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Service Included</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {tour.includes.map((item) => (
@@ -260,7 +260,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
               ) : null}
 
               {tour.servicesExcluded?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Service Not Included</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {tour.servicesExcluded.map((item) => (
@@ -274,7 +274,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
               ) : null}
 
               {tour.bookingPolicy?.length ? (
-                <details className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <summary className="cursor-pointer text-lg font-semibold text-stone-900">Booking Procedure</summary>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
                     {tour.bookingPolicy.map((item) => (
@@ -293,7 +293,7 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
                 {tour.detailSections.map((section) => (
                   <details
                     key={section.title}
-                    className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm"
+                    className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
                   >
                     <summary className="cursor-pointer text-lg font-semibold text-stone-900">{section.title}</summary>
                     <div className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
@@ -318,8 +318,8 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
             ) : null}
           </div>
 
-          <div className="mt-8 rounded-[2rem] border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
-            <p className="text-xs uppercase tracking-[0.32em] text-stone-500">Need changes?</p>
+          <div className="mt-8 rounded-2xl border border-[#fcc000] bg-[#fff8df] p-6 shadow-sm md:p-8">
+            <p className="text-xs text-stone-500">Need changes?</p>
             <h2 className="mt-3 font-serif text-3xl text-stone-900">We can tailor this itinerary for your dates and group size.</h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-stone-700">
               Open the trip builder and we will adjust hotels, transport, and pacing to match your preferred budget.

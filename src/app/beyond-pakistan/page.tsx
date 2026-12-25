@@ -320,7 +320,7 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
       }
       bodyClassName="bg-[#fffefa] p-6 sm:p-8"
     >
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#806700]">
+        <p className="text-xs font-semibold text-[#806700]">
           The journey
         </p>
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-600">{pkg.summary}</p>
@@ -349,13 +349,13 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
           <div className="mt-6 space-y-6">
             <div className="flex items-start justify-between gap-5 border-l-2 border-[#c69a00] bg-[#f8f6f0] px-4 py-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+                <p className="text-xs font-semibold text-stone-500">
                   Departure
                 </p>
                 <p className="mt-1 text-sm font-medium leading-6 text-stone-800">{pkg.departure}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+                <p className="text-xs font-semibold text-stone-500">
                   Listed from
                 </p>
                 <p className="theme-preserve-dark mt-1 rounded-md bg-[#11110f] px-2 py-1 font-[var(--font-display)] text-xl font-bold text-[#FCC000]">
@@ -370,7 +370,7 @@ function PackageCard({ pkg, index }: { pkg: InternationalPackage; index: number 
                   <span className="font-[var(--font-display)] text-sm text-[#7a5a00]">
                     {String(sectionIndex + 1).padStart(2, "0")}
                   </span>
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-800">
+                  <h4 className="text-xs font-semibold text-stone-800">
                     {section.title}
                   </h4>
                 </div>
@@ -440,7 +440,7 @@ function JourneyPlanning() {
     <section className="bg-[#f4f1eb] px-5 py-12 sm:px-8 lg:px-14 lg:py-16">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#806700]">
+          <p className="text-xs font-semibold text-[#806700]">
             From here to there
           </p>
           <h2 className="mt-4 max-w-md font-[var(--font-display)] text-4xl leading-[1.08] tracking-[-0.025em] text-stone-950 sm:text-5xl">
@@ -499,7 +499,7 @@ export default function BeyondPakistanPage() {
           <div className="site-hero-overlay -z-10" aria-hidden="true" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
             <div className="flex flex-col justify-center py-3 lg:py-10">
-              <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+              <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
                 <span className="h-px w-10 bg-[#FCC000]" />
                 International journeys by Hodophile
               </p>
@@ -533,19 +533,19 @@ export default function BeyondPakistanPage() {
             <div className="grid max-w-md grid-cols-3 gap-x-4 border-t border-white/20 pt-5 sm:gap-x-6 lg:mb-2 lg:max-w-none lg:grid-cols-1 lg:gap-y-5 lg:border-l lg:border-t-0 lg:border-[#FCC000]/60 lg:pl-6 lg:pt-0">
                 <div>
                   <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">06</p>
-                  <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">
+                  <p className="mt-1 text-xs leading-4 text-white/70 sm:text-xs">
                     Curated journeys
                   </p>
                 </div>
                 <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                   <p className="font-[var(--font-display)] text-2xl font-bold text-[#FCC000] sm:text-3xl">PKR 170K</p>
-                  <p className="mt-1 text-xs font-semibold uppercase leading-4 tracking-[0.14em] text-[#FCC000] sm:text-xs">
+                  <p className="mt-1 text-xs font-semibold leading-4 text-[#FCC000] sm:text-xs">
                     Listed starting fare per person
                   </p>
                 </div>
                 <div className="border-l border-white/25 pl-4 sm:pl-6 lg:border-l-0 lg:pl-0">
                   <p className="font-[var(--font-display)] text-2xl text-white sm:text-3xl">One team</p>
-                  <p className="mt-1 text-xs uppercase leading-4 tracking-[0.14em] text-white/70 sm:text-xs">
+                  <p className="mt-1 text-xs leading-4 text-white/70 sm:text-xs">
                     From planning to return
                   </p>
                 </div>
@@ -557,7 +557,7 @@ export default function BeyondPakistanPage() {
           <div className="absolute -right-24 -top-36 h-72 w-72 rounded-full bg-[#FCC000]/10 blur-3xl" />
           <div className="relative mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="shrink-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#FCC000]">
+              <p className="text-xs font-semibold text-[#FCC000]">
                 A world of possibility
               </p>
               <p className="mt-1 font-[var(--font-display)] text-2xl text-white">Where will you go?</p>
@@ -582,7 +582,7 @@ export default function BeyondPakistanPage() {
             <div className="relative grid gap-8 border-y border-[#FCC000]/25 py-8 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:py-12">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FCC000]/65 to-transparent" />
               <div className="max-w-3xl">
-                <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+                <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
                   <span className="h-px w-10 bg-[#FCC000]" />
                   The Hodophile collection
                   <span className="h-px w-10 bg-[#FCC000]/45" />
@@ -598,7 +598,7 @@ export default function BeyondPakistanPage() {
                 </p>
                 <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border border-[#FCC000]/45 bg-[#FCC000]/[0.06] shadow-[0_0_42px_rgba(252,192,0,0.08)] sm:h-24 sm:w-24">
                   <span className="font-[var(--font-display)] text-3xl leading-none text-[#FCC000] sm:text-4xl">06</span>
-                  <span className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/55">Journeys</span>
+                  <span className="mt-1 text-xs font-semibold text-white/55">Journeys</span>
                 </div>
               </div>
             </div>
@@ -615,7 +615,7 @@ export default function BeyondPakistanPage() {
                 inclusions, visa requirements, airline schedules, and final booking terms must be
                 reconfirmed in writing before payment.
               </p>
-              <p className="shrink-0 font-semibold uppercase tracking-[0.16em] text-[#FCC000]/75">
+              <p className="shrink-0 font-semibold text-[#FCC000]/75">
                 Travel well. Travel considered.
               </p>
             </div>
@@ -627,10 +627,10 @@ export default function BeyondPakistanPage() {
         <section className="relative overflow-hidden bg-[#090909] px-5 py-12 text-white sm:px-8 lg:px-14 lg:py-16">
           <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#FCC000]/10 blur-3xl" />
           <div className="absolute -bottom-48 left-1/4 h-72 w-72 rounded-full bg-[#FCC000]/[0.06] blur-3xl" />
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(130deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)_55%,rgba(252,192,0,0.08))] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(130deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)_55%,rgba(252,192,0,0.08))] px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
               <div className="max-w-3xl">
-                <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#FCC000]">
+                <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
                   <span className="h-px w-8 bg-[#FCC000]" />
                   Your next chapter
                 </p>
@@ -647,13 +647,13 @@ export default function BeyondPakistanPage() {
                 href={whatsappUrl("Hi Hodophile, I would like to plan an international holiday.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#FCC000] px-7 py-4 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-[#ffda4d]"
+                className="site-button-primary shrink-0 gap-3"
               >
                 Plan with Hodophile
                 <span aria-hidden="true" className="text-lg">↗</span>
               </Link>
             </div>
-            <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5 text-xs font-medium uppercase tracking-[0.2em] text-white/35">
+            <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5 text-xs font-medium text-white/35">
               <span>Hodophile Adventures</span>
               <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
               <span>Go beyond</span>

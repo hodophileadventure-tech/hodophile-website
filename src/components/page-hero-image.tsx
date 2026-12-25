@@ -26,7 +26,7 @@ export function PageHeroImage({ image, imageAlt, videoSrc, eyebrow, title, descr
       <div className={`site-hero-overlay${videoSrc && videoOverlay === "subtle" ? " site-hero-overlay-video" : ""} -z-10`} aria-hidden="true" />
       <div className="relative mx-auto grid w-full max-w-7xl items-center">
         <div className="max-w-4xl py-3 lg:py-10">
-          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#FCC000]">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold text-[#FCC000]">
             <span className="h-px w-10 bg-[#FCC000]" aria-hidden="true" />
             {eyebrow}
           </p>

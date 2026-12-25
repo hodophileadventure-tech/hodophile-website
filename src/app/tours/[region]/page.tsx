@@ -8,6 +8,7 @@ import { JourneyCard } from "@/components/journey-card";
 import { PageShell } from "@/components/page-shell";
 import { TourLanding } from "@/components/tour-landing";
 import { getNorthernAirTourPath, northernAirTours } from "@/lib/data/northern-air-tours";
+import { tourRouteGuides } from "@/lib/data/route-guides";
 import { getPackagePath } from "@/lib/data/package-routes";
 import { getTourPackagesForRegion } from "@/lib/data/tour-packages";
 import { absoluteUrl, destinations, tourMenu, whatsappUrl } from "@/lib/site";
@@ -82,10 +83,10 @@ export default async function RegionPage({ params }: RegionPageProps) {
         ctaLabel="Customize This Route"
       />
 
-      <section className="site-section-gap rounded-[2.5rem] bg-[#0b0b0b] p-6 text-white shadow-[0_30px_90px_rgba(11,11,11,0.16)] md:p-8">
+      {isNorthernToursPage ? <section className="site-section-gap rounded-2xl bg-[#0b0b0b] p-6 text-white shadow-[0_30px_90px_rgba(11,11,11,0.16)] md:p-8">
         <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-[#fcc000]">Packages</p>
+            <p className="text-xs text-[#fcc000]">Packages</p>
             <h2 className="mt-3 font-serif text-3xl text-white">Select a package to explore details.</h2>
           </div>
           <Link href="/tours" className="text-sm font-medium text-white/65 transition hover:text-[#fcc000]">
@@ -98,24 +99,24 @@ export default async function RegionPage({ params }: RegionPageProps) {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-2xl border border-white/10 bg-[#151515] px-5 py-4 transition hover:-translate-y-1 hover:border-[#ffc000] hover:bg-[#fcc000]/10"
+              className="rounded-2xl border border-stone-200 bg-white px-5 py-4 transition hover:border-stone-950"
             >
-              <div className="text-base font-semibold text-white">{item.label}</div>
-              {item.description ? <p className="mt-1 text-sm text-white/55">{item.description}</p> : null}
+              <div className="text-base font-semibold text-stone-950">{item.label}</div>
+              {item.description ? <p className="mt-1 text-sm text-stone-600">{item.description}</p> : null}
             </Link>
           ))}
         </div>
-      </section>
+      </section> : null}
 
       {region === "northern-tours" ? (
         <section
           id="by-air"
-          className="relative mt-10 overflow-hidden rounded-[2rem] border border-[#fcc000]/20 bg-[#141414] p-6 text-white shadow-[0_24px_70px_rgba(11,11,11,0.16)] md:p-8"
+          className="relative mt-10 overflow-hidden rounded-2xl border border-[#fcc000]/20 bg-[#141414] p-6 text-white shadow-[0_24px_70px_rgba(11,11,11,0.16)] md:p-8"
           aria-labelledby="northern-by-air-heading"
         >
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.32em] text-[#fcc000]">Northern Tours</p>
+              <p className="text-xs text-[#fcc000]">Northern Tours</p>
               <h2 id="northern-by-air-heading" className="mt-3 font-serif text-3xl text-white">
                 Northern by Air Tours
               </h2>
@@ -127,7 +128,7 @@ export default async function RegionPage({ params }: RegionPageProps) {
 
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {northernAirTours.map((tour) => (
-              <li key={tour.id} className="overflow-hidden rounded-[1.5rem] border border-[#d4b34d]/35 bg-[#fff2d5] p-4 text-stone-900 shadow-[0_18px_42px_rgba(50,40,10,0.1)] sm:p-5">
+              <li key={tour.id} className="overflow-hidden rounded-2xl border border-[#d4b34d]/35 bg-[#fff2d5] p-4 text-stone-900 shadow-[0_18px_42px_rgba(50,40,10,0.1)] sm:p-5">
                 <Link href={getNorthernAirTourPath(tour.id)} className="group/tour block">
                   <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-xl bg-[#f1e5c8]">
                     <Image
@@ -140,28 +141,28 @@ export default async function RegionPage({ params }: RegionPageProps) {
                   </div>
                   <span className="flex items-center justify-between gap-3">
                     <span className="font-serif text-2xl leading-tight text-stone-900 sm:text-3xl">{tour.title}</span>
-                    <span aria-hidden="true" className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-[#806000]">
+                    <span aria-hidden="true" className="shrink-0 text-xs font-semibold text-[#806000]">
                       ↗
                     </span>
                   </span>
-                  <span className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#fcc000] px-5 text-sm font-semibold uppercase tracking-[0.14em] text-black transition group-hover/tour:bg-[#ffda4d]">
+                  <span className="site-button-primary mt-5 w-full">
                     View Details
                   </span>
                 </Link>
                 <details className="group">
                   <summary className="mt-4 flex cursor-pointer list-none items-center justify-between gap-3 border-t border-stone-300 pt-4 [&::-webkit-details-marker]:hidden">
                     <span className="text-sm font-medium text-stone-700">Day-by-day itinerary</span>
-                    <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-[#fcc000] group-open:hidden">
+                    <span className="shrink-0 text-xs font-semibold text-[#fcc000] group-open:hidden">
                       View itinerary +
                     </span>
-                    <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-[#fcc000] group-open:inline">
+                    <span className="hidden shrink-0 text-xs font-semibold text-[#fcc000] group-open:inline">
                       Hide itinerary −
                     </span>
                   </summary>
                   <ol className="mt-4 space-y-3 border-t border-stone-300 pt-4">
                     {tour.itinerary.map((day) => (
                       <li key={day.day} className="grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-3">
-                        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#806000]">
+                        <span className="text-xs font-semibold text-[#806000]">
                           Day {day.day}
                         </span>
                         <div>
@@ -175,7 +176,7 @@ export default async function RegionPage({ params }: RegionPageProps) {
                     href={whatsappUrl(`Hi Hodophile, I am interested in the ${tour.title} package. Please confirm the itinerary, current dates, and availability.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-10 items-center rounded-full bg-[#fcc000] px-4 text-xs font-semibold uppercase tracking-[0.1em] text-black transition hover:bg-[#ffda4d]"
+                    className="site-button-primary mt-5"
                   >
                     Ask about this tour
                   </a>
@@ -186,14 +187,47 @@ export default async function RegionPage({ params }: RegionPageProps) {
         </section>
       ) : null}
 
+      {region === "southern-tours" ? (
+        <section className="site-section-gap max-w-4xl">
+          <h2>Which southern trip suits you?</h2>
+          <p className="mt-3 text-base text-stone-700">
+            Southern Pakistan is a winter destination. When the northern passes close, the coast and the Kirthar hills are at their best, and most of these trips start from Karachi without a flight. Pick a day at the beach, a weekend camp or a longer road trip.
+          </p>
+          <table className="mt-6 w-full text-left text-base">
+            <caption className="sr-only">Southern tours compared by length and best season</caption>
+            <thead><tr className="border-b border-stone-300 text-sm text-stone-600"><th scope="col" className="py-2 pr-3 font-semibold">Trip</th><th scope="col" className="py-2 pr-3 font-semibold">Length</th><th scope="col" className="py-2 font-semibold">Best season</th></tr></thead>
+            <tbody className="divide-y divide-stone-200">
+              {group.items.map((item) => {
+                const guide = tourRouteGuides[item.href.split("/").at(-1) ?? ""];
+                return guide ? (
+                  <tr key={item.href}>
+                    <th scope="row" className="py-3 pr-3 font-semibold"><Link href={item.href} className="text-stone-950 underline underline-offset-4">{guide.title.replace(/ (tour|day trip|night camping)? ?packages$/, (match) => match.includes("day") ? " day trip" : match.includes("night") ? " night camp" : "")}</Link></th>
+                    <td className="py-3 pr-3 text-stone-700">{guide.duration}</td>
+                    <td className="py-3 text-stone-700">{guide.season}</td>
+                  </tr>
+                ) : null;
+              })}
+            </tbody>
+          </table>
+          <h2 className="mt-10">Before you go south</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base text-stone-700">
+            <li>Do not plan sea trips in the monsoon, roughly June to September.</li>
+            <li>Fuel, food and mobile signal are limited in Balochistan and the Kirthar range. Carry water and a power bank.</li>
+            <li>We check road and security conditions before confirming a date, and we may move a trip.</li>
+            <li>Keep your CNIC with you. Foreign visitors should check permission rules and their government&apos;s advice for Balochistan first.</li>
+            <li>Ormara and Gorakh Hill have listed prices. The other routes are quoted for your group size and date.</li>
+          </ul>
+        </section>
+      ) : null}
+
       <section
         id={isNorthernToursPage ? "by-road" : undefined}
-        className="relative mt-10 scroll-mt-24 overflow-hidden rounded-[2rem] bg-[#0b0b0b] p-6 text-white shadow-[0_24px_70px_rgba(11,11,11,0.16)] md:p-8"
+        className="relative mt-10 scroll-mt-24 overflow-hidden rounded-2xl bg-[#0b0b0b] p-6 text-white shadow-[0_24px_70px_rgba(11,11,11,0.16)] md:p-8"
       >
         <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-[#fcc000]/20" />
         <div className="relative flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-[#fcc000]">
+            <p className="text-xs text-[#fcc000]">
               {isNorthernToursPage ? "Northern Tours · By Road" : "Journeys"}
             </p>
             <h2 className="mt-3 font-serif text-3xl text-white">
@@ -223,7 +257,7 @@ export default async function RegionPage({ params }: RegionPageProps) {
                     : `PKR ${item.pricePerPerson.toLocaleString()}`}
                 </span>
               </div>
-              <span className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#fcc000] px-5 text-sm font-semibold text-black transition group-hover:bg-[#ffda4d]">
+              <span className="site-button-primary mt-5">
                 Explore package ↗
               </span>
             </JourneyCard>

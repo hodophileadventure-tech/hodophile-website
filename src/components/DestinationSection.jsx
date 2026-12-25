@@ -39,7 +39,7 @@ export default function DestinationSection() {
         </motion.p>
 
         <motion.div variants={tabsVariants} className="mt-8 flex items-center justify-center">
-          <div className="relative rounded-[14px] bg-white/60 backdrop-blur-md px-3 py-2 shadow-[0_6px_20px_rgba(2,6,23,0.04)]">
+          <div className="relative rounded-2xl bg-white/60 backdrop-blur-md px-3 py-2 shadow-[0_6px_20px_rgba(2,6,23,0.04)]">
             <div role="tablist" aria-label="Premium destination tabs" className="flex gap-3 overflow-x-auto no-scrollbar">
               {premiumTabs.map((t) => {
                 const activeTab = active === t.id;

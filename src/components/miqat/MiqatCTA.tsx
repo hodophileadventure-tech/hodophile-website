@@ -13,7 +13,7 @@ export function MiqatCTA() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="theme-preserve-dark mx-auto w-full max-w-7xl overflow-hidden rounded-[1.5rem] border border-white/10"
+        className="theme-preserve-dark mx-auto w-full max-w-7xl overflow-hidden rounded-2xl border border-white/10"
       >
         <div className="relative h-[min(60vh,42rem)] min-h-[28rem]">
           <Image
@@ -25,7 +25,7 @@ export function MiqatCTA() {
           />
           <div className="relative z-10 flex h-full items-center px-6 sm:px-10 lg:px-14">
             <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.38em] text-[#FCC000]">Final Invitation</p>
+              <p className="text-sm font-semibold text-[#FCC000]">Final Invitation</p>
               <h2 className="mt-4 font-[var(--font-display)] text-4xl text-white sm:text-5xl lg:text-6xl">
                 Begin Your Spiritual Journey
               </h2>
@@ -34,7 +34,7 @@ export function MiqatCTA() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center rounded-full bg-[#FCC000] px-6 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5"
+                  className="site-button-primary"
                 >
                   Book Your Umrah
                 </Link>

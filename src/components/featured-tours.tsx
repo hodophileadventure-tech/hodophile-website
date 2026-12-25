@@ -40,7 +40,7 @@ export function FeaturedTours({ tours }: { tours: FeaturedJourney[] }) {
         >
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-yellow-400" />
-            <p className="text-xs uppercase tracking-[0.35em] text-yellow-600 font-bold">
+            <p className="text-xs text-yellow-600 font-bold">
               CURATED EXPERIENCES
             </p>
           </div>
@@ -94,7 +94,7 @@ export function FeaturedTours({ tours }: { tours: FeaturedJourney[] }) {
                 <div className="space-y-3">
                   {/* Journey Counter */}
                   <div className="flex items-center gap-4">
-                    <span className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">
+                    <span className="text-sm font-bold text-yellow-400">
                       0{activeIndex + 1} / {String(tours.length).padStart(2, '0')}
                     </span>
                     <div className="h-0.5 flex-1 max-w-xs bg-gradient-to-r from-yellow-400 to-transparent" />
@@ -120,7 +120,7 @@ export function FeaturedTours({ tours }: { tours: FeaturedJourney[] }) {
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
-                      <span className="uppercase tracking-[0.15em] font-semibold">{active.duration}</span>
+                      <span className="font-semibold">{active.duration}</span>
                     </div>
                     <div className="h-1 w-1 bg-yellow-400 rounded-full" />
                     <span className="font-bold text-[#806000]">{active.priceFrom}</span>

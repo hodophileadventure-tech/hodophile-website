@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { StaticBreadcrumbSchema } from "@/components/breadcrumb-schema";
@@ -7,6 +8,8 @@ import { defaultSocialImage } from "@/lib/seo/page-metadata";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { SitePopups } from "@/components/site-popups";
 import { JsonLd } from "@/components/JsonLd";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 
 const GA_TRACKING_ID =
   process.env.NEXT_PUBLIC_GA_TRACKING_ID ||
@@ -60,7 +63,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className="h-full antialiased"
+      className={`${jakarta.variable} h-full antialiased`}
     >
       <body className="site-theme site-page-gradient min-h-full flex flex-col font-[var(--font-body)] text-[var(--text-primary)]">
         <noscript>

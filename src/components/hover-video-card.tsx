@@ -75,7 +75,7 @@ export function HoverVideoCard({ titleParts, name, image, href, hoverVideo }: Ho
         </h3>
         <Link
           href={href}
-          className="inline-flex w-full items-center justify-center rounded-md bg-[#fcc000] px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] !text-black transition hover:bg-[#ffd24d]"
+          className="site-button-primary w-full"
         >
           View Details
         </Link>

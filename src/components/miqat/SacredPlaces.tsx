@@ -13,7 +13,7 @@ export function SacredPlaces() {
     <section className="overflow-hidden px-4 py-12 text-stone-950 sm:px-6 sm:py-16 lg:px-10 lg:py-20 xl:px-14">
       <div className="mx-auto w-full max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.38em] text-[#806700]">Sacred Destinations</p>
+          <p className="text-sm font-semibold text-[#806700]">Sacred Destinations</p>
           <h2 className="mt-4 font-[var(--font-display)] text-4xl text-stone-950 sm:text-5xl">
             Places of Reflection and Reverence
           </h2>
@@ -28,7 +28,7 @@ export function SacredPlaces() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.06 }}
               whileHover={{ scale: 1.01, y: -4 }}
-              className="group overflow-hidden rounded-[1.25rem] border border-stone-300 bg-white shadow-sm"
+              className="group overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-sm"
             >
               <div className="relative h-40 sm:h-48">
                 <Image

@@ -124,10 +124,10 @@ export default function RouteDistanceMap({
   };
 
   return (
-    <section className="overflow-hidden rounded-[18px] border border-[#e8d7a3] bg-white shadow-sm" aria-label="Road route map">
+    <section className="overflow-hidden rounded-2xl border border-[#e8d7a3] bg-white shadow-sm" aria-label="Road route map">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-200 px-4 py-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6b00]">Road route</p>
+          <p className="text-xs font-semibold text-[#8b6b00]">Road route</p>
           <p className="mt-1 text-sm font-semibold text-stone-950">Your stops, in selected order</p>
         </div>
         {loading ? <span role="status" className="text-xs text-stone-600">Calculating road route…</span> : null}

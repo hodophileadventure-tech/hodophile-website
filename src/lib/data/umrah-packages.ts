@@ -1,3 +1,5 @@
+import { umrahDurations } from "@/lib/data/umrah-options";
+
 export type UmrahPackage = {
   id: string;
   name: string;
@@ -21,10 +23,6 @@ export type UmrahPackage = {
   };
 };
 
-export type UmrahPackageSummary = Pick<
-  UmrahPackage,
-  "id" | "name" | "originalTier" | "duration" | "tagline" | "image" | "makkah" | "madinah"
->;
 
 export const umrahPackages: UmrahPackage[] = [
   {
@@ -359,19 +357,47 @@ export const umrahPackages: UmrahPackage[] = [
   },
 ];
 
-export function getUmrahPackage(id: string) {
-  return umrahPackages.find((pkg) => pkg.id === id);
+export type UmrahTier = {
+  slug: string;
+  name: string;
+  originalTier: string;
+  tagline?: string;
+  images: string[];
+  stays: Record<UmrahPackage["duration"], Pick<UmrahPackage, "makkah" | "madinah">>;
+};
+
+/** Turns "1000 MTR" into "1,000 m" and both shuttle spellings into one. */
+function readableDistance(distance: string) {
+  const metres = distance.match(/^(\d+)\s*MTR$/i);
+  if (metres) return `${Number(metres[1]).toLocaleString("en-US")} m`;
+  return /^shuttle/i.test(distance) ? "Shuttle transfer" : distance;
 }
 
-export function getUmrahPackageSummaries(): UmrahPackageSummary[] {
-  return umrahPackages.map((pkg) => ({
-    id: pkg.id,
-    name: pkg.name,
-    originalTier: pkg.originalTier,
-    duration: pkg.duration,
-    tagline: pkg.tagline,
-    image: pkg.image,
-    makkah: pkg.makkah,
-    madinah: pkg.madinah,
-  }));
+const tierOrder = ["safar", "noor", "sukoon", "barakah", "rahat", "manzil", "rehmat", "haramain", "aafiyat", "maqam"];
+
+/** One entry per package name. The 10, 15 and 20 day versions are tabs on the same page. */
+export const umrahTiers: UmrahTier[] = tierOrder.map((slug) => {
+  const versions = umrahDurations.map((duration) => {
+    const version = umrahPackages.find((pkg) => pkg.id === `${duration}-${slug}`);
+    if (!version) throw new Error(`Missing Umrah package ${duration}-${slug}`);
+    return version;
+  });
+  const [ten, fifteen] = versions;
+  const stay = (pkg: UmrahPackage) => ({
+    makkah: { hotel: pkg.makkah.hotel, distance: readableDistance(pkg.makkah.distance) },
+    madinah: { hotel: pkg.madinah.hotel, distance: readableDistance(pkg.madinah.distance) },
+  });
+
+  return {
+    slug,
+    name: fifteen.name[0] + fifteen.name.slice(1).toLowerCase(),
+    originalTier: fifteen.originalTier,
+    tagline: fifteen.tagline,
+    images: [...new Set([fifteen.image, ten.image].filter((image): image is string => Boolean(image)))],
+    stays: { 10: stay(versions[0]), 15: stay(versions[1]), 20: stay(versions[2]) },
+  };
+});
+
+export function getUmrahTier(slug: string) {
+  return umrahTiers.find((tier) => tier.slug === slug);
 }

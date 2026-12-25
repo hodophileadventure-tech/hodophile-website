@@ -22,7 +22,7 @@ export function TourLanding({
   ctaLabel = "Request a Plan",
 }: TourLandingProps) {
   return (
-    <section className="overflow-hidden rounded-[2.5rem] bg-[#0b0b0b] text-white shadow-[0_30px_90px_rgba(11,11,11,0.2)]">
+    <section className="overflow-hidden rounded-2xl bg-[#0b0b0b] text-white shadow-[0_30px_90px_rgba(11,11,11,0.2)]">
       <div className="grid gap-0 lg:grid-cols-[1.08fr_.92fr]">
         <div className="flex flex-col">
           <div className="relative h-48 sm:h-56">
@@ -42,7 +42,7 @@ export function TourLanding({
               {highlights.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs uppercase tracking-[0.22em] text-white/65"
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs text-white/65"
                 >
                   {item}
                 </span>

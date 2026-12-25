@@ -60,7 +60,7 @@ export default function DestinationsPage() {
                 {destination.duration ? <span>Ideal duration: {destination.duration}</span> : null}
                 <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : "Price on request"}</span>
               </div>
-              <span className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#fcc000] px-5 text-sm font-semibold text-black transition group-hover:bg-[#ffda4d]">
+              <span className="site-button-primary mt-5">
                 Explore destination
               </span>
             </JourneyCard>

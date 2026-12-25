@@ -112,10 +112,10 @@ export default function HoneymoonPackagesPage() {
             ) : null}
             <div className="mt-5 flex items-end justify-between gap-4 border-t border-stone-300 pt-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-stone-500">From</p>
+                <p className="text-xs text-stone-500">From</p>
                 <p className="mt-1 text-xl font-semibold text-[#806000]">{item.price ?? "Contact us"}</p>
               </div>
-              <span className="text-sm font-bold uppercase tracking-[0.12em] text-stone-900 transition group-hover:text-[#806000]">
+              <span className="text-sm font-bold text-stone-900 transition group-hover:text-[#806000]">
                 View journey ↗
               </span>
             </div>

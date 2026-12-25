@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl, allTourRoutes, blogPosts, destinationGalleryRoutes, tourMenu } from "@/lib/site";
-import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
+import { absoluteUrl, allTourRoutes, blogPosts, destinationGalleryRoutes } from "@/lib/site";
 import { indexableFeaturedTourRoutePaths } from "@/lib/data/featured-tour-cards";
-import { umrahPackages } from "@/lib/data/umrah-packages";
+import { bahasaPageApproved, internationalPages, internationalPaths } from "@/lib/data/international";
+import { umrahTiers } from "@/lib/data/umrah-packages";
 import { exclusiveOffers, premiumDestinations, readyToBookDestinations } from "@/lib/data/premiumDestinations";
 import { tourPackages } from "@/lib/data/tour-packages";
 import { tourDiscoveryIdeas } from "@/lib/data/tour-discovery-ideas";
@@ -31,6 +31,9 @@ const routes = [...new Set([
   "/destinations",
   "/explore-pakistan",
   "/beyond-pakistan",
+  internationalPaths.en,
+  ...internationalPages.map((page) => `/international/${page.slug}`),
+  ...(bahasaPageApproved ? [internationalPaths.id] : []),
   "/gallery",
   "/hotels",
   "/honeymoon-packages",
@@ -43,14 +46,9 @@ const routes = [...new Set([
   "/tours/adventure",
   "/umrah-packages",
   "/umrah-packages/book",
-  ...umrahPackages.filter((pkg) => pkg.duration === 15).map((pkg) => `/umrah-packages/${pkg.id}`),
+  ...umrahTiers.map((tier) => `/umrah-packages/${tier.slug}`),
   ...packageRoutes,
-  ...allTourRoutes.filter((route) => {
-    if (route === "/tours/northern-tours/astor-valley-tour-packages") return false; // Empty and noindex.
-    if (!route.startsWith("/tours/southern-tours/")) return true;
-    const destination = tourMenu.find((group) => group.href === "/tours/southern-tours")?.items.find((item) => item.href === route)?.destinationSlug;
-    return Boolean(destination && getTourPackagesForDestination(destination).length > 0);
-  }),
+  ...allTourRoutes,
   ...northernAirTours.map((tour) => getNorthernAirTourPath(tour.id)),
   ...indexableFeaturedTourRoutePaths,
   ...destinationGalleryRoutes,

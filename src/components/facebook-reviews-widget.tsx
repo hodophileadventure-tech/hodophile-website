@@ -5,8 +5,8 @@ export function FacebookReviewsWidget() {
     "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FHodophileadventure&tabs=reviews&width=1000&height=650&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true";
 
   return (
-    <div className="mt-8 overflow-hidden rounded-[16px] border border-[#d8d2c7] bg-white/40 p-3 sm:p-4">
-      <div className="w-full overflow-hidden rounded-[12px] bg-white">
+    <div className="mt-8 overflow-hidden rounded-2xl border border-[#d8d2c7] bg-white/40 p-3 sm:p-4">
+      <div className="w-full overflow-hidden rounded-xl bg-white">
         <iframe
           src={facebookReviewUrl}
           width="100%"
