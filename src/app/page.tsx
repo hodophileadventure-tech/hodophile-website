@@ -140,6 +140,22 @@ export default function Home() {
             unoptimized
             className="absolute inset-0 object-cover"
           />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            poster={heroImage}
+            className="site-hero-video absolute inset-0 h-full w-full object-cover"
+          >
+            <source
+              src="/hero-video-opt.mp4"
+              type="video/mp4"
+              media="(prefers-reduced-motion: no-preference)"
+            />
+          </video>
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
         <div className="home-page-hero-content relative z-10 flex w-full items-end px-6 pb-10 pt-24 sm:pb-12 sm:pt-28 lg:px-16 lg:pb-14 lg:pt-32">
@@ -340,6 +356,7 @@ export default function Home() {
             <div className="flex max-h-[min(70vh,42rem)] items-center justify-center bg-black">
               <video
                 src="/travel-kit-opt.mp4"
+                autoPlay
                 muted
                 loop
                 playsInline

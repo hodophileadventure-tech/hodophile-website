@@ -45,6 +45,7 @@ export default function ToursPage() {
             className="absolute inset-0 -z-20 object-cover"
           />
           <video
+            autoPlay
             loop
             muted
             playsInline
