@@ -14,26 +14,28 @@ import { featuredTourCards } from "@/lib/data/featured-tour-cards";
 import { absoluteUrl, destinations } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Top Tour Operators in Karachi 2026 and 2027: Licensed Picks",
+  title: "Pakistan Tour Packages | Domestic Tours by Hodophile Adventures",
   description:
-    "Compare the top tour operators in Karachi for 2026 and 2027. See licences, northern tour packages, pricing factors, safety standards and how to book.",
+    "Explore Pakistan tour packages for Hunza, Skardu, Swat, Naran, Kashmir and family holidays. Book private and group tours with clear itineraries, hotels and transport.",
   keywords: [
-    "top tour operators in Karachi",
-    "best tour operator in Karachi",
-    "licensed tour operator Karachi",
-    "travel agency in Karachi",
+    "Pakistan tour packages",
+    "domestic Pakistan tours",
+    "Pakistan family tours",
+    "Hunza tour packages",
+    "Skardu tour packages",
+    "Swat tour packages",
+    "Naran Kaghan tours",
     "Karachi to Hunza tour",
     "Karachi to Skardu tour package",
     "northern Pakistan tours from Karachi",
-    "DTS licensed tour operator",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Top Tour Operators in Karachi 2026 and 2027",
+    title: "Pakistan Tour Packages | Domestic Tours by Hodophile Adventures",
     description:
-      "Compare licensed tour operators in Karachi, northern Pakistan packages, pricing factors and safety standards before you book.",
+      "Explore private and group Pakistan tours with clear itineraries, hotel options, transport, and local planning support.",
     url: absoluteUrl("/"),
   },
   verification: {

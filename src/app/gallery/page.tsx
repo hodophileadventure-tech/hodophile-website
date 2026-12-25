@@ -7,15 +7,11 @@ import { absoluteUrl } from "@/lib/site";
 
 const galleryImages = Array.from({ length: 136 }, (_, index) => {
   const photoNumber = String(index + 1).padStart(3, "0");
-  const destinations = ["Hunza", "Skardu", "Swat", "Kashmir", "Naran", "Astore", "Fairy Meadows", "Bhit Khori"];
-  const moments = ["Mountain landscape", "Valley viewpoint", "Journey moment", "Scenic stop", "Local culture", "Alpine road", "Overnight view", "Travel experience"];
-  const destination = destinations[index % destinations.length];
-  const moment = moments[index % moments.length];
 
   return {
     src: `/images/gallery/gallery-${photoNumber}.webp`,
-    alt: `${destination} — ${moment.toLowerCase()}`,
-    caption: `${destination} · ${moment}`,
+    alt: "Approved Hodophile Pakistan travel gallery photograph",
+    caption: "Hodophile approved travel moment",
   };
 });
 

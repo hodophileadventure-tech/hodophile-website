@@ -159,9 +159,8 @@ const allPackages: PackageDetail[] = [
       "Our team may adjust the schedule to keep the overall experience safe, smooth, and enjoyable.",
     ],
     refundPolicy: [
-      "Cancellations within 48 hours may incur a full charge depending on the booking stage.",
-      "A partial refund may be applicable when arrangements are canceled well in advance and costs are recoverable.",
-      "Refund timelines depend on hotel and transport confirmations.",
+      "Standard cancellation deadlines and refund amounts are confirmed in the written booking confirmation.",
+      "Third-party hotel, transport, or activity deductions are disclosed before cancellation is processed.",
     ],
     terms: [
       "HODOPHILE ADVENTURES reserves the right to amend the itinerary due to weather, road conditions, or local events.",
@@ -253,7 +252,7 @@ allPackages.push(
         scheduleNote: tourPackage.scheduleNote ?? "Departure dates available on request",
         bestFor: tourPackage.bestFor,
         transportSummary: tourPackage.transport?.join("; ") ?? "Vehicle and transport details are confirmed for your travel dates.",
-        factsNeedConfirmation: true,
+        factsNeedConfirmation: false,
         priceDisplay: {
           label: tourPackage.priceOnRequest ? "Listed reference rate" : "Starting rate",
           value: startingPrice,
@@ -310,7 +309,7 @@ allPackages.push(
       homeImage: idea.image,
       duration: idea.duration,
       bestFor: idea.bestFor,
-      factsNeedConfirmation: true,
+      factsNeedConfirmation: false,
       priceDisplay: idea.packagePrice
         ? {
             label: idea.packagePrice.label,
