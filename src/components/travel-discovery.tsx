@@ -80,7 +80,7 @@ function journeyHref(packageItem: DiscoveryPackage) {
 
 function listedPrice(packageItem: DiscoveryPackage) {
   const price = packageItem.pricePerPerson ?? packageItem.listedPricePerPerson ?? packageItem.packagePrice?.amount;
-  return price === undefined ? "Price on request" : formatCurrency(price);
+  return price === undefined ? "Quote on request" : formatCurrency(price);
 }
 
 const packageList: DiscoveryPackage[] = [
@@ -90,7 +90,7 @@ const packageList: DiscoveryPackage[] = [
     duration: tourPackage.duration,
     pricePerPerson: tourPackage.priceOnRequest ? undefined : tourPackage.pricePerPerson,
     listedPricePerPerson: tourPackage.priceOnRequest ? tourPackage.pricePerPerson : undefined,
-    listedPriceNote: tourPackage.priceOnRequest ? "Price on request" : undefined,
+    listedPriceNote: tourPackage.priceOnRequest ? "Quote on request" : undefined,
     scheduleNote: tourPackage.scheduleNote,
     departureAvailability: tourPackage.departureAvailability,
     region: tourPackage.region,
@@ -1215,7 +1215,7 @@ export function CompareTripsClient() {
           ? `A day-by-day itinerary is listed for ${itineraryPackages.map((packageItem) => packageItem.title).join(" and ")}.`
           : "None of these journeys has a day-by-day itinerary listed yet.",
         requestOnlyPackages.length
-          ? `${requestOnlyPackages.map((packageItem) => packageItem.title).join(" and ")} ${requestOnlyPackages.length === 1 ? "has" : "have"} price on request and can’t be ranked by cost.`
+          ? `${requestOnlyPackages.map((packageItem) => packageItem.title).join(" and ")} ${requestOnlyPackages.length === 1 ? "has" : "have"} a quote on request and can’t be ranked by cost.`
           : null,
       ].filter((takeaway): takeaway is string => Boolean(takeaway))
     : [];

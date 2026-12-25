@@ -30,11 +30,11 @@ export const visaOperatorList = "https://visa.nadra.gov.pk/list-of-tour-operator
 
 /** The same answers apply to every tour until fixed USD rates and dates are supplied. */
 export const internationalTourFacts = [
-  ["Price", "Quoted in US dollars for your dates, group size and hotel choice. Send the form and we will reply with a written price."],
-  ["Dates", "Private departures on the dates you choose, subject to road, flight and hotel availability."],
+  ["Price", "Quote on request, in US dollars. Send the form with your group size and hotel choice, and we will reply with a written price."],
+  ["Dates", "On request. Choose your own dates, and we will confirm road, flight and hotel availability."],
   ["What the quote lists", "Hotels, meals, vehicle, guide, entry tickets and domestic flights, each marked as included or not included."],
   ["Deposit", "Group trips need 50% in advance and private trips need 100%. The payment method and due date are in your quote."],
-  ["Refund", "Cancellation and refund terms are written in your booking confirmation. Read them before you pay."],
+  ["Refund", "Sent with your quote and written in your booking confirmation. Read them before you pay."],
   ["Airport pickup", "Send us your flight number. The pickup point, driver contact and any charge are confirmed in the quote."],
 ] as const;
 
@@ -86,7 +86,7 @@ export const internationalPages: InternationalPage[] = [
     ],
     faqs: [
       { question: "Can you guarantee cherry blossom?", answer: "No. Flowering depends on that year's weather. We lower the risk by visiting villages at different heights and keeping one day open." },
-      { question: "How much does the tour cost?", answer: "We quote in US dollars once we know your dates, group size and hotel level. Tell us these in the form and we will send a written price." },
+      { question: "How much does the tour cost?", answer: "Quote on request, in US dollars, once we know your dates, group size and hotel level. Tell us these in the form and we will send a written price." },
       { question: "Is the tour suitable for parents or grandparents?", answer: "Often, yes. Most stops are close to the road, but there are steps at both forts and long hours in the car. Tell us about any mobility or health concern first." },
       { question: "When should I book?", answer: "As early as you can. The season is short, and good rooms in Karimabad go first. Apply for your visa well before you travel." },
     ],

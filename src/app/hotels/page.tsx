@@ -122,7 +122,7 @@ export default function HotelsGalleryPage() {
                                     {priceLabel ? (
                                       <p className="mt-2 text-sm text-stone-600">{priceLabel}</p>
                                     ) : (
-                                      <p className="mt-2 text-sm text-stone-600">Price on request</p>
+                                      <p className="mt-2 text-sm text-stone-600">Quote on request</p>
                                     )}
                                   </div>
                                 </div>

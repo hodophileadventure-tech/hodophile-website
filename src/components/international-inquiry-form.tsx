@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 
 const labels = {
   en: {
-    heading: "Ask for a USD quote",
+    heading: "Quote on request",
     name: "Full name",
     country: "Country you live in",
     email: "Email",

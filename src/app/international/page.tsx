@@ -47,7 +47,7 @@ export default function InternationalPage() {
               Hodophile Adventures Pakistan is a licensed tour operator in Karachi. We plan private trips to Hunza, Skardu, Swat and the historic cities, with prices in US dollars and one team to answer your questions.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#inquiry" className="site-button-primary">Ask for a USD quote</a>
+              <a href="#inquiry" className="site-button-primary">Quote on request</a>
               <Link href="/international/pakistan-visa-guide" className="site-button-secondary">Visa guide</Link>
             </div>
             {bahasaPageApproved ? <Link href={internationalPaths.id} hrefLang="id" lang="id" className="site-text-link mt-5 inline-block">Baca dalam Bahasa Indonesia</Link> : null}

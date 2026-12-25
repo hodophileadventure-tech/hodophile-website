@@ -154,8 +154,8 @@ const allPackages: PackageDetail[] = [
         ],
       },
     ],
-    priceWithIslamabadStay: "Price on request",
-    priceWithoutIslamabadStay: "Price on request",
+    priceWithIslamabadStay: "Quote on request",
+    priceWithoutIslamabadStay: "Quote on request",
     tourNotes: [
       "The package is designed for a relaxed and scenic route with managed transfers and comfort-first pacing.",
       "Road and weather conditions in northern Pakistan may affect the exact timing of sightseeing stops.",
@@ -329,7 +329,7 @@ allPackages.push(
             }
           : {
               label: "Package rate",
-              value: "Price on request",
+              value: "Quote on request",
               note: "A specific rate is not listed for this journey. Request a quote for your dates and group size.",
             },
       summary: idea.description,

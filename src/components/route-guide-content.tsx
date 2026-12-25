@@ -38,7 +38,7 @@ export function RouteGuideContent({ guide, image, packages, groupLabel, groupHre
             <div><dt className="text-sm text-stone-600">Length</dt><dd className="font-semibold text-stone-950">{guide.duration}</dd></div>
             <div><dt className="text-sm text-stone-600">Best season</dt><dd className="font-semibold text-stone-950">{guide.season}</dd></div>
             <div><dt className="text-sm text-stone-600">Starts from</dt><dd className="font-semibold text-stone-950">{guide.start}</dd></div>
-            <div><dt className="text-sm text-stone-600">Price</dt><dd className="font-semibold text-stone-950">{main ? `From ${pkr(main.pricePerPerson)} per person` : "On request"}</dd></div>
+            <div><dt className="text-sm text-stone-600">Price</dt><dd className="font-semibold text-stone-950">{main ? `From ${pkr(main.pricePerPerson)} per person` : "Quote on request"}</dd></div>
           </dl>
           <div className="mt-6 flex flex-wrap gap-3">
             {main ? <Link href={getPackagePath(main.id)} className="site-button-primary">See the package</Link> : null}
@@ -79,7 +79,7 @@ export function RouteGuideContent({ guide, image, packages, groupLabel, groupHre
               ) : null}
             </>
           ) : (
-            <p className="mt-3 text-base text-stone-700">We price this trip on request. Send your dates and group size on WhatsApp, and you will get a written quote that lists what is included.</p>
+            <p className="mt-3 text-base text-stone-700">Quote on request. Send your dates and group size on WhatsApp, and you will get a written quote that lists what is included.</p>
           )}
           <p className="mt-4 text-base font-semibold text-stone-950">What changes the price</p>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-base text-stone-700">

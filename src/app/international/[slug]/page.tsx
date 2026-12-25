@@ -71,7 +71,7 @@ export default async function InternationalDetailPage({ params }: PageProps) {
             <h1>{page.title}</h1>
             <p className="mt-4 text-base text-stone-700">{page.intro}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#inquiry" className="site-button-primary">Ask for a USD quote</a>
+              <a href="#inquiry" className="site-button-primary">Quote on request</a>
               <a href={whatsappUrl(`Hi Hodophile Adventures Pakistan, I have a question about: ${page.title}.`)} target="_blank" rel="noopener noreferrer" className="site-button-secondary">WhatsApp us</a>
             </div>
           </div>

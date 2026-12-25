@@ -217,7 +217,7 @@ export const destinations: Destination[] = [
     description: "High-altitude valleys, Rama Meadows, lakes, and quiet offbeat routes.",
     season: "May to October",
     duration: "5 to 7 Days",
-    priceFrom: "Price on request",
+    priceFrom: "Quote on request",
   },
   {
     slug: "fairy-meadows",

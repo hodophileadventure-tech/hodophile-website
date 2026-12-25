@@ -593,7 +593,7 @@ April to June is fresh, with fruit blossom in April. July and August are warm, w
 
 ## What it costs
 
-There is no fixed Chitral package at the moment. The price depends on the vehicle, local jeeps to the Kalash valleys and your number of nights. Rooms cost more during Chilam Joshi. Send us your month and group size, and we will [prepare a route](/make-my-trip).
+Chitral trips are quote on request. The price depends on the vehicle, local jeeps to the Kalash valleys and your number of nights. Rooms cost more during Chilam Joshi. Send us your month and group size, and we will [prepare a route](/make-my-trip).
 
 If you have ten days, combine Chitral with [Swat](/blogs/swat-valley-travel-guide-2026-2027), which makes a good stop on the way.
 `,

@@ -1,6 +1,6 @@
 /**
  * Page content for tour and destination pages: plan, price notes, best season and questions.
- * Fixed prices come from tour-packages.ts. A route without a package there shows "On request".
+ * Fixed prices come from tour-packages.ts. A route without a package there shows "Quote on request".
  */
 export type RouteGuide = {
   title: string;
@@ -84,7 +84,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["May to September is mild while the rest of the south is hot, and the fruit harvest comes in late summer. December to February brings snow and freezing nights. It is beautiful, but roads and water pipes can both freeze."],
     goodToKnow: ["We check road and security conditions with local contacts before confirming dates, and we may postpone", "Foreign visitors need to check their government's advice and permission rules for Balochistan first", "Carry your CNIC and expect checkpoints", "Ziarat is high and dry, so bring lip balm, a jacket and water", "Junipers grow extremely slowly. Do not break branches or light fires under them"],
     faqs: [
-      { question: "How much does this trip cost?", answer: "There is no fixed package at the moment. Send your dates and group size, and we will give you a written price." },
+      { question: "How much does this trip cost?", answer: "This trip is quote on request. Send your dates and group size, and we will give you a written price." },
       { question: "Can we see Ziarat in one day from Quetta?", answer: "It is possible with an early start, but you spend much of the day driving. One night in Ziarat is far better." },
       { question: "Is the Residency open every day?", answer: "Opening times can change on public holidays and for official visits. We check before your trip." },
       { question: "Will we see snow?", answer: "Most likely in January and February, but no one can promise it." },
@@ -108,7 +108,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["The canyon is most comfortable in autumn and early spring. Winter nights are cold for camping. Avoid the monsoon and any week with rain in the hills, because water can rise in a narrow canyon very quickly."],
     goodToKnow: ["There is no mobile signal once you leave Khuzdar", "You need to walk on wet rock and through water, so wear shoes with a grip", "There is no shop, clinic or washroom at the canyon", "We check security and weather first and may postpone the trip", "It is not suitable for small children or anyone who needs quick medical access"],
     faqs: [
-      { question: "How much does this trip cost?", answer: "There is no fixed package at the moment. The price depends mostly on the number of jeeps. Send your group size for a written quote." },
+      { question: "How much does this trip cost?", answer: "This trip is quote on request. The price depends mostly on the number of jeeps. Send your group size for a written quote." },
       { question: "Do I need to know how to swim?", answer: "No, but tell the leader if you cannot. You can enjoy the canyon from the edges, and life jackets should be arranged in advance." },
       { question: "Can it be done in two days?", answer: "Some groups try. It means driving through the night, so we suggest three days." },
       { question: "Can my own 4x4 join?", answer: "Possibly. The track is hard on vehicles, so talk to us about clearance, tyres and recovery equipment first." },
@@ -133,7 +133,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["The sea is usually calm and clear in the cooler months. During the monsoon, roughly June to September, strong waves stop most boats. Even in season, the captain decides on the morning."],
     goodToKnow: ["Charna was declared a marine protected area in 2024, so do not touch or collect coral and shells", "Wear a life jacket all the time you are on the boat, even if you swim well", "Ask your doctor first if you are pregnant or have asthma, epilepsy or heart problems", "Take a seasickness tablet before the boat, not after you feel ill", "Bring a towel, dry clothes, sunscreen and water"],
     faqs: [
-      { question: "How much does this trip cost?", answer: "There is no fixed package at the moment. Tell us your date, group size and activities for a written price." },
+      { question: "How much does this trip cost?", answer: "This trip is quote on request. Tell us your date, group size and activities for a written price." },
       { question: "Can non-swimmers go?", answer: "Yes, with a life jacket and a guide close by. You can also stay on the boat." },
       { question: "What if the sea is rough?", answer: "The boat does not go. We will offer another date or the arrangement written in your booking." },
       { question: "Can women book a private boat?", answer: "Yes. Ask for a private boat, and tell us if you prefer a woman instructor so we can check availability." },
@@ -158,7 +158,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["Winter gives you clear skies and an easy walk. April and May are hot by late morning. Do not plan a swim in the monsoon months, when waves hit the rocks hard."],
     goodToKnow: ["There are no shops, washrooms or lifeguards at the cove", "Wear closed shoes for the walk and carry slippers for the sand", "Bring at least two litres of water for each person", "Respect the fishing village: ask before taking photos of people and dress modestly", "Take every bag and bottle back with you"],
     faqs: [
-      { question: "How much does this trip cost?", answer: "There is no fixed package at the moment. Send your date and group size, and we will reply with a written price." },
+      { question: "How much does this trip cost?", answer: "This trip is quote on request. Send your date and group size, and we will reply with a written price." },
       { question: "Is it good for small children?", answer: "Older children enjoy it. For toddlers, the walk, sun and lack of washrooms make a hut at Hawke's Bay easier." },
       { question: "Can we swim?", answer: "Only near the shore, when the leader says it is calm. There are rocks under the water." },
       { question: "Day trip or night camp?", answer: "Choose the day trip for swimming and photos. Choose the night camp for a bonfire and stars." },
@@ -183,7 +183,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["These are the best months for camping, with cool nights and dry air. October and March also work. Summer nights are humid, and we do not suggest camping here in the monsoon."],
     goodToKnow: ["Bring a warm layer, a torch and a power bank", "There are no washrooms, so ask us what we can set up for your group", "Mobile signal is weak", "Local permission for camping can change, and we check it before confirming", "Families and private groups can ask for a separate camp"],
     faqs: [
-      { question: "How much does camping cost?", answer: "There is no fixed package at the moment. Tell us your group size and food choice for a written price." },
+      { question: "How much does camping cost?", answer: "This trip is quote on request. Tell us your group size and food choice for a written price." },
       { question: "Is it safe at night?", answer: "Go with a team that knows the village and the tide. Stay near the camp and do not swim after dark." },
       { question: "Do you provide tents?", answer: "Tents can be included. Your quote lists the tents, bedding and how many people share." },
       { question: "Can a family have a private camp?", answer: "Yes, ask for a private booking. We keep it separate from other groups." },
@@ -212,7 +212,7 @@ export const tourRouteGuides: Record<string, RouteGuide> = {
     seasonText: ["June and July are the greenest months at Rama. May and October can be lovely, but expect cold nights and possible snow on high tracks. In winter the upper valley is mostly closed to visitors."],
     goodToKnow: ["Rama is at about 3,300 metres, so take the first day slowly", "Hotels are few, and hot water and electricity are not constant", "Minimerg needs separate permission, so tell us early if you want to add it", "Carry cash, because ATMs may not work", "Keep one spare day in case of a landslide"],
     faqs: [
-      { question: "How much does this trip cost?", answer: "There is no fixed Astore package at the moment. Send your dates and group size, and we will give you a written price." },
+      { question: "How much does this trip cost?", answer: "Astore trips are quote on request. Send your dates and group size, and we will give you a written price." },
       { question: "Can Astore be joined with Skardu?", answer: "Yes. In summer you can cross the Deosai Plains, usually from July to September. It needs a 4x4 and at least two more days." },
       { question: "Is Astore good for families?", answer: "Yes, for families used to long drives. With small children, stay at Rama and leave out the harder tracks." },
       { question: "How is it different from Fairy Meadows?", answer: "You can reach Rama by vehicle. Fairy Meadows needs a jeep and then a walk of several hours." },
@@ -245,7 +245,7 @@ export const destinationGuides: Record<string, { plan: { label: string; text: st
       { label: "Day 3", text: "Visit Tarishing, the village below the Rupal side of Nanga Parbat." },
       { label: "Day 4", text: "Return, or continue across Deosai to Skardu when the plains are open in summer." },
     ],
-    cost: "There is no fixed Astore price at the moment. The cost depends on the vehicle, the local jeeps for Rama Lake and Tarishing, the hotel and your group size. Send your dates for a written quote.",
+    cost: "Astore trips are quote on request. The cost depends on the vehicle, the local jeeps for Rama Lake and Tarishing, the hotel and your group size. Send your dates for a written quote.",
     season: "Go from June to September for open tracks and green meadows. May and October are quieter and colder. Heavy snow closes the upper valley in winter.",
     tips: ["Rama is at about 3,300 metres, so drink water and climb slowly", "Take cash, warm layers and basic medicine", "Rooms are simple, and hot water is not certain", "Ask early about permission if you want to visit Minimerg"],
     faqs: [

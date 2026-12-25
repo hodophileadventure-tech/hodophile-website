@@ -58,7 +58,7 @@ export default function DestinationsPage() {
               <p className="text-sm leading-7 text-stone-600">{destination.description}</p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-300 pt-4 text-sm text-stone-600">
                 {destination.duration ? <span>Ideal duration: {destination.duration}</span> : null}
-                <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : "Price on request"}</span>
+                <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : "Quote on request"}</span>
               </div>
               <span className="site-button-primary mt-5">
                 Explore destination
