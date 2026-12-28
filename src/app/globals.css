@@ -2740,3 +2740,9 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
     display: none;
   }
 }
+
+/* Larger than the other section headings, at the owner's request. */
+#winter-packages-heading {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.1;
+}

@@ -26,7 +26,7 @@ export function WinterPackagesSection() {
   return (
     <section id="winter-packages" aria-labelledby="winter-packages-heading" className="site-section-gap scroll-mt-24">
       <WinterScene>
-        <h2 id="winter-packages-heading">Our seasonal hot packages</h2>
+        <h2 id="winter-packages-heading">Our most in-demand seasonal packages</h2>
         <p className="mt-3 max-w-2xl text-base text-stone-700">
           Winter trips from Islamabad with breakfast and dinner included. Per person prices are for four sharing a room, without an Islamabad hotel stay.
         </p>
