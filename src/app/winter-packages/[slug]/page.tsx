@@ -65,36 +65,35 @@ export default async function WinterPackagePage({ params }: PageProps) {
         ]}
       />
 
-      <section className="site-full-bleed theme-preserve-dark text-white">
-        <WinterScene className="px-4 py-8 sm:px-6 lg:px-16 lg:py-14">
-          <div className="mx-auto grid max-w-[88rem] gap-7 lg:grid-cols-2 lg:items-center lg:gap-14">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+      <div className="mx-auto max-w-6xl pt-6">
+        <Link href="/#winter-packages" className="site-text-link text-sm">All winter packages</Link>
+
+        <section className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-12">
+          <WinterScene className="winter-scene-photo rounded-2xl">
+            <div data-snow className="relative aspect-[4/3] bg-stone-100">
               <Image src={item.image} alt={item.imageAlt} fill preload sizes="(max-width: 1024px) 100vw, 50vw" style={{ objectPosition: item.imagePosition }} className="object-cover" />
             </div>
-            <div className="pb-10 lg:pb-0">
-              <Link href="/#winter-packages" className="text-sm font-semibold text-white underline underline-offset-4">All winter packages</Link>
-              <h1 className="mt-3">{title}</h1>
-              <p className="mt-4 max-w-xl text-base text-white/85">{item.intro}</p>
-              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                <div>
-                  <dt className="text-sm text-white/80">Quad sharing</dt>
-                  <dd><span className="block text-2xl font-bold">{formatPkr(item.quadPerPerson)}</span><span className="text-sm text-white/80">per person</span></dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-white/80">Couple room</dt>
-                  <dd><span className="block text-2xl font-bold">{formatPkr(item.coupleTotal)}</span><span className="text-sm text-white/80">for two people</span></dd>
-                </div>
-              </dl>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={whatsappUrl(`Hi Hodophile, I am interested in the ${title} winter package. Please share available dates.`)} target="_blank" rel="noopener noreferrer" className="site-button-primary">Book on WhatsApp</a>
-                <Link href={contactHref} className="site-button-secondary">Send an inquiry</Link>
+          </WinterScene>
+          <div>
+            <h1>{title}</h1>
+            <p className="mt-4 text-base text-stone-700">{item.intro}</p>
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+              <div>
+                <dt className="text-sm text-stone-600">Quad sharing</dt>
+                <dd><span className="block text-2xl font-bold text-stone-950">{formatPkr(item.quadPerPerson)}</span><span className="text-sm text-stone-600">per person</span></dd>
               </div>
+              <div>
+                <dt className="text-sm text-stone-600">Couple room</dt>
+                <dd><span className="block text-2xl font-bold text-stone-950">{formatPkr(item.coupleTotal)}</span><span className="text-sm text-stone-600">for two people</span></dd>
+              </div>
+            </dl>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={whatsappUrl(`Hi Hodophile, I am interested in the ${title} winter package. Please share available dates.`)} target="_blank" rel="noopener noreferrer" className="site-button-primary">Book on WhatsApp</a>
+              <Link href={contactHref} className="site-button-secondary">Send an inquiry</Link>
             </div>
           </div>
-        </WinterScene>
-      </section>
+        </section>
 
-      <div className="mx-auto max-w-6xl">
         <div className="site-section-gap grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           <section>
             <h2>Day by day</h2>
@@ -102,7 +101,7 @@ export default async function WinterPackagePage({ params }: PageProps) {
             <ol className="mt-5 divide-y divide-stone-200 border-y border-stone-200">
               {item.itinerary.map((day, index) => (
                 <li key={day.title} className="grid gap-1 py-4 sm:grid-cols-[5rem_1fr] sm:gap-4">
-                  <span className="text-base font-bold text-[#2f5f86]">Day {index + 1}</span>
+                  <span className="text-base font-bold text-[#7a5a00]">Day {index + 1}</span>
                   <span>
                     <span className="block text-base font-bold text-stone-950">{day.title}</span>
                     <span className="block text-base text-stone-700">{day.text}</span>
@@ -121,7 +120,7 @@ export default async function WinterPackagePage({ params }: PageProps) {
               <h2 className="text-2xl">Not included</h2>
               <List items={notIncluded} />
             </section>
-            <section className="rounded-2xl border border-[#c9d8e4] p-5">
+            <section className="rounded-2xl border border-stone-200 bg-white p-5">
               <h2 className="text-2xl">Add a jeep ride</h2>
               <p className="mt-2 text-base text-stone-700">{formatPkr(winterJeepPerPerson)} per person, on a sharing basis. Tell us when you book.</p>
             </section>

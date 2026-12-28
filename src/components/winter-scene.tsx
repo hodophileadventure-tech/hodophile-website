@@ -6,7 +6,7 @@ type Flake = { x: number; y: number; r: number; speed: number; sway: number; pha
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-/** Snow falls only while the section is on screen, and visitors can stop it (WCAG 2.2.2). */
+/** Snow falls over photos marked data-snow, only while they are on screen, and visitors can stop it (WCAG 2.2.2). */
 export function WinterScene({ children, className = "" }: { children: ReactNode; className?: string }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -35,6 +35,7 @@ export function WinterScene({ children, className = "" }: { children: ReactNode;
     const context = canvas?.getContext("2d");
     if (!root || !canvas || !context || !inView || paused || window.matchMedia(reducedMotion).matches) return;
 
+    const photos = root.querySelectorAll("[data-snow]");
     let width = 0;
     let height = 0;
     let flakes: Flake[] = [];
@@ -53,7 +54,7 @@ export function WinterScene({ children, className = "" }: { children: ReactNode;
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      const count = Math.min(150, Math.round((width * height) / 9000));
+      const count = Math.min(260, Math.round((width * height) / 4500));
       flakes = Array.from({ length: count }, () => makeFlake(Math.random() * height));
     };
 
@@ -61,6 +62,15 @@ export function WinterScene({ children, className = "" }: { children: ReactNode;
       const seconds = Math.min((now - last) / 1000, 0.05);
       last = now;
       context.clearRect(0, 0, width, height);
+      // Keep the snow inside the photos so it never crosses the text.
+      const origin = canvas.getBoundingClientRect();
+      context.save();
+      context.beginPath();
+      for (const photo of photos) {
+        const box = photo.getBoundingClientRect();
+        context.rect(box.left - origin.left, box.top - origin.top, box.width, box.height);
+      }
+      context.clip();
       context.fillStyle = "#ffffff";
       for (const flake of flakes) {
         flake.y += flake.speed * seconds;
@@ -71,6 +81,7 @@ export function WinterScene({ children, className = "" }: { children: ReactNode;
         context.arc(flake.x + Math.sin(flake.phase) * flake.sway, flake.y, flake.r, 0, 6.2832);
         context.fill();
       }
+      context.restore();
       frame = requestAnimationFrame(draw);
     };
 
