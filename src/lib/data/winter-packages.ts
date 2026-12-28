@@ -110,13 +110,13 @@ export const winterPackages: WinterPackage[] = [
   },
   {
     slug: "skardu-6-days",
-    name: "Skardu",
+    name: "Skardu Valley",
     days: 6,
     quadPerPerson: 32000,
     coupleTotal: 75000,
     image: "/images/northern-air-tours/skardu-5-days.webp?v=2",
     imageAlt: "A dark blue lake with snowy banks below a white peak near Skardu",
-    description: "6 days Skardu winter tour package by road from Islamabad with Shangrila, Kachura and Shigar. Quad sharing PKR 32,000 per person, couple PKR 75,000, breakfast and dinner included.",
+    description: "6 days Skardu Valley winter tour package by road from Islamabad with Shangrila, Kachura and Shigar. Quad sharing PKR 32,000 per person, couple PKR 75,000, breakfast and dinner included.",
     intro: "Cold blue lakes, a high desert that can turn white, and Shigar's old fort, with two full days in the valley.",
     stops: ["Chilas", "Shangrila", "Upper Kachura Lake", "Manthoka Waterfall", "Shigar", "Sarfaranga"],
     itinerary: [
