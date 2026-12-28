@@ -9,6 +9,7 @@ import { tourPackages } from "@/lib/data/tour-packages";
 import { tourDiscoveryIdeas } from "@/lib/data/tour-discovery-ideas";
 import { getPackagePath, getTitleDayCount } from "@/lib/data/package-routes";
 import { additionalHoneymoonPackages } from "@/lib/data/additional-honeymoon-packages";
+import { getWinterPackagePath, winterPackages } from "@/lib/data/winter-packages";
 import { getNorthernAirTourPath, northernAirTours } from "@/lib/data/northern-air-tours";
 
 const packageRoutes = [
@@ -48,6 +49,7 @@ const routes = [...new Set([
   "/umrah-packages/book",
   ...umrahTiers.map((tier) => `/umrah-packages/${tier.slug}`),
   ...packageRoutes,
+  ...winterPackages.map((item) => getWinterPackagePath(item.slug)),
   ...allTourRoutes,
   ...northernAirTours.map((tour) => getNorthernAirTourPath(tour.id)),
   ...indexableFeaturedTourRoutePaths,

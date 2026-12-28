@@ -9,6 +9,7 @@ import { HomeQuickLeadForm } from "@/components/home-quick-lead";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
 import { TestimonialsCarousel } from "@/components/testimonials-carousel";
+import { WinterPackagesSection } from "@/components/winter-packages-section";
 import { getPackagePath } from "@/lib/data/package-routes";
 import { testimonials } from "@/lib/data/testimonials";
 import { getTourPackageById, type TourPackage } from "@/lib/data/tour-packages";
@@ -174,6 +175,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WinterPackagesSection />
 
       <section id="packages" className="site-section-gap scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-3">

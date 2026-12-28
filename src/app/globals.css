@@ -2680,3 +2680,70 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
+
+/* Winter packages: a cold night band with falling snow and snow settling on the cards. */
+.winter-scene {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #14263a 0%, #24425d 100%);
+}
+
+.winter-scene :is(h1, h2) {
+  color: #ffffff;
+}
+
+.winter-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.winter-snow-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  color: #ffffff;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.winter-card-cap {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1.75rem;
+  transform-origin: top;
+  transition: transform 2.6s var(--ease-smooth) 0.7s;
+}
+
+.winter-card {
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+}
+
+.winter-scene[data-winter="waiting"] .winter-card {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+
+.winter-scene[data-winter="waiting"] .winter-card-cap {
+  transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-card,
+  .winter-card-cap {
+    transition: none;
+  }
+
+  .winter-snow,
+  .winter-snow-toggle {
+    display: none;
+  }
+}
