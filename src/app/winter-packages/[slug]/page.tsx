@@ -69,7 +69,7 @@ export default async function WinterPackagePage({ params }: PageProps) {
         <WinterScene className="px-4 py-8 sm:px-6 lg:px-16 lg:py-14">
           <div className="mx-auto grid max-w-[88rem] gap-7 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image src={item.image} alt={item.imageAlt} fill preload sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={item.image} alt={item.imageAlt} fill preload sizes="(max-width: 1024px) 100vw, 50vw" style={{ objectPosition: item.imagePosition }} className="object-cover" />
             </div>
             <div className="pb-10 lg:pb-0">
               <Link href="/#winter-packages" className="text-sm font-semibold text-white underline underline-offset-4">All winter packages</Link>

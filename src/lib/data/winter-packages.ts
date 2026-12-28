@@ -8,6 +8,8 @@ export type WinterPackage = {
   coupleTotal: number;
   image: string;
   imageAlt: string;
+  /** CSS object-position, for tall photos whose subject is not in the middle. */
+  imagePosition?: string;
   description: string;
   intro: string;
   stops: string[];
@@ -124,8 +126,9 @@ export const winterPackages: WinterPackage[] = [
     days: 8,
     quadPerPerson: 42000,
     coupleTotal: 90000,
-    image: "/images/package-cards/skardu-deosai-naran-karachi.webp?v=2",
-    imageAlt: "An old hilltop fort in front of snow-covered peaks",
+    image: "/images/winter-packages/hunza-skardu.webp",
+    imageAlt: "An ice hockey match on a frozen rink in a snowy valley below a mountain",
+    imagePosition: "50% 75%",
     description: "8 days Hunza and Skardu winter tour package by road from Islamabad. Quad sharing PKR 42,000 per person, couple PKR 90,000, breakfast and dinner included.",
     intro: "The two big valleys of Gilgit-Baltistan in one trip, with time for the forts, the lakes and the cold desert.",
     stops: ["Chilas", "Karimabad", "Attabad Lake", "Skardu", "Shigar"],

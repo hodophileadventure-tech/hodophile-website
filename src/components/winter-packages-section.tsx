@@ -18,7 +18,7 @@ function WinterCard({ item, index }: { item: WinterPackage; index: number }) {
     <li className="winter-card" style={{ transitionDelay: `${(index % 3) * 110}ms` }}>
       <Link href={getWinterPackagePath(item.slug)} className="group relative flex h-full overflow-hidden rounded-2xl bg-white text-stone-950 sm:flex-col">
         <span className="relative block w-32 shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-full">
-          <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 640px) 128px, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+          <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 640px) 128px, (max-width: 1024px) 50vw, 33vw" style={{ objectPosition: item.imagePosition }} className="object-cover" />
           <SnowCap />
         </span>
         <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
