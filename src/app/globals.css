@@ -2743,6 +2743,6 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
 
 /* Larger than the other section headings, at the owner's request. */
 #winter-packages-heading {
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
   line-height: 1.1;
 }

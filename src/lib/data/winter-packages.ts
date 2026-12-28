@@ -24,20 +24,20 @@ export const winterJeepPerPerson = 2500;
 export const winterJeepMaxPeople = 7;
 
 /**
- * Day plans follow the company's own itineraries: the 3-day Swat, 3-day Kashmir, 7-day Swat, Kashmir and Shogran
+ * Day plans follow the company's own itineraries: the 3-day Swat, 7-day Swat, Kashmir and Shogran
  * and 6-day Skardu plans in additional-honeymoon-packages.ts, and the 8-day Hunza, Skardu and Basho plan in
- * tour-packages.ts. Babusar, Naran, Deosai and Basho days are left out because of winter closures or jeep access.
+ * tour-packages.ts. 3-day Kashmir follows the plan in app/packages/[slug]/page.tsx. Babusar, Naran, Deosai and Basho days are left out because of winter closures or jeep access.
  */
 export const winterPackages: WinterPackage[] = [
   {
     slug: "swat-3-days",
-    name: "Swat",
+    name: "Swat Kalam Malam Jabba",
     days: 3,
     quadPerPerson: 17000,
     coupleTotal: 40000,
     image: "/images/destinations/swat-unsplash.webp?v=2",
     imageAlt: "Snow-covered pine trees along a white forest road in Swat",
-    description: "3 days Swat winter tour package from Islamabad with Kalam and Malam Jabba. Quad sharing PKR 17,000 per person, couple PKR 40,000, breakfast and dinner included.",
+    description: "3 days Swat, Kalam and Malam Jabba winter tour package from Islamabad. Quad sharing PKR 17,000 per person, couple PKR 40,000, breakfast and dinner included.",
     intro: "A short snow trip to Kalam and Malam Jabba, the two places in Swat most people visit in winter.",
     stops: ["Malam Jabba", "Fizagat", "Bahrain", "Ushu Forest", "Kalam"],
     itinerary: [
@@ -49,21 +49,21 @@ export const winterPackages: WinterPackage[] = [
   },
   {
     slug: "kashmir-3-days",
-    name: "Kashmir",
+    name: "Kashmir Arangkel",
     days: 3,
     quadPerPerson: 17000,
     coupleTotal: 40000,
     image: "/images/explore-cards/kashmir.webp",
     imageAlt: "Wooden houses in deep snow below a mountain ridge in Kashmir",
-    description: "3 days Kashmir winter tour package from Islamabad to Keran and Neelum Valley. Quad sharing PKR 17,000 per person, couple PKR 40,000, breakfast and dinner included.",
-    intro: "Three days along the Neelum River, staying at Keran and going as far up the valley as the winter road allows.",
-    stops: ["Dhani Waterfall", "Kundal Shahi", "Keran", "Sharda", "Kutton Waterfall"],
+    description: "3 days Kashmir and Arangkel winter tour package from Islamabad. Quad sharing PKR 17,000 per person, couple PKR 40,000, breakfast and dinner included.",
+    intro: "Three days along the Neelum River, staying at Keran, with a day for the hill village of Arangkel.",
+    stops: ["Dhani Waterfall", "Keran", "Kel", "Arangkel", "Kutton Waterfall"],
     itinerary: [
-      { title: "Islamabad to Keran", text: "Leave Islamabad early for Muzaffarabad and the Neelum Valley. Stop at Dhani Waterfall and Kundal Shahi, then walk by the Neelum River at Keran. Night in Keran." },
-      { title: "Upper Neelum and Sharda", text: "See the valley from Upper Neelum after breakfast, then continue to Sharda village and its historic site if the road is open. Night in Keran." },
-      { title: "Keran to Islamabad", text: "Check out after breakfast and visit Kutton Waterfall. Drive back through Muzaffarabad for drop-off in Islamabad." },
+      { title: "Islamabad to Keran", text: "Leave Islamabad early, with breakfast on the way. Stop at Kashmir Waterfall, Dhani Waterfall, the Neelum Jhelum project and the Chilana viewpoint. Night in Keran or Upper Neelum." },
+      { title: "Kel and Arangkel", text: "Leave early for Kel and take the short Doli lift. Walk 30 to 45 minutes up to Arangkel if the trail is open, spend time in the village, then return to Keran for the night." },
+      { title: "Keran to Islamabad", text: "Check out after breakfast and stop at Kutton Waterfall on the way. Drop-off in Islamabad." },
     ],
-    roadNote: "Upper Neelum, Kel and Arang Kel are often closed by snow in winter. We go only as far as the local road is open that day.",
+    roadNote: "Snow often closes the road to Kel and the trail to Arangkel in winter. If either is closed, we spend the day at Upper Neelum and as far towards Sharda as the road is open.",
   },
   {
     slug: "swat-shogran-kashmir-7-days",
@@ -89,14 +89,14 @@ export const winterPackages: WinterPackage[] = [
   },
   {
     slug: "hunza-5-days",
-    name: "Hunza",
+    name: "Hunza Valley",
     days: 5,
     quadPerPerson: 28000,
     coupleTotal: 65000,
     image: "/images/winter-packages/hunza.webp",
     imageAlt: "A partly frozen blue lake between snow-covered mountains",
     imagePosition: "50% 58%",
-    description: "5 days Hunza winter tour package by road from Islamabad with Karimabad, Attabad Lake and Passu. Quad sharing PKR 28,000 per person, couple PKR 65,000, breakfast and dinner included.",
+    description: "5 days Hunza Valley winter tour package by road from Islamabad with Karimabad, Attabad Lake and Passu. Quad sharing PKR 28,000 per person, couple PKR 65,000, breakfast and dinner included.",
     intro: "Quiet villages, old forts and clear views of the peaks, reached by the Karakoram Highway.",
     stops: ["Chilas", "Rakaposhi viewpoint", "Karimabad", "Attabad Lake", "Passu"],
     itinerary: [
