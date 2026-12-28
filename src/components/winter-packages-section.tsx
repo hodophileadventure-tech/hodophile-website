@@ -7,15 +7,15 @@ import { formatPkr, getWinterPackagePath, winterJeepPerPerson, winterPackages, t
 function WinterCard({ item, index }: { item: WinterPackage; index: number }) {
   return (
     <li className="winter-card" style={{ transitionDelay: `${(index % 3) * 110}ms` }}>
-      <Link href={getWinterPackagePath(item.slug)} className="group flex h-full gap-4 overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-stone-400 sm:flex-col sm:gap-0">
+      <Link href={getWinterPackagePath(item.slug)} className="group flex h-full overflow-hidden rounded-2xl border border-[#fcc000] bg-[#fcc000] transition hover:border-stone-950 sm:flex-col">
         <span data-snow className="relative block w-32 shrink-0 overflow-hidden bg-stone-100 sm:aspect-[4/3] sm:w-full">
           <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 640px) 128px, (max-width: 1024px) 50vw, 33vw" style={{ objectPosition: item.imagePosition }} className="object-cover" />
         </span>
-        <span className="flex min-w-0 flex-1 flex-col py-4 pr-4 sm:p-5">
-          <span className="text-sm text-stone-600">{item.days} Days / {item.days - 1} Nights</span>
+        <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+          <span className="text-sm text-stone-950">{item.days} Days / {item.days - 1} Nights</span>
           <span className="mt-1 text-base font-bold leading-snug text-stone-950 group-hover:underline sm:text-xl">{item.name}</span>
-          <span className="mt-2 text-base font-semibold text-stone-950">{formatPkr(item.quadPerPerson)}<span className="text-sm font-normal text-stone-600"> per person</span></span>
-          <span className="text-base font-semibold text-stone-950">{formatPkr(item.coupleTotal)}<span className="text-sm font-normal text-stone-600"> per couple</span></span>
+          <span className="mt-2 text-base font-semibold text-stone-950">{formatPkr(item.quadPerPerson)}<span className="text-sm font-normal text-stone-950"> per person</span></span>
+          <span className="text-base font-semibold text-stone-950">{formatPkr(item.coupleTotal)}<span className="text-sm font-normal text-stone-950"> per couple</span></span>
         </span>
       </Link>
     </li>
