@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
 import { WinterScene } from "@/components/winter-scene";
-import { formatPkr, getWinterPackage, getWinterPackagePath, winterJeepPerPerson, winterPackages } from "@/lib/data/winter-packages";
+import { formatPkr, getWinterPackage, getWinterPackagePath, winterJeepMaxPeople, winterJeepPerPerson, winterPackages } from "@/lib/data/winter-packages";
 import { breadcrumbData, tripSchema } from "@/lib/seo/breadcrumbs";
 import { defaultSocialImage, metaDescription, pageTitle } from "@/lib/seo/page-metadata";
 import { absoluteUrl, whatsappUrl } from "@/lib/site";
@@ -122,7 +122,7 @@ export default async function WinterPackagePage({ params }: PageProps) {
             </section>
             <section className="rounded-2xl border border-stone-200 bg-white p-5">
               <h2 className="text-2xl">Add a jeep ride</h2>
-              <p className="mt-2 text-base text-stone-700">{formatPkr(winterJeepPerPerson)} per person, on a sharing basis. Tell us when you book.</p>
+              <p className="mt-2 text-base text-stone-700">{formatPkr(winterJeepPerPerson)} per person, on a sharing basis. Maximum {winterJeepMaxPeople} people in one jeep. Tell us when you book.</p>
             </section>
           </div>
         </div>

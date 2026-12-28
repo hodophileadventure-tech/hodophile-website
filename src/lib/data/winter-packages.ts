@@ -20,6 +20,9 @@ export type WinterPackage = {
 /** Optional jeep ride, PKR per person on a sharing basis. The listed prices do not include it. */
 export const winterJeepPerPerson = 2500;
 
+/** Most people who share one jeep. */
+export const winterJeepMaxPeople = 7;
+
 /**
  * Day plans follow the company's own itineraries: the 3-day Swat, 3-day Kashmir, 7-day Swat, Kashmir and Shogran
  * and 6-day Skardu plans in additional-honeymoon-packages.ts, and the 8-day Hunza, Skardu and Basho plan in

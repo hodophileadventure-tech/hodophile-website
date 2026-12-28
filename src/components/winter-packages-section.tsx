@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { WinterScene } from "@/components/winter-scene";
-import { formatPkr, getWinterPackagePath, winterJeepPerPerson, winterPackages, type WinterPackage } from "@/lib/data/winter-packages";
+import { formatPkr, getWinterPackagePath, winterJeepMaxPeople, winterJeepPerPerson, winterPackages, type WinterPackage } from "@/lib/data/winter-packages";
 
 function WinterCard({ item, index }: { item: WinterPackage; index: number }) {
   return (
@@ -34,7 +34,7 @@ export function WinterPackagesSection() {
           {winterPackages.map((item, index) => <WinterCard key={item.slug} item={item} index={index} />)}
         </ul>
         <p className="mt-5 pr-28 text-base text-stone-700">
-          Jeep rides are not included. Add one for {formatPkr(winterJeepPerPerson)} per person, on a sharing basis.
+          Jeep rides are not included. Add one for {formatPkr(winterJeepPerPerson)} per person on a sharing basis, maximum {winterJeepMaxPeople} people in one jeep.
         </p>
       </WinterScene>
     </section>
