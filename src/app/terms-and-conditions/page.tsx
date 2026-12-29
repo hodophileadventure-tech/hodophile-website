@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   },
 };
 
+/** Splits a heading in two so the first half can be yellow and the second half black. */
+function splitHeading(title: string) {
+  const words = title.split(" ");
+  let middle = Math.ceil(words.length / 2);
+  if (words[middle] === "&") middle += 1;
+  return [words.slice(0, middle).join(" "), words.slice(middle).join(" ")];
+}
+
 function ContentsList() {
   return (
     <ol className="space-y-1">
@@ -60,9 +68,11 @@ export default function TermsAndConditionsPage() {
 
         <div>
           <p className="text-sm text-stone-600">Last updated {termsUpdatedOn}</p>
-          {termsSections.map((section) => (
+          {termsSections.map((section) => {
+            const [firstHalf, secondHalf] = splitHeading(section.title);
+            return (
             <section key={section.number} id={`section-${section.number}`} className="scroll-mt-24 border-b border-stone-200 py-7 last:border-b-0">
-              <h2 className="!text-2xl"><span className="text-[#7a5a00]">{section.number}.</span> {section.title}</h2>
+              <h2 className="!text-2xl !text-black"><span className="terms-heading-yellow">{section.number}. {firstHalf}</span> {secondHalf}</h2>
               <div className="mt-4 space-y-3">
                 {section.clauses.map((clause) => (
                   <div key={clause.id ?? clause.text} className={clause.id ? "grid grid-cols-[3.25rem_minmax(0,1fr)] text-base text-stone-700" : "text-base text-stone-700"}>
@@ -79,7 +89,8 @@ export default function TermsAndConditionsPage() {
                 ))}
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       </div>
     </PageShell>

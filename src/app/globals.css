@@ -2746,3 +2746,8 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
   font-size: clamp(1.75rem, 3.4vw, 2.75rem);
   line-height: 1.1;
 }
+
+/* Terms page headings: brand yellow, exempt from the darker text yellow used elsewhere. */
+.terms-heading-yellow {
+  color: #fcc000;
+}
