@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
+import { TermsLinkCard } from "@/components/terms-link-card";
 import { breadcrumbData, tripSchema } from "@/lib/seo/breadcrumbs";
 import { absoluteUrl } from "@/lib/site";
 import { featuredTourRoutePaths, getFeaturedTourBySlug } from "@/lib/data/featured-tour-cards";
@@ -286,6 +287,10 @@ export default async function FeaturedTourPage({ params }: FeaturedTourPageProps
                   </ul>
                 </details>
               ) : null}
+            </div>
+
+            <div className="mt-4">
+              <TermsLinkCard />
             </div>
 
             {tour.detailSections?.length ? (

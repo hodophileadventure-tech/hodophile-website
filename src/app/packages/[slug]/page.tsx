@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/page-shell";
+import { TermsLinkCard } from "@/components/terms-link-card";
 import { PackagePromoCode } from "@/components/package-promo-code";
 import { absoluteUrl, whatsappUrl } from "@/lib/site";
 import { buildPageSchema } from "@/lib/seo/structured-data";
@@ -63,8 +64,6 @@ type PackageDetail = {
     solo: number;
   };
   tourNotes: string[];
-  refundPolicy: string[];
-  terms: string[];
   travelerInstruction: string[];
   childPolicy: string[];
   meals?: { breakfast: string; dinner: string };
@@ -160,15 +159,6 @@ const allPackages: PackageDetail[] = [
       "The package is designed for a relaxed and scenic route with managed transfers and comfort-first pacing.",
       "Road and weather conditions in northern Pakistan may affect the exact timing of sightseeing stops.",
       "Our team may adjust the schedule to keep the overall experience safe, smooth, and enjoyable.",
-    ],
-    refundPolicy: [
-      "Standard cancellation deadlines and refund amounts are confirmed in the written booking confirmation.",
-      "Third-party hotel, transport, or activity deductions are disclosed before cancellation is processed.",
-    ],
-    terms: [
-      "HODOPHILE ADVENTURES reserves the right to amend the itinerary due to weather, road conditions, or local events.",
-      "Travelers are responsible for personal belongings, behavior, and compliance with local rules and safety instructions.",
-      "Management is not responsible for losses caused by natural conditions, landslides, or force majeure events.",
     ],
     travelerInstruction: [
       "Carry comfortable clothing and a light jacket for mountain evenings.",
@@ -293,8 +283,6 @@ allPackages.push(
         sharingPrices: tourPackage.sharingPrices,
         sharingPricesWithoutIslamabadStay: tourPackage.sharingPricesWithoutIslamabadStay,
         tourNotes: tourPackage.notes ?? [],
-        refundPolicy: ["The applicable refund terms are shared with your confirmed itinerary and booking before payment."],
-        terms: ["Routes and stop access may change with weather, road conditions, local guidance, or permissions."],
         travelerInstruction: ["Share your dates, group size, and preferred room configuration so the team can confirm the itinerary and current rate."],
         childPolicy: [],
       };
@@ -358,8 +346,6 @@ allPackages.push(
       priceWithIslamabadStay: "Confirm configuration",
       priceWithoutIslamabadStay: "Confirm configuration",
       tourNotes: idea.notes ?? [],
-      refundPolicy: ["The applicable refund terms are shared with your confirmed itinerary and booking before payment."],
-      terms: ["Routes and stop access may change with weather, road conditions, local guidance, or permissions."],
       travelerInstruction: ["Share your dates, group size, and preferred room configuration so the team can confirm the itinerary and current rate."],
       childPolicy: [],
     })),
@@ -870,33 +856,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
                 </details>
               ) : null}
 
-              {pkg.refundPolicy?.length ? (
-                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                  <summary className="cursor-pointer list-none text-lg font-semibold text-stone-900 before:content-['▶'] before:mr-3 before:inline-block before:text-[#0b0b0b]">Refund Policy</summary>
-                  <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
-                    {pkg.refundPolicy.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#fcc000]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
-
-              {pkg.terms?.length ? (
-                <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                  <summary className="cursor-pointer list-none text-lg font-semibold text-stone-900 before:content-['▶'] before:mr-3 before:inline-block before:text-[#0b0b0b]">Terms & Conditions</summary>
-                  <ul className="mt-4 space-y-3 text-sm leading-7 text-stone-600">
-                    {pkg.terms.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#fcc000]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
+              <TermsLinkCard />
 
               {pkg.travelerInstruction?.length ? (
                 <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">

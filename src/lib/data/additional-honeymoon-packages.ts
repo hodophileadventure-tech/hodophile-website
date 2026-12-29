@@ -43,7 +43,7 @@ const sharedExcluded = [
 
 const sharedBookingPolicy = [
   "For private honeymoon trips, 100% advance payment confirms the booking.",
-  "No standard cancellation deadline or refund percentage is currently published; cancellation terms are confirmed in the written quotation.",
+  "Cancellations and refunds follow our Terms & Conditions and the schedule given with your booking.",
   "Hotels, transport, and activities remain subject to availability at confirmation.",
   "Package tier, room category, and final route are confirmed in the quotation.",
 ];
