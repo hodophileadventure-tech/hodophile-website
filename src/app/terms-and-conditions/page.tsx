@@ -1,55 +1,39 @@
 import type { Metadata } from "next";
-import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
+import { termsSections, termsUpdatedOn } from "@/lib/data/terms";
+import { defaultSocialImage, pageTitle as brandedTitle } from "@/lib/seo/page-metadata";
 import { absoluteUrl } from "@/lib/site";
 
-const terms = [
-  {
-    title: "Booking requests and confirmation",
-    body: "A website inquiry or WhatsApp conversation is a request, not a confirmed reservation. A booking is confirmed only after Hodophile provides written confirmation of the itinerary, travel dates, traveler details, included services, total price, payment schedule, and any required advance, and the stated payment is received.",
-  },
-  {
-    title: "Prices, inclusions, and payment",
-    body: "Prices depend on the confirmed route, travel dates, group size, room-sharing arrangement, transport, and selected services. Payment is accepted by bank transfer to Hodophile's company account. Private trips require 100% advance, while group trips require 50% advance. The written quotation should state the advance amount, payment due dates, what is included and excluded, optional costs, and the price validity period before payment. A service not listed as included should be treated as excluded unless confirmed in writing.",
-  },
-  {
-    title: "Changes and travel conditions",
-    body: "Tell us promptly about requested changes to dates, traveler details, rooming, or itinerary. Changes are subject to availability and may change the price. Weather, road closures, safety advice, local restrictions, or supplier operations can require itinerary or accommodation changes; we will communicate material changes and work to arrange a reasonable alternative where available.",
-  },
-  {
-    title: "Cancellations and refunds",
-    body: "Standard cancellation deadlines and refund amounts are not currently set. Before paying, review the cancellation and refund schedule in your written quotation or package confirmation. The applicable terms depend on the trip and third-party services such as hotels and transport tickets. Any non-refundable charges, supplier deductions, cancellation deadlines, and refund method must be disclosed in that booking document. Contact us in writing to request a cancellation; a conversation alone does not cancel a reservation.",
-  },
-  {
-    title: "Traveler responsibilities",
-    body: "Travelers are responsible for providing accurate names and contact details, arriving at the stated departure point on time, carrying required identification, and following reasonable safety instructions from the tour manager and local authorities. Tell us before confirmation about accessibility, medical, dietary, or other needs that may affect arrangements.",
-  },
-  {
-    title: "Third-party services and force majeure",
-    body: "Hotels, transport operators, airlines, and activity providers may apply their own terms. We will share relevant provider conditions when they affect your booking. We are not responsible for delays or service interruptions outside our reasonable control, including severe weather, road closures, government restrictions, natural events, or other force majeure conditions; remedies depend on the affected services and the written booking terms.",
-  },
-  {
-    title: "Questions and disputes",
-    body: "Raise booking questions or service concerns with Hodophile as soon as possible so we can review them while trip records are available. The written quotation and confirmation are the reference for route-specific arrangements. These general terms do not replace any more specific terms provided and accepted for an individual package.",
-  },
-];
+const description = "Booking, payment, cancellation, refund, safety and travel terms for all Hodophile Adventures tours in Pakistan.";
 
 export const metadata: Metadata = {
   title: brandedTitle("Terms & Conditions"),
-  description:
-    "Booking, payment, change, cancellation, and traveler terms for Hodophile Pakistan tours.",
-  alternates: {
-    canonical: "/terms-and-conditions",
-  },
+  description,
+  alternates: { canonical: "/terms-and-conditions" },
   openGraph: {
     title: "Terms & Conditions",
-    description: "Booking, payment, change, cancellation, and traveler terms for Hodophile Pakistan tours.",
+    description,
     url: absoluteUrl("/terms-and-conditions"),
     images: [defaultSocialImage],
   },
 };
+
+function ContentsList() {
+  return (
+    <ol className="space-y-1">
+      {termsSections.map((section) => (
+        <li key={section.number}>
+          <a href={`#section-${section.number}`} className="grid grid-cols-[1.75rem_1fr] rounded-lg px-2 py-1.5 text-sm leading-6 text-stone-700 hover:bg-[#fcc000]/15 hover:text-stone-950">
+            <span className="font-semibold text-[#7a5a00]">{section.number}</span>
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function TermsAndConditionsPage() {
   return (
@@ -57,21 +41,47 @@ export default function TermsAndConditionsPage() {
       <PageHeroImage
         image="/images/package-cards/images__editorial__editorial-7.webp"
         imageAlt="Mountain road and clouds"
-        eyebrow="Terms & Conditions"
-        title="Booking terms that keep the trip process clear and predictable."
-        description="Review how tour requests become bookings, what your written quotation should confirm, and how changes and cancellations are handled. Package-specific terms are provided before payment."
+        eyebrow="Client Travel, Booking & Service Agreement"
+        title="General Terms & Conditions"
+        description="Please read these terms before you book. They apply to all Hodophile Adventures tours and trips."
       />
 
-      <p className="mt-6 text-sm text-stone-600">Effective from 24 December 2026.</p>
+      <div className="site-section-gap mx-auto grid max-w-6xl gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14">
+        <nav aria-label="Terms sections" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
+          <details className="rounded-2xl border border-stone-200 bg-white p-4 lg:hidden">
+            <summary className="cursor-pointer text-base font-semibold text-stone-950">All {termsSections.length} sections</summary>
+            <div className="mt-3"><ContentsList /></div>
+          </details>
+          <div className="hidden lg:block">
+            <p className="px-2 text-base font-bold text-stone-950">Sections</p>
+            <div className="mt-2"><ContentsList /></div>
+          </div>
+        </nav>
 
-      <section className="site-section-gap grid gap-6 md:grid-cols-2">
-        {terms.map((term) => (
-          <article key={term.title} className="rounded-2xl border border-black/10 bg-white/80 p-6 backdrop-blur">
-            <h2 className="text-2xl font-semibold">{term.title}</h2>
-            <p className="mt-3 text-sm leading-7 text-stone-600">{term.body}</p>
-          </article>
-        ))}
-      </section>
+        <div>
+          <p className="text-sm text-stone-600">Last updated {termsUpdatedOn}</p>
+          {termsSections.map((section) => (
+            <section key={section.number} id={`section-${section.number}`} className="scroll-mt-24 border-b border-stone-200 py-7 last:border-b-0">
+              <h2 className="!text-2xl"><span className="text-[#7a5a00]">{section.number}.</span> {section.title}</h2>
+              <div className="mt-4 space-y-3">
+                {section.clauses.map((clause) => (
+                  <div key={clause.id ?? clause.text} className={clause.id ? "grid grid-cols-[3.25rem_minmax(0,1fr)] text-base text-stone-700" : "text-base text-stone-700"}>
+                    {clause.id ? <span className="font-semibold text-stone-950">{clause.id}</span> : null}
+                    <div>
+                      <p>{clause.text}</p>
+                      {clause.items ? (
+                        <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-[#fcc000]">
+                          {clause.items.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </PageShell>
   );
 }
