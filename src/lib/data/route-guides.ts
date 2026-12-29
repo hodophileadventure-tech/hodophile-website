@@ -253,20 +253,6 @@ export const destinationGuides: Record<string, { plan: { label: string; text: st
       { question: "Can I see Nanga Parbat from Astore?", answer: "Yes, on a clear day. The views are best from the upper meadows and near Tarishing." },
     ],
   },
-  khaplu: {
-    plan: [
-      { label: "Day 1", text: "Drive from Skardu along the Shyok River, about two and a half to three hours. See Khaplu Palace in the evening light." },
-      { label: "Day 2", text: "Walk up to Chaqchan Mosque, one of the oldest in Baltistan, and through the lanes of the old town." },
-      { label: "Day 3", text: "Take a side trip towards Hushe or Machulu for views of Masherbrum, or spend a slow day by the river." },
-    ],
-    cost: "Khaplu is part of our longer Skardu route, and the package on this page shows its starting price. A night in the restored palace costs more than a guesthouse. Tell us which you prefer when you ask for a quote.",
-    season: "April has apricot blossom. June to September is warm and best for Hushe. October has yellow poplars and quiet hotels. Winter is very cold, and some places close.",
-    tips: ["Stay at least one night, as a day trip from Skardu feels rushed", "Dress modestly near mosques and khanqahs", "Carry your CNIC or passport for checkpoints", "Foreign visitors should ask about permission before going beyond the main town"],
-    faqs: [
-      { question: "How far is Khaplu from Skardu?", answer: "It is about 100 km. Allow around three hours with photo stops." },
-      { question: "Can we stay inside Khaplu Palace?", answer: "Part of the palace is a hotel. Rooms are few, so ask early and we will check for your dates." },
-    ],
-  },
   ormara: {
     plan: [
       { label: "Saturday", text: "Meet in Karachi at 8:00 AM, stop at Winder and arrive around 5:00 PM. Spend the evening on the beach with a bonfire." },

@@ -81,10 +81,10 @@ const karachiTours: HomeTour[] = [
 ];
 
 const homeDestinations = [
-  { name: "Hunza", href: "/tours/northern-tours/hunza-valley-tour-packages", image: "/images/destinations/hunza-home-lake.webp", season: "May to October" },
-  { name: "Skardu", href: "/tours/northern-tours/skardu-valley-tour-packages", image: "/images/package-cards/skardu-home-card.webp?v=2", season: "April to October" },
-  { name: "Swat", href: "/tours/northern-tours/swat-valley-tour-packages", image: "/images/destinations/featured-kalam-malam-jabba.webp", season: "April to November" },
-  { name: "Naran", href: "/tours/northern-tours/naran-valley-tour-packages", image: "/images/package-cards/images__destinations__naran-unsplash.webp?v=2", season: "May to September" },
+  { name: "Hunza Valley", href: "/tours/northern-tours/hunza-valley-tour-packages", image: "/images/destinations/hunza-home-lake.webp", season: "May to October" },
+  { name: "Skardu Valley", href: "/tours/northern-tours/skardu-valley-tour-packages", image: "/images/package-cards/skardu-home-card.webp?v=2", season: "April to October" },
+  { name: "Swat Valley", href: "/tours/northern-tours/swat-valley-tour-packages", image: "/images/destinations/featured-kalam-malam-jabba.webp", season: "April to November" },
+  { name: "Naran Valley", href: "/tours/northern-tours/naran-valley-tour-packages", image: "/images/package-cards/images__destinations__naran-unsplash.webp?v=2", season: "May to September" },
 ];
 
 const reasons = [
@@ -201,7 +201,7 @@ export default function Home() {
           {homeDestinations.map((destination) => (
             <Link key={destination.name} href={destination.href} className="group block">
               <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100">
-                <Image src={destination.image} alt={`${destination.name} valley`} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                <Image src={destination.image} alt={destination.name} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
               </span>
               <span className="mt-3 block text-xl font-bold text-stone-950 group-hover:underline">{destination.name}</span>
               <span className="block text-sm text-stone-600">Best {destination.season}</span>

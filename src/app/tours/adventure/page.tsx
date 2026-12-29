@@ -8,14 +8,14 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: brandedTitle("Adventure Tours in Pakistan"),
   description:
-    "Explore Karakoram climbing expeditions and mountain trekking itineraries to K2 Base Camp and Nanga Parbat Base Camp.",
+    "Explore Karakoram climbing expeditions and mountain trekking itineraries to K2 Base Camp, Nanga Parbat Base Camp and Haramosh Valley.",
   alternates: {
     canonical: "/tours/adventure",
   },
   openGraph: {
     title: "Adventure Tours in Pakistan",
     description:
-      "Explore Karakoram climbing expeditions and mountain trekking itineraries to K2 Base Camp and Nanga Parbat Base Camp.",
+      "Explore Karakoram climbing expeditions and mountain trekking itineraries to K2 Base Camp, Nanga Parbat Base Camp and Haramosh Valley.",
     url: absoluteUrl("/tours/adventure"),
     images: [defaultSocialImage],
   },

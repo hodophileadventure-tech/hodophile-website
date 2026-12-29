@@ -160,13 +160,15 @@ export const destinationTourPageRedirects = {
   moola: "/tours/southern-tours/moola-chotok-packages",
 } as const;
 
-export const destinationGallerySlugs = ["hunza", "skardu", "astore", "naran", "kashmir", "swat", "khaplu", "shogran", "ormara"];
+export const destinationGallerySlugs = ["hunza", "skardu", "astore", "naran", "kashmir", "swat", "shogran", "ormara", "nathia-gali", "mushkpuri-top", "chitral", "kumrat"];
 export const destinationGalleryRoutes = destinationGallerySlugs.map((slug) => `/destinations/${slug}`);
 
 export type Destination = {
   slug: string;
   name: string;
   image: string;
+  /** Shown when the photo is not of this exact place. Remove it once a real photo is added. */
+  imageNote?: string;
   description: string;
   season: string;
   duration?: string;
@@ -176,7 +178,7 @@ export type Destination = {
 export const destinations: Destination[] = [
   {
     slug: "hunza",
-    name: "Hunza",
+    name: "Hunza Valley",
     image: "/images/package-cards/images__destinations__hunza-unsplash.webp?v=2",
     description: "Terraced valleys, dramatic peaks, and heritage villages for scenic slow travel.",
     season: "May to October",
@@ -185,7 +187,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "skardu",
-    name: "Skardu",
+    name: "Skardu Valley",
     image: "/images/package-cards/images__destinations__skardu-unsplash.webp?v=2",
     description: "Alpine lakes, forts, and cinematic mountain routes for immersive northern tours.",
     season: "April to October",
@@ -194,7 +196,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "naran",
-    name: "Naran",
+    name: "Naran Valley",
     image: "/images/package-cards/images__destinations__naran-unsplash.webp?v=2",
     description: "River valleys, emerald meadows, and summer road journeys with crisp mountain air.",
     season: "May to September",
@@ -203,7 +205,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "swat",
-    name: "Swat",
+    name: "Swat Valley",
     image: "/images/package-cards/images__destinations__swat-unsplash.webp?v=2",
     description: "Pine landscapes and calm valleys tailored for family and group travelers.",
     season: "April to November",
@@ -239,7 +241,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kashmir",
-    name: "Kashmir",
+    name: "Kashmir Valley",
     image: "/images/package-cards/destination-kashmir-valley-discovery.webp?v=2",
     description: "Soft green hills and elegant getaways designed for couples and private groups.",
     season: "All Year",
@@ -247,17 +249,8 @@ export const destinations: Destination[] = [
     priceFrom: "From PKR 82,000",
   },
   {
-    slug: "khaplu",
-    name: "Khaplu",
-    image: "/images/destinations/khaplu-palace.webp?v=2",
-    description: "A quiet Baltistan valley of historic forts, wide mountain views, and peaceful cultural routes.",
-    season: "May to October",
-    duration: "7 Days",
-    priceFrom: "From PKR 90,000",
-  },
-  {
     slug: "shogran",
-    name: "Shogran",
+    name: "Shogran Valley",
     image: "/images/destinations/shogran-siri-paye.webp",
     description: "A cool forested hill retreat with meadow views and an easy escape into the Kaghan Valley.",
     season: "May to October",
@@ -266,12 +259,50 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ormara",
-    name: "Ormara",
+    name: "Ormara Beach",
     image: "/images/destinations/ormara-beach-camping.webp",
     description: "A relaxed Makran coast escape for beachside camping, open sea views, and slow weekend travel.",
     season: "October to March",
     duration: "2 Days / 1 Night",
     priceFrom: "From PKR 13,500",
+  },
+  {
+    slug: "nathia-gali",
+    name: "Nathia Gali",
+    image: "/images/package-cards/destination-nathia-gali-blog.webp?v=2",
+    description: "A cool pine-forest hill town in the Galiyat, with easy walks and a short drive from Islamabad.",
+    season: "All year",
+    duration: "2 to 3 Days",
+    priceFrom: "Quote on request",
+  },
+  {
+    slug: "mushkpuri-top",
+    name: "Mushkpuri Top",
+    image: "/images/nathia-ready.webp",
+    description: "A popular hill climb above Dunga Gali, near Nathia Gali, with open meadows and wide views at about 2,800 metres.",
+    season: "April to October",
+    duration: "Half day",
+    priceFrom: "Quote on request",
+  },
+  {
+    slug: "chitral",
+    name: "Chitral Valley",
+    image: "/images/editorial/editorial-3.webp",
+    imageNote: "General photo of northern Pakistan",
+    description: "Long green valleys, a riverside fort and the Kalash villages, reached through the Lowari Tunnel.",
+    season: "May to October",
+    duration: "6 Days",
+    priceFrom: "Quote on request",
+  },
+  {
+    slug: "kumrat",
+    name: "Kumrat Valley",
+    image: "/images/tour-packages/22.webp",
+    imageNote: "General photo of northern Pakistan",
+    description: "Deep pine forest beside the Panjkora River in Upper Dir, with waterfalls and the meadows of Jahaz Banda nearby.",
+    season: "May to September",
+    duration: "4 to 5 Days",
+    priceFrom: "Quote on request",
   },
 ];
 

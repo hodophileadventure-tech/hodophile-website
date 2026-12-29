@@ -10,7 +10,7 @@ import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
 export const metadata: Metadata = {
   title: brandedTitle("Pakistan Travel Destinations"),
   description:
-    "Explore popular domestic destinations in Pakistan including Hunza, Skardu, Murree, Swat, and Naran Kaghan.",
+    "Explore destinations in Pakistan including Hunza, Skardu, Swat, Naran, Kashmir, Nathia Gali, Chitral and Kumrat.",
   alternates: {
     canonical: "/destinations",
   },
@@ -48,7 +48,8 @@ export default function DestinationsPage() {
               key={destination.name}
               href={`/destinations/${destination.slug}`}
               image={destination.image}
-              imageAlt={destination.name}
+              imageAlt={destination.imageNote ?? destination.name}
+              imageCaption={destination.imageNote}
               imageSizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
               imageHeight="aspect-[16/10]"
               eyebrow={`Best time to visit · ${destination.season}`}

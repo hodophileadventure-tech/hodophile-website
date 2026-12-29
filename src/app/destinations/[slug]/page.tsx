@@ -18,7 +18,7 @@ type DestinationPageProps = {
 
 const destinationGalleries = {
   hunza: {
-    name: "Hunza",
+    name: "Hunza Valley",
     description: "Terraced valleys, dramatic peaks, and scenic stays. Experience the magic of Hunza's alpine beauty.",
     images: [
       { src: "/images/package-cards/images__destinations__hunza.avif?v=2", alt: "Hunza Valley" },
@@ -44,7 +44,7 @@ const destinationGalleries = {
     ],
   },
   skardu: {
-    name: "Skardu",
+    name: "Skardu Valley",
     description: "Lakes, forts, and wide alpine views. A premium destination for northern adventures.",
     images: [
       { src: "/images/package-cards/destination-skardu-mountains-detail.webp?v=2", alt: "Skardu" },
@@ -71,7 +71,7 @@ const destinationGalleries = {
     ],
   },
   naran: {
-    name: "Naran",
+    name: "Naran Valley",
     description: "Road trips, river views, and summer escapes. Perfect for families and groups.",
     images: [
       { src: "/images/package-cards/images__destinations__naran.webp", alt: "Naran" },
@@ -97,7 +97,7 @@ const destinationGalleries = {
     ],
   },
   kashmir: {
-    name: "Kashmir",
+    name: "Kashmir Valley",
     description: "Soft valleys, clean air, and scenic routes. A calm getaway in nature.",
     images: [
       { src: "/images/package-cards/destination-kashmir-valley-detail.webp?v=2", alt: "Kashmir" },
@@ -122,7 +122,7 @@ const destinationGalleries = {
     ],
   },
   swat: {
-    name: "Swat",
+    name: "Swat Valley",
     description: "Green hills and peaceful routes. A classic domestic Pakistan tour.",
     images: [
       { src: "/images/package-cards/destination-swat-valley-detail.webp?v=2", alt: "Swat" },
@@ -145,29 +145,6 @@ const destinationGalleries = {
     faq: [
       { question: "Is Swat suitable for a first trip?", answer: "Yes. It is a reliable choice for travelers who want a scenic domestic route without needing extreme mountain logistics." },
       { question: "What is the ideal travel season?", answer: "Spring to early autumn generally offers the most comfortable weather and smooth valley travel." },
-    ],
-  },
-  khaplu: {
-    name: "Khaplu",
-    description: "A quiet Baltistan valley of historic forts, wide mountain views, and peaceful cultural routes.",
-    images: [{ src: "/images/destinations/khaplu-palace.webp?v=2", alt: "Khaplu Palace beneath the mountains" }],
-    highlights: ["Khaplu Palace", "Baltistan culture", "Mountain views", "Quiet routes"],
-    journeyStyle: "A calmer Baltistan route for travelers who prefer low-noise, heritage-filled mountain travel.",
-    bestSeason: "May to October",
-    idealDuration: "5 to 7 days",
-    bestFor: "Slow travelers, cultural explorers, and premium route planners",
-    tripHighlights: [
-      "Historic setting with strong cultural depth",
-      "Longer valley views and low-traffic mountain days",
-      "A better fit for travelers seeking calm, not constant movement",
-    ],
-    routeSuggestions: [
-      { journeyId: "skardu-khaplu-deosai-basho-air-7-days", meta: "Heritage + glacial route" },
-      { title: "Skardu Valley Tour Packages", href: "/tours/northern-tours/skardu-valley-tour-packages", meta: "Region-level journey" },
-    ],
-    faq: [
-      { question: "Why travel to Khaplu?", answer: "It offers a quieter, more culturally rich mountain experience than the more famous high-volume stops." },
-      { question: "Is it ideal for a premium trip?", answer: "Yes, especially when travelers want a slower and more refined Baltistan route." },
     ],
   },
   astore: {
@@ -197,7 +174,7 @@ const destinationGalleries = {
     ],
   },
   shogran: {
-    name: "Shogran",
+    name: "Shogran Valley",
     description: "A cool forested hill retreat with meadow views and an easy escape into the Kaghan Valley.",
     images: [{ src: "/images/destinations/shogran-siri-paye.webp", alt: "Siri Paye meadows in Shogran" }],
     highlights: ["Forest trails", "Siri Paye", "Meadow views", "Kaghan Valley"],
@@ -220,7 +197,7 @@ const destinationGalleries = {
     ],
   },
   ormara: {
-    name: "Ormara",
+    name: "Ormara Beach",
     description: "A relaxed Makran coast escape for beachside camping, open sea views, and slow weekend travel.",
     images: [{ src: "/images/destinations/ormara-beach-camping.webp", alt: "Beachside camping under a starry sky in Ormara" }],
     highlights: ["Beach camping", "Makran coast", "Sea views", "Weekend escape"],
@@ -286,6 +263,98 @@ const destinationGalleries = {
     faq: [
       { question: "Is Minimerg ideal for every traveler?", answer: "Not necessarily. It is better for travelers who want a more remote and less polished route than the larger northern destinations." },
       { question: "How should it be planned?", answer: "Use extra buffer days and keep the daily route realistic so the trip remains scenic and restful." },
+    ],
+  },
+  "nathia-gali": {
+    name: "Nathia Gali",
+    description: "A cool pine-forest hill town in the Galiyat, with easy walks and a short drive from Islamabad.",
+    images: [{ src: "/images/package-cards/destination-nathia-gali-blog.webp?v=2", alt: "Pine-covered hills around Nathia Gali" }],
+    highlights: ["Pine forests", "Pipeline Track", "Cool weather", "Winter snow"],
+    journeyStyle: "A relaxed hill stay with forest walks and short drives.",
+    bestSeason: "All year, with snow in winter",
+    idealDuration: "2 to 3 days",
+    bestFor: "Families, couples and weekend travellers",
+    tripHighlights: [
+      "Walk the almost level Pipeline Track from Dunga Gali to Ayubia",
+      "Enjoy the forest, viewpoints and cooler air",
+      "Add the climb to Mushkpuri Top for a wide view",
+    ],
+    routeSuggestions: [
+      { title: "3 Days Nathia Gali", href: "/packages/3-days-nathia-gali", meta: "Ready-made short trip" },
+      { title: "Mushkpuri Top", href: "/destinations/mushkpuri-top", meta: "Half-day climb nearby" },
+    ],
+    faq: [
+      { question: "How many days do I need in Nathia Gali?", answer: "Two to three days are enough for the town, the Pipeline Track and one longer walk." },
+      { question: "Does it snow in Nathia Gali?", answer: "Yes, usually between December and February. Roads can close for some hours, so check conditions before you leave." },
+    ],
+  },
+  "mushkpuri-top": {
+    name: "Mushkpuri Top",
+    description: "A popular hill climb above Dunga Gali, near Nathia Gali, with open meadows and wide views at about 2,800 metres.",
+    images: [{ src: "/images/nathia-ready.webp", alt: "Pine trees and snow on a ridge near Nathia Gali" }],
+    highlights: ["Forest trail", "Summit meadows", "Wide views", "Near Nathia Gali"],
+    journeyStyle: "A half-day walk, easy to add to a Nathia Gali stay.",
+    bestSeason: "April to October",
+    idealDuration: "Half a day, or 2 days with Nathia Gali",
+    bestFor: "Walkers, friends and active families",
+    tripHighlights: [
+      "Climb through pine forest from Dunga Gali or Nathia Gali",
+      "Reach open meadows with views over the Galiyat",
+      "Return the same day to your hotel in Nathia Gali",
+    ],
+    routeSuggestions: [
+      { title: "Nathia Gali", href: "/destinations/nathia-gali", meta: "The best base for this walk" },
+      { title: "Plan a custom Galiyat trip", href: "/make-my-trip", meta: "Choose your dates and hotel" },
+    ],
+    faq: [
+      { question: "How long does the climb take?", answer: "Allow two to three hours up at an easy pace, and less time coming down. Carry water, as you may not find any on the trail." },
+      { question: "Can I climb Mushkpuri in winter?", answer: "Snow can cover the trail in winter. Go only with a guide, good shoes and clear weather." },
+    ],
+  },
+  chitral: {
+    name: "Chitral Valley",
+    description: "Long green valleys, a riverside fort and the Kalash villages, reached through the Lowari Tunnel.",
+    images: [{ src: "/images/editorial/editorial-3.webp", alt: "A wide river valley in northern Pakistan" }],
+    highlights: ["Chitral Fort", "Shahi Mosque", "Kalash valleys", "Garam Chashma"],
+    journeyStyle: "A slower cultural trip with long road days.",
+    bestSeason: "May to October",
+    idealDuration: "6 days from Islamabad",
+    bestFor: "Culture lovers, photographers and repeat visitors to the north",
+    tripHighlights: [
+      "See the fort, Shahi Mosque and bazaar in Chitral town",
+      "Stay in the Kalash valleys and visit respectfully",
+      "Go to Garam Chashma or the Chitral Gol viewpoint",
+    ],
+    routeSuggestions: [
+      { title: "Chitral and the Kalash valleys: a six-day guide", href: "/blogs/chitral-itinerary-for-culture-and-valleys", meta: "Read the full route" },
+      { title: "Plan a custom Chitral trip", href: "/make-my-trip", meta: "Quote on request" },
+    ],
+    faq: [
+      { question: "How long is the drive from Islamabad?", answer: "It normally takes 9 to 11 hours through the Lowari Tunnel. Snow can slow traffic in winter." },
+      { question: "Do foreign visitors need to register?", answer: "Yes, foreign visitors register with the police in Chitral. Rules change, so ask us before you fix your dates." },
+    ],
+  },
+  kumrat: {
+    name: "Kumrat Valley",
+    description: "Deep pine forest beside the Panjkora River in Upper Dir, with waterfalls and the meadows of Jahaz Banda nearby.",
+    images: [{ src: "/images/tour-packages/22.webp", alt: "A forest river in northern Pakistan" }],
+    highlights: ["Pine forest", "Panjkora River", "Waterfalls", "Jahaz Banda"],
+    journeyStyle: "A simple nature trip with jeep tracks, camps and basic hotels.",
+    bestSeason: "May to September",
+    idealDuration: "4 to 5 days",
+    bestFor: "Friends, campers and nature lovers",
+    tripHighlights: [
+      "Drive to Thal, then go by jeep into the forest",
+      "Spend time by the river and the waterfalls",
+      "Add a trek to Jahaz Banda, or on to Katora Lake",
+    ],
+    routeSuggestions: [
+      { title: "Plan a custom Kumrat trip", href: "/make-my-trip", meta: "Quote on request" },
+      { title: "Swat Valley", href: "/destinations/swat", meta: "Another green valley to compare" },
+    ],
+    faq: [
+      { question: "Do I need a jeep for Kumrat?", answer: "Yes. A normal car can reach Thal in good conditions, but the track into the forest needs a 4x4." },
+      { question: "How do I reach Jahaz Banda?", answer: "Take a jeep from Thal towards Takki Banda, then walk about two to three hours up to the meadows." },
     ],
   },
 };

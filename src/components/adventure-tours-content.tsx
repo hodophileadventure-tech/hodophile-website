@@ -14,6 +14,8 @@ type AdventureTour = {
   duration: string;
   price: string;
   image?: string;
+  /** Shown when the photo is not of this exact place. Remove it once a real photo is added. */
+  imageNote?: string;
   altitude?: string;
   grade?: string;
   itinerary: AdventureItineraryDay[];
@@ -198,6 +200,27 @@ const trekkingTours: AdventureTour[] = [
     ],
   },
   {
+    title: "Haramosh Valley Trek",
+    summary:
+      "An eight-day trip from Islamabad to Haramosh Valley, walking through Iskere to Kutwal Lake below the Haramosh peaks.",
+    duration: "8 days",
+    price: "Price on request",
+    image: "/images/tour-packages/01.webp",
+    imageNote: "General photo of northern Pakistan",
+    altitude: "About 3,260m at Kutwal Lake",
+    grade: "Trekking",
+    itinerary: [
+      { day: "Day 1", plan: "Drive from Islamabad to Chilas on the Karakoram Highway. Overnight in Chilas." },
+      { day: "Day 2", plan: "Drive to Sassi on the Gilgit–Skardu road, then take a local jeep to Dassu village. Overnight camp." },
+      { day: "Day 3", plan: "Trek from Dassu to Iskere and camp." },
+      { day: "Day 4", plan: "Trek from Iskere to Kutwal village and Kutwal Lake. Camp near the lake." },
+      { day: "Day 5", plan: "Free day around the lake, the meadows and the glacier views." },
+      { day: "Day 6", plan: "Trek back through Iskere to Dassu." },
+      { day: "Day 7", plan: "Take the jeep down to Sassi and drive to Chilas for the night." },
+      { day: "Day 8", plan: "Drive back to Islamabad." },
+    ],
+  },
+  {
     title: "K2 Base Camp Trek 2027",
     summary:
       "A 20-day Karakoram trek from Islamabad and Skardu across the Baltoro Glacier to Concordia, Broad Peak Base Camp, and K2 Base Camp.",
@@ -345,7 +368,8 @@ function TourCard({ tour }: { tour: AdventureTour }) {
   return (
     <JourneyCard
       image={tour.image}
-      imageAlt={`${tour.title} mountain view`}
+      imageAlt={tour.imageNote ?? `${tour.title} mountain view`}
+      imageCaption={tour.imageNote}
       imageSizes="(max-width: 1024px) 100vw, 50vw"
       imageHeight="aspect-[16/10]"
       eyebrow={tour.duration}
@@ -356,7 +380,7 @@ function TourCard({ tour }: { tour: AdventureTour }) {
     >
       <p className="theme-preserve-dark inline-flex items-baseline gap-2 rounded-lg bg-[#11110f] px-3 py-2 text-[#FCC000]">
         <span className="text-xl font-bold">{tour.price}</span>
-        <span className="text-sm font-semibold">per person</span>
+        {tour.price.startsWith("$") ? <span className="text-sm font-semibold">per person</span> : null}
       </p>
       <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-stone-600">{tour.summary}</p>
       <details className="group mt-5 border-t border-stone-300 pt-4">

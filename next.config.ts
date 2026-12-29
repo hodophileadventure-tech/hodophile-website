@@ -232,6 +232,11 @@ const nextConfig: NextConfig = {
         destination: "/umrah-packages/:tier",
         permanent: true,
       },
+      {
+        source: "/destinations/khaplu",
+        destination: "/destinations/skardu",
+        permanent: true,
+      },
       ...packageRouteRedirects,
     ];
   },

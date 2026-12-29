@@ -7,7 +7,7 @@ import { whatsappUrl } from "@/lib/site";
 
 const destinationTiles = [
   {
-    name: "Hunza",
+    name: "Hunza Valley",
     description: "Towering peaks, apricot valleys, and storied mountain roads.",
     image: "/images/explore-cards/hunza-unsplash.webp",
     href: "/destinations/hunza",
@@ -16,7 +16,7 @@ const destinationTiles = [
     accent: "A timeless mountain escape",
   },
   {
-    name: "Skardu",
+    name: "Skardu Valley",
     description: "Lakes, forts, and dramatic glacial scenery in Baltistan.",
     image: "/images/explore-cards/skardu-unsplash.webp",
     href: "/destinations/skardu",
@@ -34,7 +34,7 @@ const destinationTiles = [
     accent: "A quiet, cinematic stay",
   },
   {
-    name: "Kashmir",
+    name: "Kashmir Valley",
     description: "Soft valleys, heritage, and slow days designed for couples and families.",
     image: "/images/explore-cards/kashmir.webp",
     href: "/destinations/kashmir",
@@ -43,7 +43,7 @@ const destinationTiles = [
     accent: "Gentle landscapes and warm hospitality",
   },
   {
-    name: "Swat & Kalam",
+    name: "Swat Valley",
     description: "Green valleys, pine-lined routes, and restorative mountain air.",
     image: "/images/explore-cards/swat-kalam.webp",
     href: "/destinations/swat",
