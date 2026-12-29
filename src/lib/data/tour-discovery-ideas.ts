@@ -511,7 +511,6 @@ export const tourDiscoveryIdeas: TourDiscoveryIdea[] = [
     routeHighlights: ["Ayun Fort Inn garden", "Water channel walk", "Kalash Museum", "Chitral bazaar"],
     bestFor: "Couples who want a slow trip",
     pace: "Relaxed",
-    packagePrice: { amount: 170000, label: "Couple package" },
     includes: ["Transport and fuel from Islamabad", "4 nights in a hotel", "Breakfast for two", "4x4 for the Kalash Valley", "Local guide in the Kalash Valley", "Bumburet museum tickets"],
     excludes: ["Anything not listed as included"],
     itinerary: [
@@ -536,16 +535,6 @@ export const tourDiscoveryIdeas: TourDiscoveryIdea[] = [
     routeHighlights: ["Chilam Joshi festival", "Bumburet and Rumbur", "Royal mosque and Chitral Fort"],
     bestFor: "Culture lovers and photographers",
     pace: "Moderate",
-    packagePrice: { amount: 190000, label: "Couple package" },
-    pricingGroups: [
-      {
-        title: "Couple package",
-        rows: [
-          { label: "From Islamabad", price: "PKR 190,000 per couple" },
-          { label: "From Lahore", price: "PKR 230,000 per couple" },
-        ],
-      },
-    ],
     includes: ["4 nights in hotels", "Breakfast", "4x4 jeep for the Kalash Valley", "Entry tickets", "Visit to a local home"],
     excludes: ["Anything not listed as included"],
     notes: ["The tour runs in the second week of May each year. Ask before you photograph people, and follow the advice of your local guide."],
@@ -571,22 +560,9 @@ export const tourDiscoveryIdeas: TourDiscoveryIdea[] = [
     routeHighlights: ["Uchal festival", "Bumburet and Rumbur", "Nagar Fort", "Swat Museum"],
     bestFor: "International visitors and small groups",
     pace: "Moderate",
-    listedRate: "From $800 per person",
-    pricingGroups: [
-      {
-        title: "Per person, by departure",
-        rows: [
-          { label: "From Lahore", price: "$800 per person" },
-          { label: "From Islamabad", price: "$900 per person" },
-          { label: "From Karachi", price: "$1,000 per person" },
-          { label: "From outside Pakistan", price: "$1,100 per person" },
-        ],
-        note: "At least 4 people are needed. Ask us whether flights are part of your rate.",
-      },
-    ],
     includes: ["8 nights in hotels", "Breakfast", "4x4 in the remote valleys", "Local guide in the Kalash Valley", "Islamabad airport transfers"],
     excludes: ["Anything not listed as included"],
-    notes: ["The 2027 tour is planned around the festival on 20 to 23 August 2027."],
+    notes: ["At least 4 people are needed.", "The 2027 tour is planned around the festival on 20 to 23 August 2027."],
     itinerary: [
       { day: "Day 1", title: "Arrive in Islamabad", description: "We meet you at the airport and take you to your hotel. Later, see Faisal Mosque and the Pakistan Monument. Night in Islamabad." },
       { day: "Day 2", title: "Islamabad to Ayun", description: "Drive by the Swat Motorway, Dir and the Lowari Tunnel, about 12 hours. Night in Ayun." },

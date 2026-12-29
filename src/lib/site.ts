@@ -291,7 +291,7 @@ export const destinations: Destination[] = [
     description: "Long green valleys, a riverside fort and the Kalash villages, reached through the Lowari Tunnel.",
     season: "May to October",
     duration: "5 Days",
-    priceFrom: "From PKR 170,000 per couple",
+    priceFrom: "Quote on request",
   },
   {
     slug: "kumrat",
