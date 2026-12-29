@@ -8,6 +8,7 @@ import { JourneyCard } from "@/components/journey-card";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, destinationTourPageRedirects } from "@/lib/site";
 import { getTourPackageById, getTourPackagesForDestination } from "@/lib/data/tour-packages";
+import { getTourIdeaPrice, getTourIdeasForDestination } from "@/lib/data/tour-discovery-ideas";
 import { destinationGuides } from "@/lib/data/route-guides";
 import { getPackagePath } from "@/lib/data/package-routes";
 import { buildPageSchema } from "@/lib/seo/structured-data";
@@ -314,11 +315,11 @@ const destinationGalleries = {
   chitral: {
     name: "Chitral Valley",
     description: "Long green valleys, a riverside fort and the Kalash villages, reached through the Lowari Tunnel.",
-    images: [{ src: "/images/editorial/editorial-3.webp", alt: "A wide river valley in northern Pakistan" }],
+    images: [{ src: "/images/package-cards/chitral-kalash-valley.webp", alt: "Two Kalash women in traditional dress, with snowy mountains behind" }],
     highlights: ["Chitral Fort", "Shahi Mosque", "Kalash valleys", "Garam Chashma"],
     journeyStyle: "A slower cultural trip with long road days.",
     bestSeason: "May to October",
-    idealDuration: "6 days from Islamabad",
+    idealDuration: "5 days from Islamabad, longer for the festivals",
     bestFor: "Culture lovers, photographers and repeat visitors to the north",
     tripHighlights: [
       "See the fort, Shahi Mosque and bazaar in Chitral town",
@@ -331,6 +332,7 @@ const destinationGalleries = {
     ],
     faq: [
       { question: "How long is the drive from Islamabad?", answer: "It normally takes 9 to 11 hours through the Lowari Tunnel. Snow can slow traffic in winter." },
+      { question: "When are the Kalash festivals?", answer: "Chilam Joshi is in May, Uchal is in August and Choimus is in December. Book early, as rooms in the valleys are limited." },
       { question: "Do foreign visitors need to register?", answer: "Yes, foreign visitors register with the police in Chitral. Rules change, so ask us before you fix your dates." },
     ],
   },
@@ -407,6 +409,7 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
   }
 
   const packages = getTourPackagesForDestination(slug);
+  const tourIdeas = packages.length === 0 ? getTourIdeasForDestination(slug).filter((idea) => !idea.detailHref) : [];
   const guide = destinationGuides[slug];
   const faqs = [...destination.faq, ...(guide?.faqs ?? [])];
 
@@ -580,6 +583,31 @@ export default async function DestinationGalleryPage({ params }: DestinationPage
             </div>
           </section>
         )}
+
+        {tourIdeas.length > 0 ? (
+          <section className="site-section-gap">
+            <h2 className="font-serif text-3xl font-semibold">{destination.name} tour packages</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {tourIdeas.map((idea) => (
+                <JourneyCard
+                  key={idea.id}
+                  href={getPackagePath(idea.id)}
+                  image={idea.image}
+                  imageAlt={idea.title}
+                  imageSizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  imageHeight="aspect-[16/10]"
+                  eyebrow={idea.duration}
+                  title={idea.title}
+                  bodyClassName="p-6"
+                >
+                  <p className="text-sm leading-7 text-stone-600">{idea.description}</p>
+                  <p className="mt-auto border-t border-stone-300 pt-4 font-semibold text-[#806000]">{getTourIdeaPrice(idea) ?? "Quote on request"}</p>
+                  <span className="site-button-primary mt-5">View details</span>
+                </JourneyCard>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="site-section-gap rounded-2xl border border-stone-200 bg-white p-7 shadow-[0_18px_40px_rgba(15,23,42,0.04)]">
           <p className="text-xs font-semibold text-stone-500">Frequently asked questions</p>

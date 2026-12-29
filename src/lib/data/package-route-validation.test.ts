@@ -66,7 +66,7 @@ test("the canonical list contains exactly the 14 unique journeys with required s
 
 test("all package URLs use unique name-based slugs and redirect previous ID URLs", () => {
   const packageableIdeas = tourDiscoveryIdeas.filter((idea) => !idea.detailHref);
-  const expectedPackageCount = 30;
+  const expectedPackageCount = 35;
 
   assert.equal(packageRouteEntries.length, expectedPackageCount);
   assert.equal(new Set(packageRouteEntries.map((entry) => entry.id)).size, expectedPackageCount);
@@ -130,7 +130,7 @@ test("the tour discovery catalog restores unique historical route ideas without 
     `${[...journey.destinationSlugs].sort().join(",")}|${[...journey.routeStops].sort().join(",")}|${Number.parseInt(journey.duration, 10)}`,
   );
 
-  assert.equal(journeys.length, 21);
+  assert.equal(journeys.length, 26);
   assert.ok(!ids.includes("ranikot-fort-2-days"));
   assert.ok(!ids.includes("charo-machi-2-days"));
   assert.equal(new Set(ids).size, ids.length, "journey ids must be unique across catalog and ideas");

@@ -36,6 +36,7 @@ type DiscoveryPackage = {
   pricePerPerson?: number;
   listedPricePerPerson?: number;
   packagePrice?: { amount: number; label: string };
+  listedRate?: string;
   detailHref?: string;
   listedPriceNote?: string;
   requestOnly?: boolean;
@@ -80,7 +81,7 @@ function journeyHref(packageItem: DiscoveryPackage) {
 
 function listedPrice(packageItem: DiscoveryPackage) {
   const price = packageItem.pricePerPerson ?? packageItem.listedPricePerPerson ?? packageItem.packagePrice?.amount;
-  return price === undefined ? "Quote on request" : formatCurrency(price);
+  return price === undefined ? packageItem.listedRate ?? "Quote on request" : formatCurrency(price);
 }
 
 const packageList: DiscoveryPackage[] = [
@@ -121,7 +122,7 @@ const packageList: DiscoveryPackage[] = [
     departures: [],
     transport: [],
     includes: [],
-    requestOnly: idea.pricePerPerson === undefined && idea.packagePrice === undefined,
+    requestOnly: idea.pricePerPerson === undefined && idea.packagePrice === undefined && idea.listedRate === undefined,
     summary: idea.description,
   })),
 ];

@@ -22,6 +22,8 @@ export type TourDiscoveryIdea = {
   pace: "Fast" | "Moderate" | "Relaxed";
   pricePerPerson?: number;
   packagePrice?: { amount: number; label: string };
+  /** A price that is not in rupees, shown as written. */
+  listedRate?: string;
   detailHref?: string;
   pricingGroups?: TourDiscoveryPriceGroup[];
   itinerary?: Array<{ day: string; title: string; description: string }>;
@@ -471,4 +473,176 @@ export const tourDiscoveryIdeas: TourDiscoveryIdea[] = [
       },
     ],
   },
+  {
+    id: "chitral-kalash-5-days",
+    title: "Chitral & Kalash Valley · 5 Days",
+    description: "A five-day road trip from Islamabad to Ayun, the Kalash village of Bumburet and Chitral town.",
+    region: "northern",
+    destinationSlugs: ["chitral"],
+    routeStops: ["Islamabad", "Lowari Tunnel", "Ayun", "Bumburet", "Chitral"],
+    duration: "5 Days / 4 Nights",
+    image: "/images/package-cards/chitral-kalash-valley.webp",
+    travelStyles: ["family", "couples", "tailored"],
+    experiences: ["mountains", "culture", "heritage", "nature"],
+    routeHighlights: ["Ayun village", "Kalash Museum", "Chitral Mosque and Museum"],
+    bestFor: "A first visit to Chitral",
+    pace: "Moderate",
+    includes: ["4 nights in hotels", "Breakfast", "Transport from Islamabad"],
+    excludes: ["Anything not listed as included"],
+    itinerary: [
+      { day: "Day 1", title: "Islamabad to Ayun", description: "Pick-up from Rawalpindi or Islamabad. Drive by the Swat Motorway and the Lowari Tunnel, and reach Ayun by evening for the night." },
+      { day: "Day 2", title: "Ayun village", description: "A slow day in Ayun. Walk beside the water channel and through the fruit trees, and meet people in the village. Night in Ayun." },
+      { day: "Day 3", title: "Kalash Valley", description: "After breakfast, take a 4x4 to Bumburet, the largest of the three Kalash valleys. Visit the museum and the old cemetery with a local guide." },
+      { day: "Day 4", title: "Chitral town", description: "Drive about 45 minutes from Ayun to Chitral. See the mosque, the main bazaar and the museum. Night in Chitral." },
+      { day: "Day 5", title: "Chitral to Islamabad", description: "Drive back through the Lowari Tunnel to Islamabad, where the tour ends." },
+    ],
+  },
+  {
+    id: "ayun-fort-inn-kalash-5-days",
+    title: "Ayun Fort Inn & Kalash · 5 Days",
+    description: "Four quiet nights at Ayun Fort Inn, with day trips to the Kalash village of Bumburet and Chitral town.",
+    region: "northern",
+    destinationSlugs: ["chitral"],
+    routeStops: ["Islamabad", "Lowari Tunnel", "Ayun Fort Inn", "Bumburet", "Chitral", "Tushi"],
+    duration: "5 Days / 4 Nights",
+    image: "/images/package-cards/chitral-mountains.webp",
+    travelStyles: ["couples", "family", "tailored"],
+    experiences: ["mountains", "culture", "nature", "romance"],
+    routeHighlights: ["Ayun Fort Inn garden", "Water channel walk", "Kalash Museum", "Chitral bazaar"],
+    bestFor: "Couples who want a slow trip",
+    pace: "Relaxed",
+    packagePrice: { amount: 170000, label: "Couple package" },
+    includes: ["Transport and fuel from Islamabad", "4 nights in a hotel", "Breakfast for two", "4x4 for the Kalash Valley", "Local guide in the Kalash Valley", "Bumburet museum tickets"],
+    excludes: ["Anything not listed as included"],
+    itinerary: [
+      { day: "Day 1", title: "Islamabad to Ayun", description: "Take the Swat Motorway, then the Chitral road through Timergara, Upper Dir and the Lowari Tunnel. The drive takes about 11 hours. Night at Ayun Fort Inn." },
+      { day: "Day 2", title: "Ayun village", description: "Breakfast at the inn, then an easy walk through Ayun to the bridge. The rest of the day is free. Night in Ayun." },
+      { day: "Day 3", title: "Kalash Valley", description: "Go by 4x4 to Bumburet. See the museum and the old graveyard with a local guide, and return to Ayun in the evening." },
+      { day: "Day 4", title: "Chitral town", description: "Drive about 40 minutes to Chitral for the royal mosque, the old bazaar and some shopping. Look for ibex at Tushi. Night in Ayun." },
+      { day: "Day 5", title: "Ayun to Islamabad", description: "Leave after breakfast. The drive to Islamabad takes about 10 hours." },
+    ],
+  },
+  {
+    id: "chilam-joshi-kalash-5-days",
+    title: "Chilam Joshi Spring Festival · 5 Days",
+    description: "See the Kalash spring festival in Bumburet and Rumbur, held each May, with time in Ayun and Chitral town.",
+    region: "northern",
+    destinationSlugs: ["chitral"],
+    routeStops: ["Islamabad", "Lowari Tunnel", "Ayun", "Bumburet", "Rumbur", "Chitral"],
+    duration: "5 Days / 4 Nights",
+    image: "/images/package-cards/chilam-joshi-festival.webp",
+    travelStyles: ["family", "couples", "tailored"],
+    experiences: ["mountains", "culture", "heritage", "offbeat"],
+    routeHighlights: ["Chilam Joshi festival", "Bumburet and Rumbur", "Royal mosque and Chitral Fort"],
+    bestFor: "Culture lovers and photographers",
+    pace: "Moderate",
+    packagePrice: { amount: 190000, label: "Couple package" },
+    pricingGroups: [
+      {
+        title: "Couple package",
+        rows: [
+          { label: "From Islamabad", price: "PKR 190,000 per couple" },
+          { label: "From Lahore", price: "PKR 230,000 per couple" },
+        ],
+      },
+    ],
+    includes: ["4 nights in hotels", "Breakfast", "4x4 jeep for the Kalash Valley", "Entry tickets", "Visit to a local home"],
+    excludes: ["Anything not listed as included"],
+    notes: ["The tour runs in the second week of May each year. Ask before you photograph people, and follow the advice of your local guide."],
+    itinerary: [
+      { day: "Day 1", title: "Islamabad to Ayun", description: "Leave Islamabad at about 7:30 AM. Drive by the Swat Motorway and the Lowari Tunnel to Ayun for the night." },
+      { day: "Day 2", title: "Bumburet", description: "After breakfast, go by 4x4 jeep to Bumburet. Visit the museum, walk through the village and watch the festival dances. Night in the Kalash Valley." },
+      { day: "Day 3", title: "Rumbur", description: "Move to Rumbur, where the main spring rituals take place. Return to Ayun for the night." },
+      { day: "Day 4", title: "Chitral town", description: "Drive to Chitral and visit the royal mosque and the fort. Night in Chitral." },
+      { day: "Day 5", title: "Chitral to Islamabad", description: "Leave after breakfast and drive about 11 hours to Islamabad by the Swat route." },
+    ],
+  },
+  {
+    id: "uchal-festival-kalash-9-days",
+    title: "Uchal Summer Festival · 9 Days",
+    description: "Join the Kalash harvest festival in August, with Ayun, Chitral, Nagar Fort and Swat on the way.",
+    region: "northern",
+    destinationSlugs: ["chitral"],
+    routeStops: ["Islamabad", "Ayun", "Chitral", "Bumburet", "Rumbur", "Nagar Fort", "Swat"],
+    duration: "9 Days / 8 Nights",
+    image: "/images/destinations/swat.webp",
+    travelStyles: ["family", "adventure", "tailored"],
+    experiences: ["mountains", "culture", "heritage", "offbeat"],
+    routeHighlights: ["Uchal festival", "Bumburet and Rumbur", "Nagar Fort", "Swat Museum"],
+    bestFor: "International visitors and small groups",
+    pace: "Moderate",
+    listedRate: "From $800 per person",
+    pricingGroups: [
+      {
+        title: "Per person, by departure",
+        rows: [
+          { label: "From Lahore", price: "$800 per person" },
+          { label: "From Islamabad", price: "$900 per person" },
+          { label: "From Karachi", price: "$1,000 per person" },
+          { label: "From outside Pakistan", price: "$1,100 per person" },
+        ],
+        note: "At least 4 people are needed. Ask us whether flights are part of your rate.",
+      },
+    ],
+    includes: ["8 nights in hotels", "Breakfast", "4x4 in the remote valleys", "Local guide in the Kalash Valley", "Islamabad airport transfers"],
+    excludes: ["Anything not listed as included"],
+    notes: ["The 2027 tour is planned around the festival on 20 to 23 August 2027."],
+    itinerary: [
+      { day: "Day 1", title: "Arrive in Islamabad", description: "We meet you at the airport and take you to your hotel. Later, see Faisal Mosque and the Pakistan Monument. Night in Islamabad." },
+      { day: "Day 2", title: "Islamabad to Ayun", description: "Drive by the Swat Motorway, Dir and the Lowari Tunnel, about 12 hours. Night in Ayun." },
+      { day: "Day 3", title: "Chitral town", description: "Visit Chitral Fort, Shahi Mosque, the river and the bazaar. Return to Ayun for the night." },
+      { day: "Day 4", title: "Bumburet and the festival", description: "Take a 4x4 to Bumburet. See the museum, community hall and old graveyard with a local guide, then join the festival gatherings. Night in Bumburet." },
+      { day: "Day 5", title: "Rumbur", description: "Spend the day in Rumbur with the local community and the festival. Return to Ayun for the night." },
+      { day: "Day 6", title: "Ayun to Nagar Fort", description: "Drive to Nagar Fort near Drosh. Look around the old fort and rest. Night at Nagar Fort." },
+      { day: "Day 7", title: "Nagar Fort to Swat", description: "Drive to Mingora in Swat and visit the markets. The evening is free by the river at Fizagat. Night in Mingora or Fizagat." },
+      { day: "Day 8", title: "Swat to Islamabad", description: "Visit Swat Museum in Saidu Sharif, then take the motorway to Islamabad for the night." },
+      { day: "Day 9", title: "Departure", description: "Free time after breakfast, then a transfer to Islamabad airport for your flight." },
+    ],
+  },
+  {
+    id: "choimus-kalash-winter-15-days",
+    title: "Choimus Winter Festival · 15 Days",
+    description: "A long winter trip to the Kalash festival of Choimus, then on to Gilgit and Hunza.",
+    region: "northern",
+    destinationSlugs: ["chitral"],
+    routeStops: ["Islamabad", "Swat", "Ayun", "Bumburet", "Rumbur", "Mastuj", "Shandur Pass", "Phandar", "Gilgit", "Hunza", "Chilas"],
+    duration: "15 Days / 14 Nights",
+    image: "/images/winter-packages/hunza.webp",
+    travelStyles: ["adventure", "tailored"],
+    experiences: ["mountains", "culture", "heritage", "adventure", "offbeat"],
+    routeHighlights: ["Choimus festival", "Kalash villages", "Baltit Fort", "Attabad Lake"],
+    bestFor: "International visitors with two weeks",
+    pace: "Moderate",
+    includes: ["Hotels", "Breakfast", "Tour guide", "Transport", "Entry tickets and toll taxes", "Help with visa papers"],
+    excludes: ["Anything not listed as included"],
+    notes: ["Choimus is held in December. Snow often closes Shandur Pass in winter. If it is closed, we agree another route with you before you book."],
+    itinerary: [
+      { day: "Day 1", title: "Arrive in Islamabad", description: "We meet you at the airport and take you to your hotel to rest." },
+      { day: "Day 2", title: "Islamabad", description: "Visit Faisal Mosque and the heritage museum, then have dinner in the Margalla Hills." },
+      { day: "Day 3", title: "Islamabad to Swat", description: "Drive about 7 hours to Swat, with stops on the way. Night in Swat." },
+      { day: "Day 4", title: "Swat to Ayun", description: "After breakfast, travel to Ayun and see the area around it." },
+      { day: "Day 5", title: "Kalash Valley", description: "Explore the Kalash Valley, with Rumbur and nearby villages." },
+      { day: "Day 6", title: "Village life", description: "A free day to meet people in the villages. You can also walk to see the Nuristani community." },
+      { day: "Day 7", title: "Choimus festival", description: "Spend the day at the festival, with dancing, food and a bonfire." },
+      { day: "Day 8", title: "Kalash to Mastuj", description: "A long mountain drive to Mastuj, with a visit to the fort." },
+      { day: "Day 9", title: "Shandur Pass", description: "Drive to Shandur Pass at about 3,800 metres for a picnic lunch by the lake, if the road is open." },
+      { day: "Day 10", title: "Phandar to Gilgit", description: "Travel through Phandar and Gupis to Gilgit, with views of Rakaposhi." },
+      { day: "Day 11", title: "Hunza", description: "A full day in Hunza. Visit Baltit Fort, walk by the water channels and see Karimabad." },
+      { day: "Day 12", title: "Upper Hunza", description: "Go north on the Karakoram Highway for mountain views and Attabad Lake." },
+      { day: "Day 13", title: "Gilgit to Chilas", description: "Visit the bazaar and spend half a day in Gilgit, then drive to Chilas for the night." },
+      { day: "Day 14", title: "Chilas to Islamabad", description: "A drive of about 12 hours by Naran or Besham, depending on the weather." },
+      { day: "Day 15", title: "Departure", description: "Transfer for your flight home." },
+    ],
+  },
 ];
+
+export function getTourIdeasForDestination(destinationSlug: string) {
+  return tourDiscoveryIdeas.filter((idea) => idea.destinationSlugs.includes(destinationSlug));
+}
+
+/** The price line for a tour idea, or undefined when it is quoted on request. */
+export function getTourIdeaPrice(idea: TourDiscoveryIdea) {
+  if (idea.pricePerPerson) return `From PKR ${idea.pricePerPerson.toLocaleString()} per person`;
+  if (idea.packagePrice) return `${idea.packagePrice.label} from PKR ${idea.packagePrice.amount.toLocaleString()}`;
+  return idea.listedRate;
+}

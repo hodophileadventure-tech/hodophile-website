@@ -287,12 +287,11 @@ export const destinations: Destination[] = [
   {
     slug: "chitral",
     name: "Chitral Valley",
-    image: "/images/editorial/editorial-3.webp",
-    imageNote: "General photo of northern Pakistan",
+    image: "/images/package-cards/chitral-kalash-valley.webp",
     description: "Long green valleys, a riverside fort and the Kalash villages, reached through the Lowari Tunnel.",
     season: "May to October",
-    duration: "6 Days",
-    priceFrom: "Quote on request",
+    duration: "5 Days",
+    priceFrom: "From PKR 170,000 per couple",
   },
   {
     slug: "kumrat",

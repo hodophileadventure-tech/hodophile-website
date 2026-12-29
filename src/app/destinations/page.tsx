@@ -5,6 +5,7 @@ import { JourneyCard } from "@/components/journey-card";
 import { PageHeroImage } from "@/components/page-hero-image";
 import { PageShell } from "@/components/page-shell";
 import { absoluteUrl, destinations } from "@/lib/site";
+import { getTourIdeaPrice, getTourIdeasForDestination } from "@/lib/data/tour-discovery-ideas";
 import { getTourPackagesForDestination } from "@/lib/data/tour-packages";
 
 export const metadata: Metadata = {
@@ -43,6 +44,10 @@ export default function DestinationsPage() {
             .map((item) => item.pricePerPerson)
             .filter((price): price is number => typeof price === "number")
             .sort((a, b) => a - b)[0];
+          const lowestIdea = getTourIdeasForDestination(destination.slug)
+            .filter((idea) => idea.packagePrice)
+            .sort((a, b) => (a.packagePrice?.amount ?? 0) - (b.packagePrice?.amount ?? 0))[0];
+          const ideaPrice = packages.length === 0 && lowestIdea ? getTourIdeaPrice(lowestIdea) : undefined;
           return (
             <JourneyCard
               key={destination.name}
@@ -59,7 +64,7 @@ export default function DestinationsPage() {
               <p className="text-sm leading-7 text-stone-600">{destination.description}</p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-300 pt-4 text-sm text-stone-600">
                 {destination.duration ? <span>Ideal duration: {destination.duration}</span> : null}
-                <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : "Quote on request"}</span>
+                <span className="font-semibold text-[#806000]">{lowest ? `From PKR ${lowest.toLocaleString()} per person` : ideaPrice ?? "Quote on request"}</span>
               </div>
               <span className="site-button-primary mt-5">
                 Explore destination

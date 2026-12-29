@@ -318,6 +318,8 @@ allPackages.push(
                 ? "The listed starting rate is the quad-sharing rate. Confirm the current rate and configuration for your dates."
                 : "This listed rate is a reference; confirm the current price and package configuration for your dates.",
             }
+          : idea.listedRate
+            ? { label: "Starting rate", value: idea.listedRate, note: "Confirm the current price and availability for your dates." }
           : {
               label: "Package rate",
               value: "Quote on request",
