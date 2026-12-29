@@ -297,12 +297,11 @@ export const destinations: Destination[] = [
   {
     slug: "kumrat",
     name: "Kumrat Valley",
-    image: "/images/tour-packages/22.webp",
-    imageNote: "General photo of northern Pakistan",
+    image: "/images/package-cards/kumrat-valley-camp.webp",
     description: "Deep pine forest beside the Panjkora River in Upper Dir, with waterfalls and the meadows of Jahaz Banda nearby.",
     season: "May to September",
-    duration: "4 to 5 Days",
-    priceFrom: "Quote on request",
+    duration: "4 Days",
+    priceFrom: "From PKR 45,000",
   },
 ];
 

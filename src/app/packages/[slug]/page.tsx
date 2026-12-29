@@ -231,6 +231,8 @@ const allPackages: PackageDetail[] = [
 allPackages.push(
   ...tourPackages.map((tourPackage): PackageDetail => {
       const routeStops = tourPackage.routeStops;
+      // With no room-sharing rates, show the per person and couple prices instead.
+      const couplePrice = tourPackage.sharingPrices ? undefined : tourPackage.couplePrice;
       const startingPrice = `PKR ${tourPackage.pricePerPerson.toLocaleString()}`;
       const sharingPrice = tourPackage.sharingPrices?.quad ?? tourPackage.pricePerPerson;
       const sharingPriceWithoutIslamabad = tourPackage.sharingPricesWithoutIslamabadStay?.quad ?? tourPackage.priceWithoutIslamabadStay;
@@ -251,7 +253,7 @@ allPackages.push(
           value: startingPrice,
           note: tourPackage.priceOnRequest
             ? "This rate is listed in our tour catalog; confirm the current price and package configuration for your dates."
-            : "Confirm the current price and package configuration for your requested dates.",
+            : `${couplePrice ? `Per person. Couple price: PKR ${couplePrice.toLocaleString()}. ` : ""}Confirm the current price and package configuration for your requested dates.`,
         },
         summary: tourPackage.description,
         description: tourPackage.description,
@@ -270,8 +272,9 @@ allPackages.push(
         ],
         detailSections: [
           {
-            title: "Room sharing prices",
+            title: couplePrice ? "Prices" : "Room sharing prices",
             content: [
+              ...(couplePrice ? [`Per person: PKR ${tourPackage.pricePerPerson.toLocaleString()}.`, `Couple: PKR ${couplePrice.toLocaleString()}.`] : []),
               ...(tourPackage.sharingPrices ? [`With Islamabad stays: quad PKR ${tourPackage.sharingPrices.quad.toLocaleString()}, triple PKR ${tourPackage.sharingPrices.triple.toLocaleString()}, twin PKR ${tourPackage.sharingPrices.twin.toLocaleString()}, solo PKR ${tourPackage.sharingPrices.solo.toLocaleString()}.`] : []),
               ...(tourPackage.sharingPricesWithoutIslamabadStay ? [`Without Islamabad stays: quad PKR ${tourPackage.sharingPricesWithoutIslamabadStay.quad.toLocaleString()}, triple PKR ${tourPackage.sharingPricesWithoutIslamabadStay.triple.toLocaleString()}, twin PKR ${tourPackage.sharingPricesWithoutIslamabadStay.twin.toLocaleString()}, solo PKR ${tourPackage.sharingPricesWithoutIslamabadStay.solo.toLocaleString()}.`] : []),
             ],

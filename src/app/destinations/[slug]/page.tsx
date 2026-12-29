@@ -337,11 +337,11 @@ const destinationGalleries = {
   kumrat: {
     name: "Kumrat Valley",
     description: "Deep pine forest beside the Panjkora River in Upper Dir, with waterfalls and the meadows of Jahaz Banda nearby.",
-    images: [{ src: "/images/tour-packages/22.webp", alt: "A forest river in northern Pakistan" }],
+    images: [{ src: "/images/package-cards/kumrat-valley-camp.webp", alt: "Tent beside the river in Kumrat Valley" }],
     highlights: ["Pine forest", "Panjkora River", "Waterfalls", "Jahaz Banda"],
     journeyStyle: "A simple nature trip with jeep tracks, camps and basic hotels.",
     bestSeason: "May to September",
-    idealDuration: "4 to 5 days",
+    idealDuration: "4 days",
     bestFor: "Friends, campers and nature lovers",
     tripHighlights: [
       "Drive to Thal, then go by jeep into the forest",
@@ -349,12 +349,13 @@ const destinationGalleries = {
       "Add a trek to Jahaz Banda, or on to Katora Lake",
     ],
     routeSuggestions: [
-      { title: "Plan a custom Kumrat trip", href: "/make-my-trip", meta: "Quote on request" },
+      { journeyId: "kumrat-jahaz-banda-4-days", meta: "From PKR 45,000 per person" },
+      { title: "Plan a custom Kumrat trip", href: "/make-my-trip", meta: "Choose your own dates" },
       { title: "Swat Valley", href: "/destinations/swat", meta: "Another green valley to compare" },
     ],
     faq: [
-      { question: "Do I need a jeep for Kumrat?", answer: "Yes. A normal car can reach Thal in good conditions, but the track into the forest needs a 4x4." },
-      { question: "How do I reach Jahaz Banda?", answer: "Take a jeep from Thal towards Takki Banda, then walk about two to three hours up to the meadows." },
+      { question: "Do I need a jeep for Kumrat?", answer: "Yes. A normal car can reach Thal in good conditions, but the track into the forest needs a 4x4. The jeep ride is paid separately on our package." },
+      { question: "How do I reach Jahaz Banda?", answer: "Take a jeep from Thal towards Takki Top, then walk about two to three hours up to the meadows." },
     ],
   },
 };
