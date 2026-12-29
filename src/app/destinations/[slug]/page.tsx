@@ -319,7 +319,7 @@ const destinationGalleries = {
     highlights: ["Chitral Fort", "Shahi Mosque", "Kalash valleys", "Garam Chashma"],
     journeyStyle: "A slower cultural trip with long road days.",
     bestSeason: "May to October",
-    idealDuration: "5 days from Islamabad, longer for the festivals",
+    idealDuration: "5 days from Islamabad",
     bestFor: "Culture lovers, photographers and repeat visitors to the north",
     tripHighlights: [
       "See the fort, Shahi Mosque and bazaar in Chitral town",

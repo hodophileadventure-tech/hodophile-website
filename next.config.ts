@@ -237,6 +237,26 @@ const nextConfig: NextConfig = {
         destination: "/destinations/skardu",
         permanent: true,
       },
+      {
+        source: "/packages/chitral-and-kalash-valley-5-days",
+        destination: "/destinations/chitral",
+        permanent: true,
+      },
+      {
+        source: "/packages/ayun-fort-inn-and-kalash-5-days",
+        destination: "/destinations/chitral",
+        permanent: true,
+      },
+      {
+        source: "/packages/uchal-summer-festival-9-days",
+        destination: "/packages/uchal-summer-festival-5-days",
+        permanent: true,
+      },
+      {
+        source: "/packages/choimus-winter-festival-15-days",
+        destination: "/packages/choimus-winter-festival-5-days",
+        permanent: true,
+      },
       ...packageRouteRedirects,
     ];
   },
