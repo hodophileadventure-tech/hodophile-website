@@ -210,6 +210,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="travel-kit" aria-labelledby="travel-kit-heading" className="site-section-gap scroll-mt-24">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-14">
+          <div>
+            <h2 id="travel-kit-heading">Your free travel kit</h2>
+            <p className="mt-4 max-w-xl text-base text-stone-700">
+              We pack a small bag of useful things to keep you comfortable on the road. Watch how our team puts it together.
+            </p>
+            <Link href="/tours" className="site-button-primary mt-6">See all tours</Link>
+          </div>
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/images/travel-kit-poster.webp"
+            aria-label="Hodophile travel kit video"
+            className="aspect-video w-full rounded-2xl bg-black object-cover"
+          >
+            <source src="/travel-kit-opt.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
       <section className="site-section-gap" aria-labelledby="reviews-heading">
         <TestimonialsCarousel testimonials={testimonials} heading="What our travellers say" headingId="reviews-heading" />
       </section>
