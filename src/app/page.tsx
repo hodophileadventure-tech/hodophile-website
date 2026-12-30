@@ -7,6 +7,7 @@ import { HeroVideo } from "@/components/hero-video";
 import { HomeFaqSection } from "@/components/home-faq";
 import { HomeQuickLeadForm } from "@/components/home-quick-lead";
 import { JsonLd } from "@/components/JsonLd";
+import { LoopVideo } from "@/components/loop-video";
 import { PageShell } from "@/components/page-shell";
 import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 import { WinterPackagesSection } from "@/components/winter-packages-section";
@@ -219,16 +220,7 @@ export default function Home() {
             </p>
             <Link href="/tours" className="site-button-primary mt-6">See all tours</Link>
           </div>
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster="/images/travel-kit-poster.webp"
-            aria-label="Hodophile travel kit video"
-            className="aspect-video w-full rounded-2xl bg-black object-cover"
-          >
-            <source src="/travel-kit-opt.mp4" type="video/mp4" />
-          </video>
+          <LoopVideo src="/travel-kit-opt.mp4" poster="/images/travel-kit-poster.webp" label="Hodophile travel kit video" />
         </div>
       </section>
 
