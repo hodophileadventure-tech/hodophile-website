@@ -9,7 +9,7 @@ const leaders: readonly TeamMember[] = [
 ];
 
 const team: readonly TeamMember[] = [
-  { name: "Yashar Ahmed Siddiqui", role: "HR", image: "/images/team/portrait-yashar.webp" },
+  { name: "Yashar Ahmed Siddiqui", role: "HR and Media Head", image: "/images/team/portrait-yashar.webp" },
   { name: "Emraan Nadeem", role: "Regional Manager", image: "/images/team/portrait-emraan.webp" },
   { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
   { name: "Muhammad Akhtar Jan", role: "Tour Manager", image: "/images/team/portrait-akhtar.webp" },
