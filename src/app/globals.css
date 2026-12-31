@@ -1114,29 +1114,6 @@ html[data-theme="light"] .site-theme :is(
   color: #211f1a;
 }
 
-html[data-theme="light"] .team-showcase-root {
-  background: #f3e9d2;
-}
-
-html[data-theme="light"] .team-showcase-root .team-showcase-heading h2,
-html[data-theme="light"] .team-showcase-root .team-card h3 {
-  color: #211f1a;
-}
-
-html[data-theme="light"] .team-showcase-root .team-showcase-heading > p:last-child {
-  color: #625e56;
-}
-
-html[data-theme="light"] .team-showcase-root .portrait-stage {
-  background: #e9ddc3;
-}
-
-html[data-theme="light"] .team-showcase-root .avatar-icon {
-  border-color: rgba(48, 45, 40, 0.25);
-  background: rgba(255, 246, 223, 0.96);
-  stroke: #302d28;
-}
-
 html[data-theme="light"] .about-team-tab-root .about-team-trigger,
 html[data-theme="light"] .about-team-tab-root .about-tab-label:not(.about-tab-label-active),
 html[data-theme="light"] .about-team-tab-root .about-team-dropdown-panel,
