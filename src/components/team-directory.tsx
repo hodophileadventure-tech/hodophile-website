@@ -10,6 +10,7 @@ const leaders: readonly TeamMember[] = [
 
 const team: readonly TeamMember[] = [
   { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha.webp" },
+  { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
   { name: "Sikandar Abbas", role: "Tour Manager", image: "/images/team/portrait-sikandar-abbas.webp" },
   { name: "Emraan Nadeem", role: "Tour Manager", image: "/images/team/portrait-emraan.webp" },
   { name: "Yashar Ahmed Siddiqui", role: "HR" },
@@ -92,7 +93,7 @@ export function TeamDirectory() {
         <h2>The people behind your trip</h2>
         <p className="mt-3 max-w-xl text-base text-stone-700">They plan the route, run the tour and tell its story.</p>
         <ul className="team-row mt-8">
-          {team.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />)}
+          {team.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 20vw" />)}
         </ul>
       </section>
     </>

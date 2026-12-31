@@ -2900,7 +2900,15 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
 
 @media (min-width: 1024px) {
   .team-row {
-    --team-columns: 4;
+    --team-columns: 5;
+  }
+
+  .team-row .team-portrait-initials {
+    font-size: 4rem;
+  }
+
+  .team-row .team-portrait .team-portrait-text h3 {
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
   }
 }
 
