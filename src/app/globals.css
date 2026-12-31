@@ -2738,3 +2738,134 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
 .terms-heading-yellow {
   color: #fcc000;
 }
+
+/* Team page */
+.team-portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 36%, #f1e7d0 0%, #c9b98f 46%, #5f543f 100%);
+}
+
+.team-portrait::after {
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(12, 11, 9, 0.94) 12%, rgba(12, 11, 9, 0.62) 45%, transparent);
+  content: "";
+}
+
+.team-portrait-photo {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.14);
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease-smooth);
+}
+
+.team-portrait-initials {
+  position: absolute;
+  inset: 0 0 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(33, 31, 26, 0.72);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.team-portrait-text {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: clamp(0.85rem, 1.6vw, 1.5rem);
+}
+
+.team-portrait-text::before {
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: #fcc000;
+  transition: width 0.45s var(--ease-smooth);
+  content: "";
+}
+
+.team-portrait .team-portrait-text h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.team-portrait .team-portrait-text p {
+  margin: 0.25rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .team-portrait:hover .team-portrait-photo {
+    transform: scale(1.2);
+  }
+
+  .team-portrait:hover .team-portrait-text::before {
+    width: 3.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .team-portrait-lead {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.team-office {
+  position: relative;
+  padding: 0 0 14% 12%;
+}
+
+.team-office-main,
+.team-office-inset {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.team-office-main {
+  aspect-ratio: 4 / 3;
+}
+
+.team-office-inset {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  aspect-ratio: 4 / 3;
+  border: 6px solid #fffdf8;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .team-portrait,
+    .team-office {
+      animation: team-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes team-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
