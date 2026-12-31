@@ -11,8 +11,8 @@ const leaders: readonly TeamMember[] = [
 const team: readonly TeamMember[] = [
   { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha-salman.webp" },
   { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
-  { name: "Sikandar Abbas", role: "Tour Manager", image: "/images/team/portrait-sikandar-abbas.webp" },
-  { name: "Emraan Nadeem", role: "Tour Manager", image: "/images/team/portrait-emraan.webp" },
+  { name: "Sikandar Abbas", role: "Photographer and Videographer", image: "/images/team/portrait-sikandar-abbas.webp" },
+  { name: "Emraan Nadeem", role: "Regional Manager", image: "/images/team/portrait-emraan.webp" },
   { name: "Yashar Ahmed Siddiqui", role: "HR", image: "/images/team/portrait-yashar.webp" },
   { name: "Qasim Ateeque", role: "Software Engineer", image: "/images/team/portrait-qasim.webp" },
   { name: "Muhammad Kashan Mudassir", role: "Graphic Designer", image: "/images/team/portrait-kashan.webp" },
