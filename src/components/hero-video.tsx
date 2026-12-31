@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 
-type HeroVideoProps = { src: string; poster?: string; className: string };
+type HeroVideoProps = { src: string; phoneSrc?: string; poster?: string; className: string };
 
 /** Silent looping header video with a pause control (WCAG 2.2.2). */
-export function HeroVideo({ src, poster, className }: HeroVideoProps) {
+export function HeroVideo({ src, phoneSrc, poster, className }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [paused, setPaused] = useState(false);
 
@@ -32,6 +32,7 @@ export function HeroVideo({ src, poster, className }: HeroVideoProps) {
         onPause={() => setPaused(true)}
         className={`site-hero-video ${className}`}
       >
+        {phoneSrc ? <source src={phoneSrc} type="video/mp4" media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" /> : null}
         <source src={src} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
       </video>
       <button

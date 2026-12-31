@@ -125,7 +125,7 @@ function TourCard({ tour }: { tour: HomeTour }) {
 }
 
 export default function Home() {
-  const heroImage = destinations[0].image;
+  const heroImage = "/images/video-posters/home-hero-winter.webp";
 
   return (
     <PageShell wide noTopPadding>
@@ -160,7 +160,7 @@ export default function Home() {
       <section className="site-full-bleed home-page-hero theme-preserve-dark isolate overflow-hidden bg-[#101010] text-white">
         <div className="home-page-hero-scene">
           <Image src={heroImage} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 object-cover" />
-          <HeroVideo src="/videos/home-hero.mp4?v=2" poster={heroImage} className="absolute inset-0 h-full w-full object-cover" />
+          <HeroVideo src="/videos/home-hero-winter.mp4" phoneSrc="/videos/home-hero-winter-phone.mp4" poster={heroImage} className="absolute inset-0 h-full w-full object-cover" />
           <div className="site-hero-overlay site-hero-overlay-video" aria-hidden="true" />
         </div>
         <div className="home-page-hero-content relative z-10 flex w-full items-end px-6 pb-10 pt-24 sm:pb-12 sm:pt-28 lg:px-16 lg:pb-14 lg:pt-32">
