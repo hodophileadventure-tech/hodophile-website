@@ -9,7 +9,7 @@ const leaders: readonly TeamMember[] = [
 ];
 
 const team: readonly TeamMember[] = [
-  { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha.webp" },
+  { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha-salman.webp" },
   { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
   { name: "Sikandar Abbas", role: "Tour Manager", image: "/images/team/portrait-sikandar-abbas.webp" },
   { name: "Emraan Nadeem", role: "Tour Manager", image: "/images/team/portrait-emraan.webp" },
