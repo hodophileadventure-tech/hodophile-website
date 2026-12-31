@@ -9,10 +9,8 @@ const leaders: readonly TeamMember[] = [
 ];
 
 const team: readonly TeamMember[] = [
-  { name: "Altamash Ali", role: "Travel Consultant", image: "/images/team/portrait-altamash.webp" },
   { name: "Sikandar Abbas", role: "Tour Manager", image: "/images/team/portrait-sikandar.webp" },
   { name: "Emraan Nadeem", role: "Tour Manager", image: "/images/team/portrait-emraan.webp" },
-  { name: "Maaz Ahmed Siddiqui", role: "Operations Executive", image: "/images/team/portrait-maaz.webp" },
   { name: "Yashar Ahmed Siddiqui", role: "HR" },
   { name: "Qasim Ateeque", role: "Software Engineer", image: "/images/team/portrait-qasim.webp" },
   { name: "Sameer Khan", role: "Video Editor", image: "/images/team/portrait-sameer.webp" },
@@ -91,8 +89,8 @@ export function TeamDirectory() {
       <section className="site-section-gap">
         <h2>The people behind your trip</h2>
         <p className="mt-3 max-w-xl text-base text-stone-700">They plan the route, run the tour and tell its story.</p>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {team.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 1024px) 50vw, 25vw" />)}
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+          {team.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 640px) 50vw, 33vw" />)}
         </ul>
       </section>
     </>
