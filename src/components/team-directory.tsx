@@ -9,15 +9,16 @@ const leaders: readonly TeamMember[] = [
 ];
 
 const team: readonly TeamMember[] = [
-  { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha-salman.webp" },
-  { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
-  { name: "Sikandar Abbas", role: "Photographer and Videographer", image: "/images/team/portrait-sikandar-abbas.webp" },
-  { name: "Emraan Nadeem", role: "Regional Manager", image: "/images/team/portrait-emraan.webp" },
   { name: "Yashar Ahmed Siddiqui", role: "HR", image: "/images/team/portrait-yashar.webp" },
+  { name: "Emraan Nadeem", role: "Regional Manager", image: "/images/team/portrait-emraan.webp" },
+  { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
+  { name: "Muhammad Akhtar Jan", role: "Tour Manager", image: "/images/team/portrait-akhtar.webp" },
+  { name: "Sikandar Abbas", role: "Photographer and Videographer", image: "/images/team/portrait-sikandar-abbas.webp" },
   { name: "Qasim Ateeque", role: "Software Engineer", image: "/images/team/portrait-qasim.webp" },
-  { name: "Muhammad Kashan Mudassir", role: "Graphic Designer", image: "/images/team/portrait-kashan.webp" },
+  { name: "Areeba Siddique", role: "Media Coordinator", image: "/images/team/portrait-areeba.webp" },
   { name: "Sameer Khan", role: "Video Editor", image: "/images/team/portrait-sameer.webp" },
-  { name: "Areeba Siddique", role: "Content Creator", image: "/images/team/portrait-areeba.webp" },
+  { name: "Muhammad Kashan Mudassir", role: "Graphic Designer", image: "/images/team/portrait-kashan.webp" },
+  { name: "Faryha Salman", role: "Travel Consultant", image: "/images/team/portrait-faryha-salman.webp" },
 ];
 
 const facts = [
