@@ -30,9 +30,9 @@ function initials(name: string) {
   return `${words[0][0]}${words[words.length - 1][0]}`;
 }
 
-function MemberCard({ member, sizes, className = "" }: { member: TeamMember; sizes: string; className?: string }) {
+function MemberCard({ member, sizes }: { member: TeamMember; sizes: string }) {
   return (
-    <li className={`team-portrait theme-preserve-dark ${className}`}>
+    <li className="team-portrait theme-preserve-dark">
       {member.image ? (
         <span className="team-portrait-photo">
           <Image src={member.image} alt={member.name} fill sizes={sizes} className="object-contain object-bottom" />
@@ -76,14 +76,14 @@ export function TeamDirectory() {
         </div>
       </section>
 
-      <section className="site-full-bleed site-section-gap theme-preserve-dark bg-[#101010] px-6 py-12 text-white lg:px-16 lg:py-20">
-        <div className="mx-auto max-w-[96rem]">
-          <h2 className="text-white">Leadership</h2>
-          <p className="mt-3 max-w-xl text-base text-white/75">The people who set our standards and answer for them.</p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
-            {leaders.map((member, index) => (
-              <MemberCard key={member.name} member={member} sizes="(max-width: 640px) 50vw, 33vw" className={index === 0 ? "team-portrait-lead" : ""} />
-            ))}
+      <section className="site-full-bleed site-section-gap theme-preserve-dark bg-[#101010] px-6 py-12 text-white lg:px-16 lg:py-16">
+        <div className="team-leadership mx-auto max-w-[96rem]">
+          <div>
+            <h2 className="text-white">Leadership</h2>
+            <p className="mt-3 max-w-sm text-base text-white/75">The people who set our standards and answer for them.</p>
+          </div>
+          <ul className="team-leaders">
+            {leaders.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 639px) 40vw, 240px" />)}
           </ul>
         </div>
       </section>

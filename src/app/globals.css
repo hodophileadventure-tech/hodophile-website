@@ -2820,10 +2820,60 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
   }
 }
 
-@media (max-width: 639px) {
-  .team-portrait-lead {
-    grid-column: span 2;
-    aspect-ratio: 16 / 10;
+/* Leadership: heading beside three compact cards. */
+.team-leadership {
+  display: grid;
+  gap: 2rem;
+}
+
+.team-leaders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9.5rem));
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.team-leaders > .team-portrait:first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 0.375rem);
+}
+
+.team-leaders .team-portrait-initials {
+  bottom: 36%;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.team-leaders .team-portrait .team-portrait-text h3 {
+  font-size: 1rem;
+}
+
+.team-leaders .team-portrait .team-portrait-text p {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 640px) {
+  .team-leaders {
+    grid-template-columns: repeat(3, minmax(0, 14rem));
+    justify-content: start;
+    gap: 1.25rem;
+  }
+
+  .team-leaders > .team-portrait:first-child {
+    grid-column: auto;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-leadership {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .team-leaders {
+    grid-template-columns: repeat(3, clamp(11rem, 16vw, 14rem));
   }
 }
 
