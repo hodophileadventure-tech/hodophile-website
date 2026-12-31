@@ -13,6 +13,7 @@ const team: readonly TeamMember[] = [
   { name: "Emraan Nadeem", role: "Regional Manager", image: "/images/team/portrait-emraan.webp" },
   { name: "Mamoon Ul Rasheed", role: "Umrah Consultant", image: "/images/team/portrait-mamoon.webp" },
   { name: "Muhammad Akhtar Jan", role: "Tour Manager", image: "/images/team/portrait-akhtar.webp" },
+  { name: "Muhammad Abbas", role: "Tour Manager", image: "/images/team/portrait-muhammad-abbas.webp" },
   { name: "Sikandar Abbas", role: "Photographer and Videographer", image: "/images/team/portrait-sikandar-abbas.webp" },
   { name: "Qasim Ateeque", role: "Software Engineer", image: "/images/team/portrait-qasim.webp" },
   { name: "Areeba Siddique", role: "Media Coordinator", image: "/images/team/portrait-areeba.webp" },
