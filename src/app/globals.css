@@ -2827,6 +2827,33 @@ html[data-theme="light"] .site-theme :is(.eyebrow, .premium-footer-heading, [cla
   }
 }
 
+/* Centres the last row, so any number of people looks balanced. */
+.team-row {
+  --team-columns: 2;
+  --team-gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--team-gap);
+}
+
+.team-row > .team-portrait {
+  width: calc((100% - (var(--team-columns) - 1) * var(--team-gap)) / var(--team-columns) - 0.1px);
+}
+
+@media (min-width: 640px) {
+  .team-row {
+    --team-columns: 3;
+    --team-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-row {
+    --team-columns: 4;
+  }
+}
+
 .team-office {
   position: relative;
   padding: 0 0 14% 12%;
