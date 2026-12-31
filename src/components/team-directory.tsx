@@ -77,11 +77,11 @@ export function TeamDirectory() {
         </div>
       </section>
 
-      <section className="site-full-bleed site-section-gap theme-preserve-dark bg-[#101010] px-6 py-12 text-white lg:px-16 lg:py-16">
-        <div className="team-leadership mx-auto max-w-[96rem]">
+      <section className="site-full-bleed site-section-gap bg-[#f6f0e4] py-12 lg:py-16">
+        <div className="team-leadership mx-auto site-container-wide site-gutter-wide">
           <div>
-            <h2 className="text-white">Leadership</h2>
-            <p className="mt-3 max-w-sm text-base text-white/75">The people who set our standards and answer for them.</p>
+            <h2>Leadership</h2>
+            <p className="mt-3 max-w-sm text-balance text-base text-stone-700">The people who set our standards and answer for them.</p>
           </div>
           <ul className="team-leaders">
             {leaders.map((member) => <MemberCard key={member.name} member={member} sizes="(max-width: 639px) 40vw, 240px" />)}
