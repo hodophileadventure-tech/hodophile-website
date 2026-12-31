@@ -589,18 +589,26 @@
   height: min(var(--site-hero-max-height), calc(100svh - var(--site-header-height)));
 }
 
+/* Tall enough to show the whole 16:9 video where the screen allows it. */
 .home-page-hero {
-  min-height: min(var(--site-hero-max-height), calc(100svh - var(--site-header-height)));
+  --home-hero-height: min(100svh, max(calc(56.25vw + var(--site-header-height)), 40rem));
+  min-height: var(--home-hero-height);
 }
 
+/* Starts below the fixed header, and never trims the top of the video. */
 .home-page-hero-scene {
   position: absolute;
-  inset: 0;
+  inset: var(--site-header-height) 0 0;
   overflow: hidden;
 }
 
+.home-page-hero-scene img,
+.home-page-hero-scene video {
+  object-position: center top;
+}
+
 .home-page-hero-content {
-  min-height: min(var(--site-hero-max-height), calc(100svh - var(--site-header-height)));
+  min-height: var(--home-hero-height);
 }
 
 .site-detail-hero-height {
@@ -737,6 +745,7 @@
 
 .site-hero-overlay-video {
   background:
+    url("/images/hero-grain.png"), /* fine grain hides banding over plain skies */
     linear-gradient(90deg, rgba(9, 9, 9, 0.6), rgba(9, 9, 9, 0.36) 60%, rgba(9, 9, 9, 0.16)),
     linear-gradient(0deg, rgba(9, 9, 9, 0.3), transparent 60%);
 }
@@ -802,9 +811,8 @@
     height: min(var(--site-hero-mobile-max-height), 78svh);
   }
 
-  .home-page-hero,
-  .home-page-hero-content {
-    min-height: min(var(--site-hero-mobile-max-height), 78svh);
+  .home-page-hero {
+    --home-hero-height: max(37rem, min(var(--site-hero-mobile-max-height), 78svh));
   }
 
   .site-detail-hero-height {
@@ -2594,6 +2602,12 @@ html[data-theme="light"] .site-theme .blog-article-no-image [class*="text-[#fcc0
   outline-offset: 2px;
 }
 
+/* Keeps clear of the floating WhatsApp button; the scene already starts below the header. */
+.home-page-hero .site-hero-video-toggle {
+  top: 1rem;
+  bottom: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-hero-video-toggle {
     display: none;
@@ -2609,10 +2623,6 @@ html[data-theme="light"] .site-theme .blog-article-no-image [class*="text-[#fcc0
     padding-bottom: 4.5rem;
   }
 
-  .home-page-hero .site-hero-video-toggle {
-    top: calc(var(--site-header-height) + 1rem);
-    bottom: auto;
-  }
 }
 
 .quotation-notice {
