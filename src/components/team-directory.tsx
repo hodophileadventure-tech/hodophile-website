@@ -4,7 +4,7 @@ type TeamMember = { name: string; role: string; image?: string };
 
 const leaders: readonly TeamMember[] = [
   { name: "Sana Masood", role: "Chief Executive Officer" },
-  { name: "Masood Ahmed", role: "Managing Director", image: "/images/team/portrait-masood.webp" },
+  { name: "Masood Ahmed", role: "Managing Director", image: "/images/team/portrait-masood-ahmed.webp" },
   { name: "Israr Ahmed Siddiqui", role: "Director Corporate", image: "/images/team/portrait-israr.webp" },
 ];
 
